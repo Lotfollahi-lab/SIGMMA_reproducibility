@@ -1,0 +1,25 @@
+#!/bin/bash
+# Corpus audit — CPU only, no GPU. Answers D2/D7/D8 + Figure 1 numbers.
+#
+# Resource reasoning (replace placeholders marked PLACEHOLDER before first run):
+#   -n 1      audit_corpus.py is single-threaded (pandas/h5py, no parallel section)
+#   -M 8000   MEASURE ME. Holds ~350 gene-name sets (~500 strings each) + small
+#             parquet concat; 8 GB is generous, but the first run is the measurement.
+#   -q normal 12 h limit; expected runtime is minutes, dominated by opening ~350
+#             h5 files on lustre.
+#   no -gpu   nothing here touches torch.
+#BSUB -J tls_audit
+#BSUB -q normal
+#BSUB -n 1
+#BSUB -M 8000
+#BSUB -R "select[mem>8000] rusage[mem=8000] span[hosts=1]"
+#BSUB -o logs/tls_audit.%J.out
+#BSUB -e logs/tls_audit.%J.err
+#BSUB -G PLACEHOLDER_GROUP
+
+set -euo pipefail
+export OMP_NUM_THREADS=1
+
+source /nfs/team361/zh4/Environments/sigmma2/bin/activate
+cd PLACEHOLDER_YOUR_CHECKOUT/TLS_atlas
+python audit_corpus.py --all-tissues --out /lustre/scratch126/cellgen/lotfollahi/PLACEHOLDER_USER/TLS/audit_report.md

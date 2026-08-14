@@ -1,0 +1,20 @@
+tissue	in_scope_D1	annotation_owner	annotation_status	requested_on	replied_on	object_path	label_column	granularity	segmentation	min_counts_per_cell	platform	notes
+CTCL	yes	cs59 (Yinshui/zh4 annotated)	done_manual	NA	NA	TBC	TBC	TBC	TBC	TBC	Xenium	Carlo redirect: contact cs59. Yinshui already annotated it manually. CONFOUND: T cell lymphoma - malignant vs reactive T cells must be separated (see D4)
+adrenocortical_carcinoma	yes	Shadi	manual_needed	NA	NA	TBC	NA	NA	TBC	TBC	Xenium	bank built locally by extract_ctcl_acc_bank.py; Paxgene FFPE
+glioblastoma	yes	ms83 (Marta) + ob5	requested	TBC	TBC	TBC	TBC	TBC	TBC	TBC	Xenium	Carlo redirect: ms83/ob5. Marta on holiday -> start with ob5. Immune-cold: 96 detections likely artefact (D4)
+hest_IDC	yes	public_HEST	no_owner	NA	NA	MahmoodLab HEST_v1_3_0	NA	NA	TBC	TBC	HEST_verify_D8	public; annotate in-house or transfer labels
+hest_LUAD	yes	public_HEST	no_owner	NA	NA	MahmoodLab HEST_v1_3_0	NA	NA	TBC	TBC	HEST_verify_D8	public; annotate in-house or transfer labels
+hest_PAAD	yes	public_HEST	no_owner	NA	NA	MahmoodLab HEST_v1_3_0	NA	NA	TBC	TBC	HEST_verify_D8	public; annotate in-house or transfer labels
+hest_SKCM	yes	public_HEST	no_owner	NA	NA	MahmoodLab HEST_v1_3_0	NA	NA	TBC	TBC	HEST_verify_D8	public; annotate in-house or transfer labels
+liver	yes	Jonas	requested	TBC	TBC	TBC	TBC	TBC	TBC	TBC	Xenium	non-malignant; disease sub-labels AIH/PBC/PSC/RAIH/RPSC exist in james_xenium_metadata_20251115.csv
+lung	yes	Shadi	manual_needed	NA	NA	TBC	NA	NA	TBC	TBC	Xenium	no owner identified - annotate in-house; corpus has no source metadata for lung (sample_type unknown)
+pancreas	yes	ms83 (Marta) + so21 (Sam)	requested	TBC	TBC	TBC	TBC	TBC	TBC	TBC	Xenium	Carlo redirect: ms83/so21. Sam especially if fetal pancreas. Marta on holiday -> start with so21
+pediatric_ovary	pending_D1	unknown	owner_unknown	NA	NA	TBC	NA	NA	TBC	TBC	Xenium	non-malignant; ask Yinshui who owns this bank
+rcc_TAMs	maybe	Carlo	paths_received	2026-08-14	2026-08-14	/nfs/team361/cl35/Macs/adata_macrophages.h5ad	Annotation_TAMs_merged	TAM states	TBC	TBC	Xenium	myeloid - not core to B/T states, but TAMs may be aggregate NEIGHBOURS in WP6
+rcc_Tcells	yes	Carlo	paths_received	2026-08-14	2026-08-14	/nfs/team361/cl35/Tcells/adata_lymphocyte.h5ad	Annotation_Tcells_merged	T cell STATES	TBC	TBC	Xenium	HIGH VALUE for WP2 - Carlo hand-annotated T cell states. Closest existing thing to our level3
+rcc_scrna_ref	reference	Carlo	paths_received	2026-08-14	2026-08-14	/nfs/team361/cl35/Macs/RCC_upload_final_raw_counts.h5ad	annotation	very fine, by immunologists	NA	NA	scRNA	reference for cell states (WP2)
+renal_cell_carcinoma	yes	Danyial (+ Carlo)	paths_received	2026-08-14	2026-08-14	/nfs/team361/cl35/Mintflow/adata_st.h5ad	level 3 cell annotation (exact name TBC)	level3	TBC	TBC	Xenium	Danyial did first-round cell annotation
+skin	yes	Carlo / Lloyd Steele	paths_received	2026-08-14	2026-08-14	/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5d	lvl5_annotation	TBC	TBC	TBC	Xenium	MANUALLY annotated by Lloyd Steele (PhD, shared w/ Haniffa). NB path suffix is .h5d - probably a typo for .h5ad, check. AD/Pso inflammatory skin. Carlo: contact Lloyd in person
+skin_labeltransfer	yes	Carlo	paths_received	2026-08-14	2026-08-14	/nfs/team361/cl35/SkinH5AD/xenium_all.h5ad	lvl5_annotation	TBC	TBC	TBC	Xenium	NOT manually curated - label transfer. Must be flagged annotation_source=transferred and kept separate from Lloyd's curated set
+skin_scrna_ref	reference	Lloyd Steele	paths_received	2026-08-14	2026-08-14	/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_scrna.h5ad	TBC	detailed	NA	NA	scRNA	paired + unpaired scRNA across skin inflammatory diseases - reference for comparing cell STATES (WP2)
+whole_embryo	pending_D1	unknown	owner_unknown	NA	NA	TBC	NA	NA	TBC	TBC	Xenium	non-malignant developmental control; ask Yinshui who owns this bank

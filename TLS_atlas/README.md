@@ -1,3 +1,9 @@
+Project planning for the cross-organ lymphoid-aggregation paper lives in `docs/`:
+[PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (work packages), [DECISIONS.md](docs/DECISIONS.md),
+[DATA_INVENTORY.tsv](docs/DATA_INVENTORY.tsv), [DATA_REQUESTS.md](docs/DATA_REQUESTS.md),
+[LOG.md](docs/LOG.md). The stages below are the existing tile-level pipeline the paper
+builds on.
+
 ## Environments
 
 Two venvs, both Python 3.11.6, living on shared NFS:
@@ -19,7 +25,7 @@ TLS_umap_analysis_all_tissues.ipynb
       reads  detections/{section}.parquet <- detect_tls_section.py  (ST-only lymphoid signature)
     reads  bank/{tissue}.h5             <- extract_ctcl_acc_bank.py (CTCL + ACC) + dj16 symlinks
     reads  corpus_sections.csv          <- build_corpus_sections.py
-  all stages import scripts/tls_common.py
+  all stages import tls_common.py
 ```
 
 ## Stages
@@ -29,7 +35,7 @@ Per-section arrays are indexed 1-based by `LSB_JOBINDEX` into `corpus_sections.c
 1. `build_corpus_sections.py` — enumerate the SIGMMA embedding-bank sections and resolve
    each one's H&E zarr / spatial h5 / disease / patient id from the manifest → `corpus_sections.csv`.
    Run directly (light CPU job); no array jobscript.
-2. `extract_ctcl_acc_bank.py` (config `configs/ctcl_acc_retrieval_sigmma.yaml`) — build the two
+2. `extract_ctcl_acc_bank.py` (config `ctcl_acc_retrieval_sigmma.yaml`) — build the two
    embedding banks dj16's bank omits, CTCL and adrenocortical_carcinoma, in the same embedding
    space as the rest of the bank. Jobscripts: `extract_ctcl_acc_bank_smoke.sh` (1-slide smoke test)
    then `extract_ctcl_acc_bank.sh`.
