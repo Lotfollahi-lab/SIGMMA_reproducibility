@@ -54,19 +54,41 @@ statistics there are unreliable; they can support the cross-organ claim but cann
 
 ## D2 — What exactly is "the joint SIGMMA embedding"?
 
-**Status:** open · **Blocks:** WP5, WP6 — the central figure. Nothing here is meaningful
-until this is pinned.
+**Status: DECIDED 2026-08-17** (dj16, relayed by Shadi) · **Unblocks:** Phase A, WP5, WP6.
 
-The bank stores `image_emb_{scale}` and `st_emb_{scale}` as separate datasets, and
-`assemble_tls_anndata.py` / the existing notebook use `st_emb_macro` only. "Joint" could
-mean: (a) concatenation of the two, (b) the model's fused/attn-pooled representation, (c)
-the contrastive-aligned space in which image and ST embeddings are comparable.
+**"Joint" means using BOTH representations together — the H&E image embedding and the
+expression embedding. No learned fusion was intended.**
 
-**Action:** ask dj16 (bank author) which representation the SIGMMA paper calls joint, and
-whether the bank stores it or it must be recomputed from the checkpoint. Record the answer
-here with the exact h5 key.
+So operationally: **concatenate** `image_emb_{scale}` and `st_emb_{scale}` → 512 + 512 = 1024
+dimensions. There is no separate fused dataset in the bank to look for, and none needs
+recomputing from the checkpoint. The earlier worry that this might require a GPU campaign is
+resolved — it does not.
 
-**Decided:** _pending_
+### This makes the V6 baselines fall out naturally
+
+| arm | dims | asks |
+|---|---|---|
+| `image_emb_macro` only | 512 | what does the H&E alone see? |
+| `st_emb_macro` only | 512 | what does expression alone see? |
+| **both, concatenated** | **1024** | does using both beat either? |
+
+If the 1024-D arm beats both 512-D arms, that **is** the SIGMMA value proposition —
+demonstrated rather than asserted. If it does not, that is equally worth knowing early.
+
+### Two implementation points that change results if ignored
+
+1. **L2-normalise each 512-block before concatenating.** If the two have different magnitudes,
+   the larger dominates every distance and the second modality contributes nothing. Worth
+   verifying whether the bank already stores them unit-norm — `encode_he_crop` normalises its
+   output, but whether that held when the bank was written is unverified. Check `np.linalg.norm`
+   on a few rows of each dataset.
+2. **The assembled AnnData files cannot answer this.** `assemble_tls_anndata.py` fetches
+   `st_emb_{scale}` only, so every `*_pooled.h5ad` and `*_tiles.h5ad` is **ST-only**. All joint
+   work must read from the bank directly. `tile_level_analysis.ipynb`'s `bank_section()` and
+   `q1_separability.py`'s `fetch_joint()` both do this.
+
+**Implemented:** `q1_separability.py --key image_emb_macro,st_emb_macro` (default), and
+`EMB_KEYS` in `tile_level_analysis.ipynb`. Pass a single key for either baseline arm.
 
 ---
 

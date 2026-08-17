@@ -5,7 +5,17 @@ what is blocked, what is being asked of whom. This is the file to read after a w
 
 ---
 
-## WHERE THINGS STAND — read this first (2026-08-14)
+## WHERE THINGS STAND — read this first (updated 2026-08-17)
+
+**D2 IS ANSWERED.** "Joint" = use BOTH the H&E image embedding and the expression embedding,
+concatenated (512 + 512 = 1024). No learned fusion, nothing to recompute, no GPU campaign.
+This unblocks Phase A, and it makes the V6 baselines natural: image-only vs ST-only vs both.
+Code updated in `q1_separability.py` and `tile_level_analysis.ipynb`. Note the assembled
+`*_tiles.h5ad` / `*_pooled.h5ad` files are ST-only, so joint work reads from the bank directly.
+
+---
+
+## Earlier snapshot (2026-08-14)
 
 **The data.** 346 sections, 14 organs, Xenium (cells + positions + ~5,000 genes) plus matched
 H&E. SIGMMA has embedded every 128 um tile as a 512-number fingerprint, all organs in one

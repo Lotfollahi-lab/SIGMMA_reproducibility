@@ -49,6 +49,24 @@ def h5_obs(path, col):
         return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in v])
 
 
+def fetch_joint(bank, section, tiles, keys):
+    """Concatenate several bank representations, each L2-normalised. See D2."""
+    blocks, found = [], None
+    for k in keys:
+        E, f = bank.fetch(section, tiles, key=k)
+        if found is None:
+            found = f
+        elif not np.array_equal(found, f):
+            raise RuntimeError(f"key {k} covers different tiles than {keys[0]}")
+        if E.size:
+            n = np.linalg.norm(E, axis=1, keepdims=True)
+            E = E / np.where(n > 0, n, 1.0)
+        blocks.append(E)
+    if not blocks or blocks[0].size == 0:
+        return np.zeros((0, 0), np.float32), found
+    return np.hstack(blocks).astype(np.float32), found
+
+
 def corpus_cell_ids(spatial_h5):
     with h5py.File(spatial_h5, "r") as h:
         idx = h["obs"].attrs.get("_index", "_index")
@@ -64,7 +82,10 @@ def main():
     p.add_argument("--section-col", required=True)
     p.add_argument("--label-col", required=True)
     p.add_argument("--cell-id-col", default="cell_id")
-    p.add_argument("--key", default="st_emb_macro", help="bank dataset; rerun per D2")
+    p.add_argument("--key", default="image_emb_macro,st_emb_macro",
+                   help="comma-separated bank datasets. D2: 'joint' means BOTH, concatenated "
+                        "(no learned fusion). Each block is L2-normalised first so neither "
+                        "modality dominates by magnitude. Pass one key alone for the V6 baselines.")
     p.add_argument("--scale", default="macro")
     p.add_argument("--min-cells", type=int, default=20, help="min labelled cells per tile")
     p.add_argument("--lymphoid-frac", type=float, default=0.5,
@@ -79,7 +100,8 @@ def main():
         print(s, flush=True)
         L.append(s)
 
-    say(f"# Q1 — aggregate-tile separability in `{args.key}`\n")
+    keys = [k.strip() for k in args.key.split(",") if k.strip()]
+    say(f"# Q1 — aggregate-tile separability in `{' + '.join(keys)}`\n")
     say(f"tissue `{args.tissue}` · label `{args.label_col}` · "
         f"lymphoid fraction >= {args.lymphoid_frac} · >= {args.min_cells} labelled cells/tile\n")
 
@@ -132,7 +154,7 @@ def main():
         t["section"] = sec
 
         tiles = list(zip(t["tx"].astype(int), t["ty"].astype(int)))
-        E, found = bank.fetch(sec, tiles, key=args.key)
+        E, found = fetch_joint(bank, sec, tiles, keys)
         t = t[found].reset_index(drop=True)
         if len(t) == 0:
             say(f"- `{sec}`: no tiles found in the bank — check the grid origin")
@@ -175,7 +197,7 @@ def main():
     say("| representation | AUROC | folds |")
     say("|---|---|---|")
     res = [
-        auroc(E, f"**SIGMMA `{args.key}`**"),
+        auroc(E, f"**SIGMMA `{' + '.join(keys)}`** ({E.shape[1]}-D)"),
         auroc(C, "baseline: lymphoid fraction (the label itself — sanity ceiling)"),
         auroc(T[["tls_score"]].to_numpy(), "baseline: MintFlow TLS module score"),
         auroc(T[["n_cells"]].to_numpy(), "baseline: cell density only"),
