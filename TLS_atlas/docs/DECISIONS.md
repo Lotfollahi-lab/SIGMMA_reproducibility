@@ -118,21 +118,174 @@ become three contexts in which one programme is deployed, and the conserved-proc
 gets *stronger*. Rename throughout: primary object = lymphoid aggregate; `aggregates/`
 outputs already use the right noun.
 
-### Draft per-tissue expectation — to sanity-check with Carlo, and used to VALIDATE the caller, never to filter
+### Per-tissue expectation — VALIDATES the caller, never filters it
 
-| Tissue | Expect genuine TLS? | Notes |
+Three categories, not two: **developmental lymphoid organ**, **lymphoid aggregate**, **TLS**.
+"Detected/section" is what the current relative-threshold detector found (2026-08-14), for
+comparison against expectation.
+
+| Tissue | Aggregates? | TLS? | Detected/section | Note |
+|---|---|---|---|---|
+| Lung | strong | yes | 58.0 | iBALT, peribronchial/perivascular. Highest in corpus |
+| Liver (AIH/PBC/PSC) | strong | yes | 22.2 | Portal aggregates; germinal centres described in PBC |
+| Renal cell carcinoma | yes | yes - best evidenced | 5.7 | TLS prognostic for immunotherapy response; B cells measured (24,542 + 27,419 plasma) |
+| hest_IDC | yes | yes | 45.0 | 4 sections only |
+| hest_LUAD | yes | yes | 23.0 | 2 sections |
+| hest_PAAD | yes | yes | 6.3 | 3 sections |
+| hest_SKCM | yes | yes | 5.0 | 2 sections; TLS prognostic in melanoma |
+| Pancreas | context-dependent | context-dependent | 4.9 | Peri-ductal / islet, if pancreatitis or T1D |
+| Adrenocortical carcinoma | probably some | plausible, thin | 4.7 | Immune-poor, 6 sections |
+| Glioblastoma | weak - perivascular cuffs | doubtful | 6.9 | CNS immune-privileged, immune-cold |
+| CTCL | confounded | confounded | 6.3 | T cell lymphoma - the infiltrate IS the tumour |
+| Skin (AD/Pso) | yes, T-only | **no - measured** | 2.2 | 80 B cells in 910,640 (see DATA_SUMMARY). T cell diseases |
+| Pediatric ovary | yes | plausible | 7.1 | **CORRECTED 2026-08-14 (Carlo): ovarian tissue from children WITH METASTASIS, CAF-rich. It is cancer, not developmental tissue.** Explains the 7.1 rate |
+| Whole embryo | **developmental category** | no - definitionally | 1.4 | See below |
+
+**Rank order is reassuring** - lung highest, embryo lowest - so the detector is not producing
+nonsense. It is measuring on a within-section relative scale, so only the ranking is
+meaningful, not the absolute counts.
+
+### whole_embryo is the reference implementation, not just a negative control
+
+TLS and SLO formation share a chemokine/signalling logic — LTi-LTo, LTbetaR, and CXCL13 /
+CCL19 / CCL21 organising the B and T zones — but Schumacher & Thommen are explicit that the
+cellular components are at least partially different. State this as **resemblance, not
+identity of programme** (see the literature notes above).
+
+So embryo is not merely "not TLS" - it is the blueprint TLS copies. Which makes one result in
+the central figure very strong:
+
+> If the embryonic lymph node anlage lands near tumour TLS in the SIGMMA joint embedding,
+> ectopic lymphoid aggregation demonstrably reuses the developmental programme - across organs
+> and across contexts, visible in one embedding.
+
+Keep whole_embryo in, labelled as its own category.
+
+### Literature basis — read 2026-08-14 from the two PDFs
+
+**TLS2 = Schumacher & Thommen, "Tertiary lymphoid structures in cancer", Science 2022 (PMID 34990248).**
+Covers the mechanism in depth:
+- SLO formation begins in embryogenesis: LTi cells (CD4+CD3-CD45+ ILCs from fetal liver
+  precursors, RORgt+ Id2+) colonise lymph node anlagen; clustering drives SLO formation via
+  LTalpha1beta2/TNF binding LTbetaR/TNFR1 on mesenchymal LTo cells; that induces adhesion
+  molecules (VCAM1, ICAM1, MAdCAM1, PNAd) and the homeostatic chemokines CCL19, CCL21, CXCL13.
+- Zones form because CCL19/CCL21+ FRCs and CXCL13+ FDCs guide CCR7+ and CXCR5+ lymphocytes.
+- **Important qualification.** They frame "same molecular factors" as the *initial* view, and
+  state the cellular components are at least partially different, with precipitating events
+  only partly understood; TLS induction may not always require lymphotoxin. So the
+  recapitulation model must be stated as **anatomical and chemokine resemblance, not identity
+  of programme**. (An earlier draft of this file overstated it.)
+- **Definition that settles the embryo question by citation:** TLS arise *postnatally* in
+  nonlymphoid tissues and are not present under physiological conditions — they form in
+  chronic inflammation (autoimmunity, allograft rejection, chronic infection, cancer).
+- **iBALT** is named as a lung TLS type, inducible by IL-17 from T cells driving CXCL13 and
+  CCL19 in stromal cells, lymphotoxin-independently. Direct support for the lung expectation.
+- **Different chemokines induce structurally different aggregates** in murine models: CXCL13
+  alone gives B aggregates lacking FDC networks; TNF/CXCL12 give small lymphocytic infiltrates;
+  CCL19/CCL21 give another composition. So "aggregate" may not be one thing on a maturity axis
+  but several chemokine-defined types — a hypothesis the WP5 kNN analysis can test.
+
+**TLS1 = Fridman et al., "TLS and B cells: an intratumoral immunity cycle", Immunity 2023 (PMID 37699391).**
+Does *not* cover recapitulation (zero mentions of lymphotoxin). What it does give is the
+**maturity grading scheme for D4, which matches the existing YOLO E/P/S classes**:
+- immature / early TLS: DC-LAMP+ DCs in the T zone, no FDC network
+- primary follicle-like (PFL): CD21+ FDCs
+- secondary follicle-like (SFL) / mature: CD23+ FDCs plus a germinal centre; requires a
+  filamentous FDC network and >50 cells on H&E
+Also lists published signatures: CXCL13 alone; the 12-chemokine signature (CCL2/3/4/5/8/18/19/21,
+CXCL9/10/11/13); a Tfh signature; and a 29-gene Ig-rich "TLS imprint" derived from ccRCC
+spatial data.
+
+**Pre-specified positive control for WP6:** if aggregation is the LTi-LTo chemokine logic, then
+CXCL13, CCL19, CCL21 and CXCL12 should be enriched around aggregates across organs. Check they
+are on the Xenium 5K panel — if so, recovering them validates the approach before any novel
+claim is made.
+
+**Gap:** both papers are cancer-only. For the cross-context framing (development, autoimmunity,
+inflammation) a third reference is needed — e.g. Signal Transduction and Targeted Therapy 2024,
+"Tertiary lymphoid structures in diseases", and the TLS-in-autoimmunity literature for the
+liver AIH/PBC/PSC sections.
+
+### The gradient is the study design
+
+nothing -> developmental lymphoid tissue (embryo) -> disorganised T-only infiltrate (skin
+AD/Pso) -> mixed aggregates (pancreas, GBM) -> organised B-containing aggregates / TLS (RCC,
+liver, lung, HEST cancers).
+
+Without both ends, "conserved" is unfalsifiable. The testable question the corpus supports:
+**do skin's T-only infiltrates sit near the TLS in the joint embedding (same programme,
+arrested early) or far from them (a different programme)?**
+
+Practical consequence: **build and validate the WP4 caller on RCC (positive) and skin
+(negative)** - both already on disk, no waiting. And liver + lung become the highest-value
+missing datasets, since they are the B-rich likely-TLS tissues and together hold 1,748 of
+3,432 detections.
+
+### The signature actually used — measured 2026-08-14
+
+`markers.tsv` ships two lists:
+
+- **`lymphoid` (17)** — CD19, CD1D, CD22, CD3D, CD3E, CD4, CD52, CD74, CD79A, CD79B, CD8A,
+  CD8B, IL7R, ITGAE, MS4A1, PTGDS, TRBC2
+- **`tls` (22)** — the above **plus CR2, CXCL13, CXCR5, FCER2, PDCD1**
+
+Those five extras are the entire organisation axis: CR2 (CD21, primary-follicle FDC) and
+FCER2 (CD23, mature FDC) are Fridman's grading markers; CXCL13/CXCR5 are the B-zone chemokine
+pair; PDCD1 marks Tfh.
+
+**`detect_tls_section.py` defaults to `lymphoid` and `detect_tls_array.sh` passes no
+`--signature`, so all 3,432 detections used the identity-only list.** That is a large part of
+why the detector returns T-rich regions rather than organised structures.
+
+Two further problems with `lymphoid`:
+- **Contaminants (~1/4 of the list):** CD74 (MHC-II invariant chain — macrophages, DCs,
+  inflamed endothelium, many tumours), **PTGDS** (fibroblasts, meninges, **brain** — a likely
+  driver of glioblastoma's suspicious 96 detections), CD52 (broad leukocyte incl. myeloid),
+  CD1D (myeloid, some epithelium).
+- **T cells dominate.** 5 B genes vs 7 T genes looks balanced, but T cells vastly outnumber B
+  cells in tissue, so a pure T infiltrate scores nearly as high as an organised follicle —
+  exactly what is seen in skin and CTCL.
+
+Against MintFlow's validated module (D11), 7 of 10 genes are in `tls`; the missing three are
+**CCL19, CCR7, LTA** — the T-zone organisers and lymphotoxin. All are on the Xenium 5K panel.
+
+### Proposal: two scores, not one
+
+| Score | Genes | Asks |
 |---|---|---|
-| hest_IDC / LUAD / PAAD / SKCM | yes | TLS well documented in these cancers |
-| renal_cell_carcinoma | yes | TLS well documented |
-| adrenocortical_carcinoma | plausible | cancer, little TLS literature |
-| liver (AIH/PBC/PSC) | plausible | portal lymphoid aggregates and germinal centres documented |
-| lung | plausible | iBALT forms in chronic lung inflammation — genuine tertiary lymphoid tissue |
-| glioblastoma | **doubtful** | CNS immune-privileged, GBM notoriously immune-cold. 96 detections / 14 sections is more likely the relative-threshold artefact than real organisation |
-| CTCL | **confounded** | it is a **T cell lymphoma** — a lymphoid-signature detector finds the *tumour*, not immune organisation. 375 detections (2nd largest tissue). Malignant vs reactive T cells must be separated before any of it counts as an aggregate |
-| skin (AD / Pso) | no — aggregates only | per Carlo; confirm the cohort's disease contexts |
-| pancreas | aggregates only | unless an autoimmune/T1D context is present |
-| pediatric_ovary | unlikely | developmental |
-| whole_embryo | **no** | lymphoid *organogenesis* (thymus, spleen, node anlagen) is primary/secondary lymphoid tissue — definitionally not tertiary. Free calibration control |
+| **Composition** | CD19, CD22, CD79A, CD79B, MS4A1, CD3D, CD3E, CD4, CD8A, CD8B, TRBC2 (contaminants removed) | is this a lymphocyte clump? |
+| **Organisation** | CXCL13, CXCR5, CCL19, CCR7, LTA, CR2, FCER2, PDCD1 | is it organised? |
+
+`aggregate` = high composition · `TLS` = high composition **and** high organisation ·
+`mature TLS` = plus CR2/FCER2/BCL6/AICDA. Needs no new data; testable against MintFlow's TLS+
+ccRCC sections (positive) and skin (negative).
+
+### Would fitting KMeans globally fix it? (asked 2026-08-14)
+
+Partly — and it is worth testing — but it is not the fix.
+
+- **What it fixes:** embryo. Pool the per-bin scores across all sections and embryo's bins,
+  all near zero, fall into the low bands. Zero detections.
+- **What it does not fix:** `score_genes` is *still computed per section* — it normalises each
+  cell against a reference gene set within its own AnnData, which is one section. Two identical
+  lymphocytes in different sections can carry different scores before KMeans ever sees them, so
+  pooling the clustering pools numbers that are not on a common scale.
+- **What it adds:** sections differ in detection efficiency, fixation and segmentation (D9), so
+  under a global threshold a well-preserved section produces systematically higher scores —
+  "top band across the corpus" can quietly mean "the best-preserved sections", biasing towards
+  fresh-frozen over FFPE. The cluster centres also get fit to whichever tissue contributes the
+  most bins (lung, 58/section).
+
+Net: global KMeans converts a *within-section* relative threshold into a *within-corpus* one.
+Better, cheap, still relative.
+
+**The scale-free fix is an absolute composition rule** — >= N B cells and >= N T cells, or
+>= X% lymphoid cells, from the expert annotations. It depends on no score normalisation at all,
+so it is immune to both problems.
+
+**Practical design: detect-then-verify.** Keep the relative detector as a cheap high-recall
+candidate generator; apply the composition rule as the filter. The detector never needs
+rewriting, so Q1 can proceed on the existing 3,432 regions while WP4 is built.
 
 **Recommendation:** define by composition once WP1 lands (B/T density, B-zone/T-zone
 separation, GC markers), graded per PMID 37699391 / 34990248, keeping the signature+YOLO
@@ -167,15 +320,51 @@ supplementary check.
 
 ## D7 — Shared gene space across organs
 
-**Status:** open · **Blocks:** WP2 (caps what a "state" can mean).
+**Status: DECIDED 2026-08-14 — resolved, no problem.** · **Blocked:** WP2.
 
-Xenium panels differ between tissues. If the intersection across the in-scope organs is
-small, B/T *states* cannot be defined identically everywhere.
+Measured directly from the `var` index of each object:
 
-**Action before WP2:** compute the panel intersection per tissue pair and record the
-numbers here. If the intersection is too small, the fallback is per-organ states mapped to
-each other by marker overlap, rather than a single joint clustering — a materially
-different WP2. Do not discover this after clustering.
+| Object | genes |
+|---|---|
+| skin `adata_xenium` | 5,000 |
+| skin `xenium_all` | 5,000 |
+| ccRCC `adata_st` | 5,001 |
+| **intersection of the three** | **5,000** |
+
+Skin and ccRCC use the **same Xenium 5K panel** (ccRCC's file carries one extra gene). There
+is no cross-organ gene-space problem between them. **Joint clustering of B/T states is
+viable** and the fallback (per-organ states mapped by marker overlap) is not needed.
+
+### Marker availability — checked against the literature-derived sets
+
+| Gene | Role | On Xenium 5K |
+|---|---|---|
+| CXCL13 | B zone organiser (CXCR5+) | yes |
+| CCL19 | T zone organiser (CCR7+) | yes |
+| CXCL12 | stromal / plasma-cell tracks | yes |
+| **CCL21** | T zone organiser (CCR7+) | **no** |
+| LTA, LTBR | lymphotoxin signalling | yes |
+| **LTB** | LTalpha1beta2 beta chain | **no** |
+| LAMP3 (DC-LAMP) | early/immature TLS | yes |
+| CR2 (CD21) | primary follicle-like FDC | yes |
+| FCER2 (CD23) | secondary follicle-like FDC | yes |
+| BCL6, AICDA | germinal centre reaction | yes |
+| MS4A1, CD3E | B and T zones | yes |
+| CXCR5, CCR7 | matching receptors | yes |
+
+**Consequence 1 — the WP6 pre-specified control stands.** CXCL13 (B zone), CCL19 (T zone) and
+CXCL12 are all measurable. CCL21 is missing, but CCL19 and CCL21 are both CCR7 ligands and
+largely redundant as the T-zone signal, so the readout survives. **State the CCL21 and LTB
+gaps in methods** rather than passing over them. Both are present in the scRNA references.
+
+**Consequence 2 — D4 grading is measurable in situ.** Fridman's whole maturity scheme
+(LAMP3 -> CR2 -> FCER2 + BCL6/AICDA) is on the panel, so WP4 can grade aggregates **directly
+from expression** rather than inferring maturity from cell-type composition, and cross-check
+against the YOLO E/P/S calls on H&E. This makes WP4 stronger than originally planned.
+
+**Still open:** this is the panel of the *donated* objects. The SIGMMA corpus sections that
+`detect_tls_section.py` / `assemble_tls_anndata.py` run on may use different panels —
+`audit_corpus.sh` answers that, and those are the sections WP6 will run DE on.
 
 ---
 
@@ -250,3 +439,175 @@ conservation, or lean on liver — the only tissue with an internal disease axis
 within-organ, across-disease contrast.
 
 **Decided:** _pending_
+
+---
+
+## D11 — Adopt MintFlow's TLS module score for WP4
+
+**Status:** decided 2026-08-14 · **Blocks:** WP4.
+
+MintFlow (Akbarnejad, Steele, Jafree, Birk, Sallese, Boxall et al., bioRxiv 2025,
+doi 10.1101/2025.06.24.661094) validated a TLS in ccRCC Xenium with a 10-gene module score:
+
+**CXCL13, CCR7, LTA, CXCR5, CD8A, CD4, CCL19, CD79A, MS4A1, CD3E**
+
+Published, derived from the same Xenium 5K panel, and combines B zone (CD79A, MS4A1),
+T zone (CD3E, CD4, CD8A) and the chemokine/lymphotoxin logic (CXCL13, CCL19, CXCR5, CCR7,
+LTA) in one score. **Use it instead of inventing a signature**, and cite it. Keep the current
+lymphoid signature and the YOLO E/P/S calls as independent comparators.
+
+Also from that paper, directly relevant to WP6: a **TREM2+ CCR1+ macrophage subset localised
+specifically to the TLS**, and CXCR3+ TLS T cells with CXCL9/CXCL10 spatially enriched inside
+the structure. Ground-truth TLS+ ccRCC sections are in their Supplementary Fig. 10 - retrieve
+that list as the WP4 validation set.
+
+---
+
+## D12 — Frame: use the published work as GROUND TRUTH to validate the SIGMMA space
+
+**Status:** decided 2026-08-14 (Shadi) · **Blocks:** the framing of the whole project.
+
+**The frame is validation, not differentiation.** MintFlow's and Steele et al.'s structures
+were derived *without* SIGMMA, so they are an external gold standard. The question is not
+"can we also find TLS" but:
+
+> Does SIGMMA's joint embedding recover structures experts defined independently - and then
+> connect them across organs in a way single-dataset methods cannot?
+
+Validate first, extend second. This makes the prior work an asset rather than a competitor,
+and it is a stronger paper shape. The overlap noted below is therefore the design, not a risk.
+
+Two papers by people in this team already cover, for single tissues, much of what WP2/WP4/WP6
+propose:
+
+- **MintFlow** (ccRCC): identified the TLS, resolved TLS Core 1 / TLS Core 2 / TLS Border
+  T cell states, found the TLS-associated TREM2+CCR1+ macrophage, analysed the interactions,
+  and perturbed them in silico. Those states are exactly the `Annotation_XMic` /
+  `Annotation_XInt` / `Annotation_Merged` columns in the objects Carlo shared.
+- **Steele et al.** ("Hidden immune memory niches in inflammatory skin diseases", bioRxiv 2026,
+  doi 10.64898/2026.03.20.713219): 113 Xenium-5K skin sections, ~5M cells, 26 niches -
+  including a **Tzone-like** perivascular niche present in almost all lesional sections, and an
+  immune-rich Small_blood_vessel niche whose FRC-like and perivascular fibroblasts express
+  **CCL19, CXCL12, CH25H**.
+
+**The differentiator, which must be stated up front rather than discovered at write-up:**
+MintFlow models one dataset at a time; the skin atlas is skin-only. SIGMMA places 14 tissues in
+one shared embedding. The question only this project can ask is whether structures called
+different names in different organs are the *same object*.
+
+### The sharp version of that question, answerable with data already on disk
+
+Skin's Tzone-like niche runs the **T-zone arm** of the lymphoid organiser programme - CCL19+
+CXCL12+ FRC-like fibroblasts - while having 80 B cells and no follicle. ccRCC TLS has both arms.
+
+> **Does skin's Tzone-like niche occupy the same region of the SIGMMA joint embedding as the
+> T-zone compartment of ccRCC TLS?**
+
+If yes: one T-zone programme deployed in inflammatory skin and tumour TLS, and what skin lacks
+is specifically the B-zone/follicle arm. Cross-organ, testable now, and not asked by either
+paper.
+
+Supporting gradient within skin: Steele et al. found Tfh-like cells (IL21+, CXCR5+, CXCL13+) in
+hidradenitis suppurativa and lichen planus but **not** in AD/Pso - so the Tfh arm is present in
+some skin diseases and absent in ours.
+
+---
+
+## D13 — RCC treatment cohorts (partial answer to D10)
+
+**Status:** noted 2026-08-14 (Carlo).
+
+ccRCC spans three cohorts: **naxiva** (experimental anti-vascular agent), **diamond**
+(ICB-treated), **aced** (treatment-naive). A genuine treatment axis, and the first real
+non-tissue covariate in the corpus. MintFlow's TLS analysis used the treatment-naive arm.
+Recover which sections belong to which cohort - `batch_renamed` (CV1-KID-..., CV3-KID-...) is
+the likely key.
+
+---
+
+## D14 — Validation design for the SIGMMA space (Phase A)
+
+**Status:** open, to build · **Blocks:** everything downstream. Doable with data on disk.
+
+A demonstration is not a validation. Phase A needs labels, metrics, baselines and negatives.
+
+| # | Test | Ground truth | Passes if |
+|---|---|---|---|
+| V1 | Does SIGMMA encode the structure at all? | MintFlow TLS tiles, ccRCC | TLS tiles are nearer each other than to random same-section tiles; report kNN purity / AUROC |
+| V2 | Does it generalise across patients? | same, patient A vs B | TLS tiles from patient A retrieve patient B's, with same-section neighbours excluded |
+| V3 | Niche recovery | Steele et al. **26 skin niches**, 113 sections | embedding separates the 26 classes; Tzone-like recoverable |
+| V4 | **Cross-organ retrieval (the novel claim)** | ccRCC TLS as query, all tissues as target | skin Tzone-like and/or liver portal aggregates returned |
+| V5 | Negative controls | whole_embryo, non-lesional skin | these do **not** retrieve as TLS-like |
+| V6 | **Baselines - this is what makes it a validation** | - | joint SIGMMA beats tile pseudobulk, cell-type composition vector, image-only and ST-only embeddings |
+
+Without V6 the result is "embeddings cluster", which nobody doubts.
+
+**Restructure that follows:**
+- **Phase A (validation)** - skin + ccRCC labels already on disk. Blocked only on D2.
+- **Phase B (extension)** - the 12 unlabelled tissues, cross-organ retrieval, liver/lung, the
+  conserved programme.
+- **WP4 shrinks**: where MintFlow and Steele et al. have labelled structures, use theirs. Build
+  a caller only for tissues nobody has annotated.
+
+**Two consequences:**
+1. **D2 becomes critical, not merely important.** V6 compares joint against image-only and
+   ST-only, so all three representations must be identified. dj16's answer now gates Phase A.
+2. **The section-ID join is the critical path.** MintFlow and Steele et al. label *cells*;
+   SIGMMA embeds *256px tiles*. Validation requires cells -> tiles -> bank rows, so their
+   section IDs must map to the bank's `section_id`. Currently Steele et al. use
+   `output-XETG00155__0043604__BK24-SKI-27-FO-1-S3__20241010__133127` and MintFlow uses
+   `batch_renamed` = `CV1-KID-0-FO-1`. Whether either joins is unknown, answerable today, and
+   blocks all of Phase A.
+
+**Honest risk to state up front:** validation can fail. A TLS of 100-500 um spans 1-4 tiles of
+128 um, so aggregates may sit near the resolution floor of the macro-scale embedding. If SIGMMA
+cannot separate TLS from non-TLS tiles, that is a real result - and far better found in week
+two than month three.
+
+---
+
+## D15 — What to actually measure in the SIGMMA embedding
+
+**Status:** decided (design) 2026-08-14 · **Blocks:** WP5, WP6.
+
+A tile = 128 um of tissue = one 512-D vector; all 14 organs share the space. An aggregate
+spans 1-4 tiles. Three questions, in order:
+
+| Q | Question | Computation | Fails if |
+|---|---|---|---|
+| Q1 | Can SIGMMA see aggregates at all? | AUROC / kNN purity for "is aggregate" vs non-aggregate tiles of the same section | resolution too coarse -> try meso scale, or pool tiles per aggregate |
+| Q2 | Are aggregates the same object across organs? | for each aggregate tile, kNN **excluding its own section**; report fraction of neighbours from a *different organ* vs a label-shuffled null | organ identity dominates local structure |
+| Q3 | What coordinates aggregation? | take each aggregate's **spatial border tiles**, embed them, test whether *those* cluster across organs; then their cell composition (WP1) and DE (WP6) | no conserved niche |
+
+Q3 has a strong follow-up: tiles that resemble an aggregate border but contain no aggregate are
+candidate sites of **forming** aggregates.
+
+### Two kinds of neighbour - do not conflate them
+
+| | Meaning | Answers |
+|---|---|---|
+| **Spatial** neighbours | physically adjacent tiles in the section | what surrounds an aggregate -> **mechanism** |
+| **Embedding** neighbours | similar 512-vectors anywhere in the corpus | same structure in another organ -> **conservation** |
+
+The original project brief says "look in the kNN who are the neighbours", which is the
+*embedding* sense (Q2). But "discover how lymphoid aggregation is coordinated" needs the
+*spatial* sense (Q3). **The strongest design uses both**: take spatial border tiles in every
+organ, embed them, and ask whether they cluster across organs. A shared border region in SIGMMA
+space *is* the conserved niche, and its composition and markers are the answer.
+
+### Trap: do not harmony-correct over the variable you are testing
+
+`TLS_umap_analysis_all_tissues.ipynb` runs harmony over `disease`, and `disease` == `tissue`
+(D10). That corrects out organ. **Showing cross-organ clustering after correcting out organ is
+circular** and a reviewer will catch it.
+
+Do one of: (a) no correction — the honest test, since batch effects work *against* a
+conservation claim, so surviving uncorrected is strong evidence; (b) correct over patient or
+section *within* tissue only; (c) report both and state it. Never (a-as-b) silently.
+
+### Order of work
+
+1. Join aggregate tiles to bank rows (section-ID check — see D14).
+2. Q1 on ccRCC alone against MintFlow's TLS: one tissue, known answer.
+3. Q2 with section-excluded kNN and a shuffled null, **uncorrected**.
+4. Q3 only after Q1 and Q2 hold.

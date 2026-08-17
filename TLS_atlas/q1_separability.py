@@ -1,0 +1,199 @@
+"""Q1: can the SIGMMA embedding separate lymphoid-aggregate tiles from the rest?
+
+The experiment that can kill the project (docs/DECISIONS.md D14/D15). An aggregate of
+100-500 um spans 1-4 tiles of 128 um, so it may sit at the resolution floor. Better to
+know in week one.
+
+Design, deliberately non-circular:
+  - LABEL a tile by expert *cell-type composition* (from the donated annotation), not by
+    expression — otherwise testing an expression-derived embedding is circular.
+  - TEST whether embeddings separate labelled tiles, with a section-held-out classifier.
+  - COMPARE against baselines (D14 V6): tile pseudobulk expression, and the cell-type
+    composition vector itself. Without baselines this is a demonstration, not a validation.
+
+  python q1_separability.py --tissue renal_cell_carcinoma \
+      --donated /nfs/team361/cl35/Mintflow/adata_st.h5ad \
+      --section-col batch_renamed --label-col level_3_cell_type \
+      --key st_emb_macro --out q1_report.md
+"""
+import argparse
+import re
+
+import h5py
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import LeaveOneGroupOut
+from sklearn.preprocessing import StandardScaler
+
+import tls_common as tc
+
+# MintFlow's validated TLS module (D11) - reported as a sanity check, never as the label
+tls_module = ["CXCL13", "CCR7", "LTA", "CXCR5", "CD8A", "CD4",
+              "CCL19", "CD79A", "MS4A1", "CD3E"]
+lymphoid_pat = re.compile(r"(B lymph|T lymph|plasma|B cell|T cell|lymphocyte)", re.I)
+
+
+def h5_obs(path, col):
+    with h5py.File(path, "r") as h:
+        o = h["obs"]
+        if col not in o:
+            return None
+        n = o[col]
+        if isinstance(n, h5py.Group):
+            cats = [c.decode() if isinstance(c, bytes) else str(c) for c in n["categories"][:]]
+            codes = n["codes"][:]
+            return np.array([cats[c] if 0 <= c < len(cats) else "" for c in codes])
+        v = n[:]
+        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in v])
+
+
+def corpus_cell_ids(spatial_h5):
+    with h5py.File(spatial_h5, "r") as h:
+        idx = h["obs"].attrs.get("_index", "_index")
+        idx = idx.decode() if isinstance(idx, bytes) else idx
+        return np.array([x.decode() if isinstance(x, bytes) else str(x)
+                         for x in h["obs"][idx][:]])
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--tissue", required=True)
+    p.add_argument("--donated", required=True)
+    p.add_argument("--section-col", required=True)
+    p.add_argument("--label-col", required=True)
+    p.add_argument("--cell-id-col", default="cell_id")
+    p.add_argument("--key", default="st_emb_macro", help="bank dataset; rerun per D2")
+    p.add_argument("--scale", default="macro")
+    p.add_argument("--min-cells", type=int, default=20, help="min labelled cells per tile")
+    p.add_argument("--lymphoid-frac", type=float, default=0.5,
+                   help="tile is 'aggregate' at or above this lymphoid fraction")
+    p.add_argument("--max-sections", type=int, default=8)
+    p.add_argument("--out", default="q1_report.md")
+    args = p.parse_args()
+
+    L = []
+
+    def say(s=""):
+        print(s, flush=True)
+        L.append(s)
+
+    say(f"# Q1 — aggregate-tile separability in `{args.key}`\n")
+    say(f"tissue `{args.tissue}` · label `{args.label_col}` · "
+        f"lymphoid fraction >= {args.lymphoid_frac} · >= {args.min_cells} labelled cells/tile\n")
+
+    d_sec = h5_obs(args.donated, args.section_col)
+    d_lab = h5_obs(args.donated, args.label_col)
+    d_cid = h5_obs(args.donated, args.cell_id_col)
+    if d_cid is None:
+        raise SystemExit(f"no `{args.cell_id_col}` in obs")
+    lymph_labels = sorted({l for l in set(d_lab) if lymphoid_pat.search(l)})
+    say(f"labels counted as lymphoid: `{'`, `'.join(lymph_labels)}`\n")
+
+    corpus = tc.load_corpus()
+    bank = tc.Bank(args.tissue, args.scale)
+    sections = [s for s in pd.unique(d_sec) if s]
+
+    rows, embs = [], []
+    for sec in sections[:args.max_sections]:
+        crow = corpus[corpus["sample_name"] == sec]
+        if crow.empty or pd.isna(crow.iloc[0].get("spatial_h5")):
+            say(f"- `{sec}`: not in corpus_sections.csv — skipped")
+            continue
+        sp = crow.iloc[0]["spatial_h5"]
+        xy, names, X = tc.read_spatial(sp)
+        cids = corpus_cell_ids(sp)
+
+        m = d_sec == sec
+        lab = pd.Series(d_lab[m], index=d_cid[m])
+        lab = lab[~lab.index.duplicated()]
+        mapped = lab.reindex(cids)                     # NaN where donated dropped the cell
+
+        gi = [names.index(g) for g in tls_module if g in names]
+        score = np.asarray(X[:, gi].mean(axis=1)).ravel() if gi else np.zeros(len(cids))
+
+        tx = (xy[:, 0] // tc.fov).astype(int) * tc.fov
+        ty = (xy[:, 1] // tc.fov).astype(int) * tc.fov
+        df = pd.DataFrame({"tx": tx, "ty": ty, "lab": mapped.values, "score": score})
+        df["is_lymph"] = df["lab"].isin(lymph_labels)
+        g = df.groupby(["tx", "ty"])
+        t = pd.DataFrame({
+            "n_cells": g.size(),
+            "n_labelled": g["lab"].apply(lambda s: s.notna().sum()),
+            "n_lymph": g["is_lymph"].sum(),
+            "tls_score": g["score"].mean(),
+        }).reset_index()
+        t = t[t["n_labelled"] >= args.min_cells]
+        if t.empty:
+            continue
+        t["lymph_frac"] = t["n_lymph"] / t["n_labelled"]
+        t["is_agg"] = t["lymph_frac"] >= args.lymphoid_frac
+        t["section"] = sec
+
+        tiles = list(zip(t["tx"].astype(int), t["ty"].astype(int)))
+        E, found = bank.fetch(sec, tiles, key=args.key)
+        t = t[found].reset_index(drop=True)
+        if len(t) == 0:
+            say(f"- `{sec}`: no tiles found in the bank — check the grid origin")
+            continue
+        # composition + pseudobulk baselines
+        comp = t[["lymph_frac"]].to_numpy()
+        rows.append((t, comp))
+        embs.append(E)
+        say(f"- `{sec}`: {len(t)} tiles, {int(t['is_agg'].sum())} aggregate "
+            f"({100*t['is_agg'].mean():.1f}%), {int((~found).sum())} tiles missing from bank")
+
+    if not rows:
+        raise SystemExit("no usable tiles — check section ids and the bank grid")
+
+    T = pd.concat([r[0] for r in rows], ignore_index=True)
+    E = np.vstack(embs)
+    C = np.vstack([r[1] for r in rows])
+    y = T["is_agg"].to_numpy().astype(int)
+    grp = T["section"].to_numpy()
+    say(f"\n**{len(T)} tiles, {y.sum()} aggregate, {len(set(grp))} sections**\n")
+    if y.sum() < 20 or (1 - y).sum() < 20 or len(set(grp)) < 2:
+        say("Too few tiles or sections for a held-out test — widen --max-sections "
+            "or loosen --lymphoid-frac.")
+        open(args.out, "w").write("\n".join(L) + "\n")
+        return
+
+    def auroc(M, name):
+        """leave-one-section-out AUROC — never tests on a section it trained on"""
+        aucs = []
+        for tr, te in LeaveOneGroupOut().split(M, y, grp):
+            if len(set(y[tr])) < 2 or len(set(y[te])) < 2:
+                continue
+            s = StandardScaler().fit(M[tr])
+            clf = LogisticRegression(max_iter=2000, class_weight="balanced")
+            clf.fit(s.transform(M[tr]), y[tr])
+            aucs.append(roc_auc_score(y[te], clf.predict_proba(s.transform(M[te]))[:, 1]))
+        return name, (float(np.mean(aucs)) if aucs else np.nan), len(aucs)
+
+    say("## Leave-one-section-out AUROC\n")
+    say("| representation | AUROC | folds |")
+    say("|---|---|---|")
+    res = [
+        auroc(E, f"**SIGMMA `{args.key}`**"),
+        auroc(C, "baseline: lymphoid fraction (the label itself — sanity ceiling)"),
+        auroc(T[["tls_score"]].to_numpy(), "baseline: MintFlow TLS module score"),
+        auroc(T[["n_cells"]].to_numpy(), "baseline: cell density only"),
+    ]
+    for n, a, k in res:
+        say(f"| {n} | {a:.3f} | {k} |")
+    say("")
+    sig = res[0][1]
+    dens = res[3][1]
+    say(f"**Read this as:** SIGMMA at {sig:.3f}. If it is not clearly above the "
+        f"cell-density baseline ({dens:.3f}), the embedding is tracking how many cells are "
+        "in a tile, not lymphoid organisation — and Q2/Q3 are not worth running yet.\n")
+    if sig < 0.65:
+        say("**Q1 looks weak.** Before concluding, try: `--scale meso`, a different `--key` "
+            "(D2), pooling tiles per aggregate, or a stricter `--lymphoid-frac`.")
+    open(args.out, "w").write("\n".join(L) + "\n")
+    print(f"\nwrote {args.out}")
+
+
+if __name__ == "__main__":
+    main()

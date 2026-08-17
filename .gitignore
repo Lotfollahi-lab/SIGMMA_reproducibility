@@ -1,4 +1,39 @@
+# ── OS / editor ──────────────────────────────────────────────
 .DS_Store
 **/.DS_Store
+.ipynb_checkpoints/
+# Office lock files
+~$*
+
+# ── Python ───────────────────────────────────────────────────
 __pycache__/
 *.pyc
+*.egg-info/
+.venv/
+
+# ── Working journal — personal notes, not shared ─────────────
+notes/
+**/notes/
+
+# ── Data: large, regenerable, or lives on lustre ─────────────
+*.h5ad
+*.h5
+*.parquet
+*.zarr/
+**/data/raw/
+**/data/processed/
+**/data/external/
+
+# ── Generated outputs and cluster logs ───────────────────────
+logs/
+*.out
+*.err
+*_report.md
+inspect_small.md
+inspect_big.md
+**/results/figures/
+**/results/tables/
+
+# ── Papers: PDFs are not ours to redistribute; INDEX is ──────
+**/papers/*
+!**/papers/INDEX.md

@@ -25,12 +25,22 @@ bt_hint = re.compile(r"\b(b[ -_]?cell|t[ -_]?cell|cd4|cd8|treg|tfh|plasma|germin
                      r"memory|lymphocyte|lymphoid|nk)\b", re.I)
 
 
-def describe(path, max_levels, out):
+def levels(s):
+    """(n_levels, categories or None) without materialising a string array."""
+    if isinstance(s.dtype, pd.CategoricalDtype):
+        cats = [str(x) for x in s.cat.categories]
+        return len(cats), cats
+    return int(s.nunique(dropna=True)), None
+
+
+def describe(path, max_levels, out, fh):
     import anndata as ad
 
     def say(s=""):
         print(s, flush=True)
         out.append(s)
+        fh.write(s + "\n")
+        fh.flush()          # survive an OOM kill: everything so far is on disk
 
     say(f"\n---\n\n## `{path}`\n")
     p = Path(path)
@@ -39,7 +49,10 @@ def describe(path, max_levels, out):
         hint = f" (does `{alt.name}` exist? the given suffix may be a typo)" if p.suffix != ".h5ad" else ""
         say(f"**MISSING — not readable at this path.**{hint}\n")
         return
-    say(f"size on disk: {p.stat().st_size / 1e9:.2f} GB\n")
+    gb = p.stat().st_size / 1e9
+    say(f"size on disk: {gb:.2f} GB\n")
+    if gb > 20:
+        say(f"> Large object - if this job is killed, rerun this path alone with more memory.\n")
 
     try:
         a = ad.read_h5ad(path, backed="r")
@@ -56,20 +69,19 @@ def describe(path, max_levels, out):
     cands = [c for c in a.obs.columns if label_hint.search(str(c))]
     say(f"### Candidate label columns: {len(cands)}\n")
     for c in cands:
-        s = a.obs[c]
-        n = s.nunique(dropna=True)
-        flag = ""
-        vals = s.astype(str)
-        if n <= max_levels and bt_hint.search(" ".join(vals.unique()[:2000])):
-            flag = "  **<- resolves B/T**"
-        say(f"**`{c}`** — {n} levels{flag}")
+        col = a.obs[c]
+        n, cats = levels(col)
+        vc = col.value_counts(dropna=False)          # categorical-safe, no string array
+        probe = cats if cats is not None else [str(x) for x in vc.index[:2000]]
+        flag = "  **<- resolves B/T**" if bt_hint.search(" ".join(probe)) else ""
+        say(f"**`{c}`** - {n} levels{flag}")
         if n <= max_levels:
-            vc = vals.value_counts()
             say("```")
             say(vc.to_string())
             say("```")
         else:
-            say(f"  (too many levels to list; top 10: {', '.join(vals.value_counts().index[:10])})")
+            top = ", ".join(str(x) for x in vc.index[:10])
+            say(f"  (too many levels to list; top 10: {top})")
         say("")
 
     # --- was it filtered?
@@ -78,7 +90,7 @@ def describe(path, max_levels, out):
     if cnts:
         say("### Count / QC columns — a hard floor means they already filtered\n")
         d = a.obs[cnts].describe(percentiles=[.01, .05, .5, .95]).T
-        say(d.to_markdown())
+        say("```"); say(d.to_string()); say("```")
         say("")
         for c in cnts:
             v = a.obs[c].to_numpy()
@@ -94,9 +106,9 @@ def describe(path, max_levels, out):
     if secs:
         say("### Section / donor columns\n")
         for c in secs:
-            n = a.obs[c].nunique(dropna=True)
-            ex = ", ".join(map(str, pd.unique(a.obs[c].astype(str))[:5]))
-            say(f"- `{c}` — {n} unique · e.g. {ex}")
+            n, cats = levels(a.obs[c])
+            head = cats[:5] if cats is not None else [str(x) for x in a.obs[c].head(5)]
+            say(f"- `{c}` - {n} unique - e.g. {', '.join(head)}")
         say("")
 
     # --- provenance left in uns
@@ -118,14 +130,16 @@ def main():
     p.add_argument("--out", default="inspect_report.md")
     args = p.parse_args()
 
-    out = ["# Annotation object inspection\n"]
-    for path in args.paths:
-        try:
-            describe(path, args.max_levels, out)
-        except Exception as e:
-            out.append(f"\n**{path}: failed — {e}**\n")
-            print(f"{path}: failed — {e}")
-    Path(args.out).write_text("\n".join(out) + "\n")
+    out = []
+    with open(args.out, "w") as fh:
+        fh.write("# Annotation object inspection\n")
+        for path in args.paths:
+            try:
+                describe(path, args.max_levels, out, fh)
+            except Exception as e:
+                msg = f"\n**{path}: failed - {e}**\n"
+                fh.write(msg); fh.flush()
+                print(msg)
     print(f"\nwrote {args.out}")
 
 

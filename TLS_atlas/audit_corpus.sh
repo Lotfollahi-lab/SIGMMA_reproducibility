@@ -15,11 +15,13 @@
 #BSUB -R "select[mem>8000] rusage[mem=8000] span[hosts=1]"
 #BSUB -o logs/tls_audit.%J.out
 #BSUB -e logs/tls_audit.%J.err
-#BSUB -G PLACEHOLDER_GROUP
+# farm22 rejects the sXXXX cost-code groups (they are for the GPU clusters only):
+# use team361 here, s10396 on cub22/tiger22.
+#BSUB -G team361
 
 set -euo pipefail
 export OMP_NUM_THREADS=1
 
 source /nfs/team361/zh4/Environments/sigmma2/bin/activate
-cd PLACEHOLDER_YOUR_CHECKOUT/TLS_atlas
-python audit_corpus.py --all-tissues --out /lustre/scratch126/cellgen/lotfollahi/PLACEHOLDER_USER/TLS/audit_report.md
+cd ~/TLS_atlas
+python audit_corpus.py --all-tissues --out /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/audit_report.md

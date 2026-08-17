@@ -51,6 +51,27 @@ joint embedding). Those are new stages 6–10, not rewrites of 1–5.
 
 ---
 
+## Two phases — validate, then extend
+
+Reframed 2026-08-14 (see D12, D14). Colleagues' published work on these same datasets —
+MintFlow for ccRCC, Steele et al. for skin — derived their structures **without** SIGMMA, so
+they are an external gold standard rather than competing analysis.
+
+> **Phase A — validation.** Does the SIGMMA joint embedding recover structures experts defined
+> independently? Ground truth: MintFlow's ccRCC TLS and its T cell states; Steele et al.'s 26
+> skin niches. Tests V1–V6 in D14, including baselines (joint vs image-only vs ST-only vs
+> pseudobulk vs composition) — without those there is no validation, only a demonstration.
+> **Uses data already on disk. Blocked only on D2.**
+>
+> **Phase B — extension.** The 12 tissues nobody has labelled; cross-organ retrieval; liver and
+> lung; the conserved programme. This is where the novel claim lives.
+
+WP4 shrinks accordingly: where MintFlow and Steele et al. have labelled structures, use theirs;
+build a caller only for tissues nobody has annotated.
+
+**Critical path is now the section-ID join** — those papers label *cells*, SIGMMA embeds
+*256px tiles*, so validation needs cells → tiles → bank rows. Answerable today, blocks Phase A.
+
 ## Work packages
 
 Dependencies: WP0 → WP1 → WP2 → WP3. WP4 → WP5 → WP6. WP4 needs WP1 **only** for the

@@ -31,8 +31,20 @@ markers = {
     "T core": ["CD3D", "CD3E", "CD2", "TRAC"],
     "T subsets": ["CD4", "CD8A", "FOXP3", "CTLA4"],
     "Tfh/exhaustion": ["CXCL13", "PDCD1", "ICOS", "TOX"],
-    "TLS stroma/chemokine": ["CCL19", "CCL21", "CXCL12", "LTB", "CR2", "PDPN"],
-    "DC/APC": ["LAMP3", "CD83", "HLA-DRA", "CLEC9A"],
+    # pre-specified WP6 positive control: the homeostatic chemokines that organise
+    # SLO/TLS zones (Schumacher & Thommen Science 2022). CXCL13 -> B zone via CXCR5,
+    # CCL19/CCL21 -> T zone via CCR7. If these are not on the panel, WP6 cannot
+    # recover the known logic and any novel claim is unanchored.
+    "TLS chemokine logic": ["CXCL13", "CCL19", "CCL21", "CXCL12"],
+    # 12-chemokine TLS signature (Coppola et al., cited in Fridman Immunity 2023)
+    "12chem signature": ["CCL2", "CCL3", "CCL4", "CCL5", "CCL8", "CCL18", "CCL19",
+                         "CCL21", "CXCL9", "CXCL10", "CXCL11", "CXCL13"],
+    # LTi -> LTo machinery driving lymphoid neogenesis
+    "LTi/LTo machinery": ["LTA", "LTB", "LTBR", "TNFSF14", "RORC", "ID2", "IL7R",
+                          "CXCR5", "CCR7", "PDPN"],
+    # maturity grading (Fridman Immunity 2023): early -> primary follicle -> secondary/GC
+    "TLS maturity": ["CR2", "FCER2", "LAMP3", "BCL6", "AICDA", "MKI67", "CD83"],
+    "DC/APC": ["HLA-DRA", "CLEC9A", "CD1C"],
 }
 
 
