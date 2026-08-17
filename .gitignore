@@ -29,6 +29,7 @@ logs/
 *.out
 *.err
 *_report.md
+q1_*.md
 inspect_small.md
 inspect_big.md
 **/results/figures/
