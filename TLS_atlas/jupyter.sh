@@ -35,5 +35,7 @@ echo "tunnel from your Mac:"
 echo "  ssh -N -L 8899:$(hostname):8899 ss69@farm22"
 echo "=============================================="
 
-cd ~/TLS_atlas
+# Run from wherever the job was submitted, so this works from any checkout.
+# LSF sets LS_SUBCWD to the submission directory; $PWD is the fallback if run directly.
+cd "${LS_SUBCWD:-$PWD}"
 python -m jupyter lab --no-browser --ip=0.0.0.0 --port=8899 --ServerApp.allow_origin='*'

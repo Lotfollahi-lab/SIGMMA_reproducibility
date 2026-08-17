@@ -23,5 +23,7 @@ set -euo pipefail
 export OMP_NUM_THREADS=1
 
 source /nfs/team361/zh4/Environments/sigmma2/bin/activate
-cd ~/TLS_atlas
+# Run from wherever the job was submitted, so this works from any checkout.
+# LSF sets LS_SUBCWD to the submission directory; $PWD is the fallback if run directly.
+cd "${LS_SUBCWD:-$PWD}"
 python audit_corpus.py --all-tissues --out /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/audit_report.md
