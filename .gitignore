@@ -34,6 +34,9 @@ inspect_big.md
 **/results/figures/
 **/results/tables/
 
-# ── Papers: PDFs are not ours to redistribute; INDEX is ──────
-**/papers/*
-!**/papers/INDEX.md
+# ── Project material kept out of the code repo ───────────────
+# Planning docs, slide decks and papers live locally, not in the
+# reproducibility repo. They are still on disk, just untracked.
+**/docs/
+**/papers/
+**/slides/
