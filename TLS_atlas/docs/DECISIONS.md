@@ -785,3 +785,88 @@ tissue and the Q1 AUROC against the `score_genes` run. Cost is one array job. Do
 two within a corpus.
 
 **Decided:** _pending._
+
+---
+
+## D20 — The atlas's germinal-centre step measures proliferation, not germinal centres
+
+**Status: MEASURED 2026-08-18.** · **Amends:** D18. · **Blocks:** WP4, and any P-vs-S claim.
+
+First full run of the transcriptomic grader: 998 TLS, 184 sections, 8 tissues;
+624 gradeable after excluding 374 TLS on the 253–470-gene panel.
+(`grades_st_kmeans.parquet`, job 445210 + 446505.)
+
+**Step 1 (E-TLS vs mature) is sound, and rule-insensitive.**
+
+| | mature | early |
+|---|---|---|
+| n | 67 | 557 |
+| q95 CR2 | 0.328 | **0.004** |
+| q95 FCER2 | 0.764 | **0.000** |
+
+silhouette 0.931. The early group is at essentially zero for both FDC markers, so the
+split is detected-vs-absent, not a cut through a continuum. **This settles the D4
+question for step 1:** the absolute rule finds 70 FDC+ against k-means' 67 — relative
+and absolute agree to within 3 TLS, because there is no continuum to threshold.
+
+**Step 2 (P-TLS vs S-TLS) is invalid as implemented.**
+
+| | S-TLS | P-TLS |
+|---|---|---|
+| q95 BCL6 | 0.149 | **0.173** ← higher in the *negative* group |
+| q95 MKI67 | 0.722 | 0.000 |
+
+centroids `[[-0.237, -0.609], [-0.306, 1.654]]` — the BCL6 coordinate is effectively
+identical between clusters; MKI67 supplies the entire separation. MKI67 marks any
+dividing cell, tumour included, so "S-TLS" here means *sits somewhere proliferative*,
+not *has a germinal centre*.
+
+Why it works in the paper and not here: the atlas runs on iStar-imputed Visium, where
+imputation smooths sparse genes. On raw Xenium counts BCL6 is too sparse to survive a
+95th percentile over member cells, while MKI67 is abundant. This is a porting failure,
+not a flaw in the published method.
+
+**Consequences.**
+- No P-vs-S claim may be made from the atlas markers. S-TLS n=14 is underpowered
+  regardless, so this arm is dead twice over.
+- The maturity analysis is **binary — E vs mature (557 vs 67)** — until step 2 is fixed.
+- `AICDA` and `LAMP3` are now extracted alongside the four atlas markers so alternatives
+  can be tested without re-running the array. AICDA (class-switch recombination) is the
+  specific GC marker; LAMP3 marks the DC-LAMP+ DCs defining an early TLS in Fridman's
+  scheme (PMID 37699391).
+- `grade_tls_corpus.py` now reports each marker's share of the split and warns when one
+  marker dominates (>80%) or runs backwards. This failure will not pass unnoticed again.
+
+**Decided:** step 2 stays disabled for claims until an alternative marker pair is
+measured. Step 1 is adopted.
+
+---
+
+## D21 — The gene and H&E graders disagree; the gene grade is primary
+
+**Status: MEASURED 2026-08-18.** · **Confirms:** D18. · **Blocks:** WP4, WP5 figures.
+
+The two graders on the same 624 TLS:
+
+| ST \ YOLO | E-TLS | P-TLS | S-TLS |
+|---|---|---|---|
+| **E-TLS** | 493 | 35 | 29 |
+| **P-TLS** | 30 | 19 | 4 |
+| **S-TLS** | 5 | 6 | 3 |
+
+exact agreement 0.825, **Cohen kappa 0.257**. E-vs-mature only: 0.841, kappa 0.305.
+
+The raw agreement is flattering — both graders call almost everything E-TLS, so they
+agree by default. Kappa is what survives that correction, and 0.26 is fair at best.
+Concretely: ST calls 67 mature, YOLO calls 96, and **only 32 are mature under both**.
+
+Combined with D16 (H&E at chance in this corpus, twice, by independent methods), this
+is the evidence D18 was provisional on. **The gene grade is the primary maturity call;
+the YOLO grade is reported as an independent comparator, not as an alternative answer.**
+
+The disagreement is itself usable: where the two graders differ, the SIGMMA embedding
+can arbitrate — does its structure align with the gene call or the image call? That is a
+better question than either grader alone and is the design behind the WP5 figure.
+
+**Decided:** gene grade primary. Report kappa and the crosstab in the paper; do not
+present the two as interchangeable.

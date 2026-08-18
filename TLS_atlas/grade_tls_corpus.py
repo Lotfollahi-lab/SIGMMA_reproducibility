@@ -14,9 +14,17 @@ for one TLS depends on the rest of the cohort -- that pooling is done here.
       are there to make that failure visible rather than silent.
 
   --rule absolute (the alternative in docs/DECISIONS.md D4)
-      a TLS is FDC+ if >= --min-frac of its member cells express CR2 or FCER2, and
-      GC+ if >= --min-frac express BCL6 or MKI67. Cohort-independent, so a section
-      can legitimately come back with no mature TLS at all.
+      a TLS is FDC+ if >= --min-frac of its member cells express any step-1 marker, and
+      GC+ if >= --min-frac express any step-2 marker. Cohort-independent, so a section
+      can legitimately come back with no mature TLS at all. On the 2026-08-18 run the two
+      rules agreed on step 1 to within 3 TLS (70 vs 67), because the data is effectively
+      zero/non-zero there rather than continuous.
+
+Marker sets are --fdc-markers/--gc-markers. The atlas step-2 pair BCL6,MKI67 does NOT
+work on this corpus: MKI67 supplied the entire split while BCL6 ran backwards, so the
+call measured proliferation, not germinal centres (D20). Every run now reports each
+marker's share of the separation and warns when one dominates or runs backwards. The
+output filename carries the marker sets so runs do not overwrite each other.
 
 Writes grades/grades_st.parquet and, where subtypes/*.parquet exist, prints the
 crosstab of this ST grade against the H&E YOLO grade from subtype_tls_section.py.
@@ -32,21 +40,24 @@ from sklearn.metrics import cohen_kappa_score, silhouette_score
 
 import tls_common as tc
 
-FDC_MARKERS = ["CR2", "FCER2"]
-GC_MARKERS = ["BCL6", "MKI67"]
+FDC_MARKERS = ["CR2", "FCER2"]      # atlas default, overridden by --fdc-markers
+GC_MARKERS = ["BCL6", "MKI67"]      # atlas default, overridden by --gc-markers
 
 
-def load_marker_stats(pct):
+def load_marker_stats(pct, fdc, gc):
     d = tc.out_root / "marker_stats"
     files = sorted(d.glob("*.parquet"))
     if not files:
         raise SystemExit(f"no marker stats in {d} -- run grade_tls_section.py first")
     df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
     df = df[df["tls_id"].notna()].reset_index(drop=True)
-    for g in FDC_MARKERS + GC_MARKERS:
+    for g in fdc + gc:
         col = f"q{int(pct)}_{g}"
         if col not in df.columns:
-            raise SystemExit(f"{col} missing -- marker stats written with a different --pct?")
+            raise SystemExit(
+                f"{col} not in the marker stats. Either --pct differs from the run, or "
+                f"{g} was never extracted -- add it to ALT_MARKERS in grade_tls_section.py "
+                "and re-run grade_tls_array.sh with --overwrite.")
     if "n_genes" not in df.columns:
         raise SystemExit("n_genes missing from marker stats -- these were written before "
                          "the panel-size check existed. Re-run grade_tls_array.sh with "
@@ -75,7 +86,13 @@ def kmeans_split(Z, seed):
     pos = km.labels_ == pos_lab
     gap = float(np.linalg.norm(km.cluster_centers_[0] - km.cluster_centers_[1]))
     sil = float(silhouette_score(Z, km.labels_)) if len(set(km.labels_)) > 1 and len(Z) > 2 else np.nan
-    return pos, {"centroid_gap": gap, "silhouette": sil,
+    # Which marker actually drove the split? A 2-marker step where one marker supplies
+    # ~all of the centroid separation is not measuring what its name says -- that is
+    # exactly how the atlas GC step failed here, MKI67 doing everything while BCL6 ran
+    # backwards (D20). Reported every run so it cannot pass unnoticed again.
+    d = np.abs(km.cluster_centers_[0] - km.cluster_centers_[1])
+    share = (d / d.sum()).tolist() if d.sum() > 0 else [np.nan] * len(d)
+    return pos, {"centroid_gap": gap, "silhouette": sil, "share": share,
                  "centroids": km.cluster_centers_.round(3).tolist(),
                  "n_pos": int(pos.sum()), "n_neg": int((~pos).sum())}
 
@@ -85,15 +102,31 @@ def report(step, markers, diag, df, pos, pct):
     print(f"   n = {len(df)}   positive = {diag['n_pos']}   negative = {diag['n_neg']}")
     print(f"   centroid gap = {diag['centroid_gap']:.3f}   silhouette = {diag['silhouette']:.3f}")
     print(f"   centroids (z) = {diag['centroids']}")
-    for g in markers:
+    flipped = []
+    for g, sh in zip(markers, diag["share"]):
         col = f"q{int(pct)}_{g}"
-        print(f"   raw {col}: positive mean {df.loc[pos, col].mean():.3f}   "
-              f"negative mean {df.loc[~pos, col].mean():.3f}")
+        hi, lo = df.loc[pos, col].mean(), df.loc[~pos, col].mean()
+        print(f"   raw {col}: positive mean {hi:.3f}   negative mean {lo:.3f}   "
+              f"drives {100 * sh:.0f}% of the split")
+        if hi < lo:
+            flipped.append(g)
+    if flipped:
+        print(f"   *** WARNING: {', '.join(flipped)} is HIGHER in the negative group. "
+              "This step is not measuring what its name says.")
+    if max(diag["share"]) > 0.8 and len(markers) > 1:
+        lead = markers[int(np.argmax(diag["share"]))]
+        print(f"   *** WARNING: {lead} supplies {100 * max(diag['share']):.0f}% of the "
+              "separation -- effectively a one-marker split.")
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--rule", default="kmeans", choices=["kmeans", "absolute"])
+    p.add_argument("--fdc-markers", default=",".join(FDC_MARKERS),
+                   help="step 1 markers, comma-separated")
+    p.add_argument("--gc-markers", default=",".join(GC_MARKERS),
+                   help="step 2 markers. The atlas pair BCL6,MKI67 fails on this corpus "
+                        "(D20); AICDA,BCL6 is the specific-GC alternative")
     p.add_argument("--fit-scope", default="corpus", choices=["corpus", "tissue"],
                    help="kmeans only: pool all TLS (atlas) or fit within each tissue")
     p.add_argument("--min-frac", type=float, default=0.05,
@@ -109,11 +142,14 @@ def main():
     p.add_argument("--out", default=None)
     args = p.parse_args()
 
-    df, n_sections = load_marker_stats(args.pct)
+    fdc = [g.strip() for g in args.fdc_markers.split(",") if g.strip()]
+    gc = [g.strip() for g in args.gc_markers.split(",") if g.strip()]
+    df, n_sections = load_marker_stats(args.pct, fdc, gc)
+    print(f"step 1 markers: {fdc}   step 2 markers: {gc}")
     print(f"{len(df)} TLS from {n_sections} sections, {df['tissue'].nunique()} tissues")
 
-    fdc_cols = [f"q{int(args.pct)}_{g}" for g in FDC_MARKERS]
-    gc_cols = [f"q{int(args.pct)}_{g}" for g in GC_MARKERS]
+    fdc_cols = [f"q{int(args.pct)}_{g}" for g in fdc]
+    gc_cols = [f"q{int(args.pct)}_{g}" for g in gc]
     df["grade_st"] = pd.NA
     df["grade_reason"] = ""
 
@@ -157,25 +193,29 @@ def main():
         groups = work["tissue"] if args.fit_scope == "tissue" else None
         Z = zscore(work, fdc_cols + gc_cols, groups)
         mature, d1 = kmeans_split(Z[["z_" + c for c in fdc_cols]].to_numpy(), args.seed)
-        report("step 1  E-TLS vs mature", FDC_MARKERS, d1, work, mature, args.pct)
+        report("step 1  E-TLS vs mature", fdc, d1, work, mature, args.pct)
 
         sub = work[mature]
         Zs = Z.loc[sub.index, ["z_" + c for c in gc_cols]].to_numpy()
+        gc_markers = gc
         if len(sub) >= 2:
-            gc, d2 = kmeans_split(Zs, args.seed)
-            report("step 2  P-TLS vs S-TLS", GC_MARKERS, d2, sub, gc, args.pct)
+            is_gc, d2 = kmeans_split(Zs, args.seed)
+            report("step 2  P-TLS vs S-TLS", gc_markers, d2, sub, is_gc, args.pct)
         else:
-            gc = np.zeros(len(sub), bool)
+            is_gc = np.zeros(len(sub), bool)
             print(f"\n-- step 2 skipped: only {len(sub)} mature TLS --")
 
         grade = pd.Series("E-TLS", index=work.index)
-        grade[sub.index] = np.where(gc, "S-TLS", "P-TLS")
+        grade[sub.index] = np.where(is_gc, "S-TLS", "P-TLS")
         for c in Z.columns:
             work[c] = Z[c]
     else:
         fp = lambda g: work[f"frac_pos_{g}"].fillna(0.0)
-        fdc_pos = (fp("CR2") >= args.min_frac) | (fp("FCER2") >= args.min_frac)
-        gc_pos = (fp("BCL6") >= args.min_frac) | (fp("MKI67") >= args.min_frac)
+        import functools, operator
+        any_over = lambda gs: functools.reduce(
+            operator.or_, [fp(g) >= args.min_frac for g in gs])
+        fdc_pos = any_over(fdc)
+        gc_pos = any_over(gc)
         grade = pd.Series("E-TLS", index=work.index)
         grade[fdc_pos & ~gc_pos] = "P-TLS"
         grade[fdc_pos & gc_pos] = "S-TLS"
@@ -218,8 +258,9 @@ def main():
     else:
         print("\n(no subtypes/*.parquet -- skipping comparison with the YOLO grader)")
 
+    tag = f"{args.rule}_{'-'.join(fdc)}_{'-'.join(gc)}".lower()
     out = (Path(args.out) if args.out
-           else tc.out_root / "grades" / f"grades_st_{args.rule}.parquet")
+           else tc.out_root / "grades" / f"grades_st_{tag}.parquet")
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(out, index=False)
     print(f"\n-> {out}")

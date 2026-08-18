@@ -30,6 +30,12 @@ from detect_tls_section import detect, mpp, signature_score
 # atlas grading markers: step 1 splits on FDC presence, step 2 on germinal centre
 FDC_MARKERS = ["CR2", "FCER2"]
 GC_MARKERS = ["BCL6", "MKI67"]
+# Not used by the atlas rule. Extracted anyway so grade_tls_corpus.py can swap markers
+# without re-running 184 jobs -- AICDA is the specific germinal-centre marker (activation-
+# induced deaminase, class-switch recombination) and LAMP3 marks the DC-LAMP+ DCs that
+# define an early TLS in Fridman's scheme. The 2026-08-18 run showed the atlas's own GC
+# pair failing here: MKI67 drove the whole split while BCL6 ran backwards (D20).
+ALT_MARKERS = ["AICDA", "LAMP3"]
 
 
 def marker_columns(X, names, markers):
@@ -97,7 +103,7 @@ def main():
         raise SystemExit(f"[{args.idx}] {section}: no detections at {det_pq} "
                          "-- run detect_tls_section.py first")
 
-    markers = FDC_MARKERS + GC_MARKERS
+    markers = FDC_MARKERS + GC_MARKERS + ALT_MARKERS
     det = pd.read_parquet(det_pq)
     if len(det) == 0:
         cols = ["tls_id", "section", "tissue", "n_cells", "n_genes"]
