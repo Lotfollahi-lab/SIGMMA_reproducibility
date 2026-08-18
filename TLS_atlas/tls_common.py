@@ -138,6 +138,11 @@ class Bank:
             ys = h["y_start"][:].astype(int)
         self.row = {(s, int(x), int(y)): i for i, (s, x, y) in enumerate(zip(sid, xs, ys))}
 
+    def keys(self):
+        """Embedding datasets this bank actually holds, e.g. st_emb_macro, image_emb_meso."""
+        with h5py.File(self.h5, "r") as h:
+            return {k for k in h.keys() if k.endswith(("_micro", "_meso", "_macro"))}
+
     def fetch(self, section_id, tiles, key=None):
         # tiles: list of (x_start, y_start); returns (emb[n_found, d], found_mask)
         key = key or f"st_emb_{self.scale}"
