@@ -43,3 +43,6 @@ inspect_big.md
 # what stop work being redone, and they need a copy that is not one laptop.
 **/papers/
 **/slides/
+
+# Downloaded atlas assets (Cho et al. 2026): gene signature + YOLO weights, ~52 MB
+**/Pan-Cancer_Spatial_Atlas_TLS-main/

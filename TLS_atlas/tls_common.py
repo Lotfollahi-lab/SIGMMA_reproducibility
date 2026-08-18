@@ -4,6 +4,7 @@ Light imports at module level (numpy/h5py/zarr/scipy/pandas). Torch + the sigmma
 package are imported lazily inside load_model/encode_crop so the detection,
 subtyping and assembly steps can import this without the model stack.
 """
+import os
 from pathlib import Path
 
 import h5py
@@ -12,18 +13,26 @@ import pandas as pd
 import scipy.sparse as sp
 import zarr
 
-repo_root = Path("/nfs/users/nfs_z/zh4/Important/Zichen_codebase/SIGMMA")
-tls_repo = repo_root / "TLS_atlas/Pan-Cancer_Spatial_Atlas_TLS-main"
+# Third-party assets from the published atlas (Cho et al., Science 2026): the TLS gene
+# signature and the two shipped YOLO weights. Downloaded, not authored here, and not in
+# git -- kept next to the scripts so they follow the checkout instead of pointing into
+# anyone's home directory. Override with TLS_ASSETS if they live elsewhere.
+tls_repo = Path(os.environ.get(
+    "TLS_ASSETS", Path(__file__).resolve().parent / "Pan-Cancer_Spatial_Atlas_TLS-main"))
 signature_dir = tls_repo / "data/TLS_signature"
 yolo_step1 = tls_repo / "data/TLS_classification_HE_YOLO_step1.pt"
 yolo_step2 = tls_repo / "data/TLS_classification_HE_YOLO_step2.pt"
 
-# Two roots, and the distinction matters: zh4's area is Zichen's, so we READ from it and
-# never write there. Everything this project produces goes under ss69. Outputs made before
-# 2026-08-18 still live in in_root, so resolve() falls back to it for reads -- that keeps
-# the existing detections/ and subtypes/ usable without copying 3,432 regions around.
-in_root = Path("/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS")   # read-only
-out_root = Path("/lustre/scratch126/cellgen/lotfollahi/ss69/TLS")        # ours to write
+# Everything this project writes goes under ss69. Nothing is ever written to zh4.
+out_root = Path(os.environ.get(
+    "TLS_OUT_ROOT", "/lustre/scratch126/cellgen/lotfollahi/ss69/TLS"))
+
+# Read-only fallback for artefacts produced before 2026-08-18, which landed in Zichen's
+# area because out_root used to point there. resolve() prefers out_root and falls back
+# here, so those runs stay usable until they are copied across; set TLS_IN_ROOT empty
+# once they have been, and the fallback disappears.
+in_root = Path(os.environ.get(
+    "TLS_IN_ROOT", "/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS"))
 
 # merged local bank: symlinks to dj16's 12 tissue banks + locally built CTCL.h5
 # and adrenocortical_carcinoma.h5 (same checkpoint/forward, one embedding space)
@@ -38,7 +47,7 @@ def resolve(*parts):
     address out_root directly -- never write through this.
     """
     ours = out_root.joinpath(*parts)
-    if ours.exists():
+    if ours.exists() or not str(in_root):
         return ours
     theirs = in_root.joinpath(*parts)
     return theirs if theirs.exists() else ours  # non-existent: report ours in the error
@@ -47,7 +56,8 @@ def resolve(*parts):
 def resolve_glob(subdir, pattern="*.parquet"):
     """Every matching file from both roots, ours winning on a name clash."""
     found = {}
-    for root in (in_root, out_root):
+    roots = (in_root, out_root) if str(in_root) else (out_root,)
+    for root in roots:
         d = root / subdir
         if d.is_dir():
             for f in sorted(d.glob(pattern)):
