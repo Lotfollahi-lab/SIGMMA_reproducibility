@@ -4,8 +4,8 @@
 #BSUB -n 2
 #BSUB -M 32000
 #BSUB -R "select[mem>32000] rusage[mem=32000] span[hosts=1]"
-#BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/gaba_prox.%J.%I.out
-#BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/gaba_prox.%J.%I.err
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/gaba_prox.%J.%I.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/gaba_prox.%J.%I.err
 #BSUB -G team361
 
 # Per-TLS GABA-neighbourhood covariates. CPU only — no GPU, no container.

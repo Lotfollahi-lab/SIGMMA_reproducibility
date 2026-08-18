@@ -44,8 +44,8 @@ def main():
         print(f"[{args.idx}] {section}: anndata exist, skipping")
         return
 
-    sub_pq = tc.out_root / "subtypes" / f"{section}.parquet"
-    det_pq = tc.out_root / "detections" / f"{section}.parquet"
+    sub_pq = tc.resolve("subtypes", f"{section}.parquet")
+    det_pq = tc.resolve("detections", f"{section}.parquet")
     src = sub_pq if sub_pq.exists() else det_pq
     tls = pd.read_parquet(src)
     if len(tls) == 0 or "x0" not in tls.columns:

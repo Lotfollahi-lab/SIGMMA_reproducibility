@@ -5,8 +5,8 @@
 #BSUB -n 4
 #BSUB -M 32000
 #BSUB -R "select[mem>32000] rusage[mem=32000] span[hosts=1]"
-#BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/detect_tls.%J.%I.out
-#BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/detect_tls.%J.%I.err
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/detect_tls.%J.%I.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/detect_tls.%J.%I.err
 #BSUB -G s10396
 
 # ST-signature TLS detection (CPU; no container/prep needed). For optional HookNet

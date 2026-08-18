@@ -25,7 +25,7 @@ def main():
     df = tc.load_corpus()
     row = df.iloc[args.idx - 1]
     section = row["sample_name"]
-    det_pq = tc.out_root / "detections" / f"{section}.parquet"
+    det_pq = tc.resolve("detections", f"{section}.parquet")
     out_pq = tc.out_root / "subtypes" / f"{section}.parquet"
     out_pq.parent.mkdir(parents=True, exist_ok=True)
     crop_dir = tc.out_root / "crops" / row["tissue"] / section

@@ -6,8 +6,8 @@
 #BSUB -n 4
 #BSUB -M 24000
 #BSUB -R "select[mem>24000] rusage[mem=24000] span[hosts=1]"
-#BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/subtype_tls.%J.%I.out
-#BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/subtype_tls.%J.%I.err
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/subtype_tls.%J.%I.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/subtype_tls.%J.%I.err
 #BSUB -G s10396
 
 source /nfs/team361/zh4/Environments/tls_yolo/bin/activate

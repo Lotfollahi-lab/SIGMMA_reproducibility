@@ -4,8 +4,8 @@
 #BSUB -n 1
 #BSUB -M 4000
 #BSUB -R "select[mem>4000] rusage[mem=4000]"
-#BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/panel_cov.%J.out
-#BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/panel_cov.%J.err
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/panel_cov.%J.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/panel_cov.%J.err
 #BSUB -G team361
 
 # Which sections have all four grading markers, and how big is the biggest one.

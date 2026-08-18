@@ -144,12 +144,12 @@ def main():
         return
 
     # TLS come from detection; subtypes are joined when the YOLO pass has run.
-    det_pq = tc.out_root / "detections" / f"{section}.parquet"
+    det_pq = tc.resolve("detections", f"{section}.parquet")
     if not det_pq.exists():
         print(f"[{args.idx}] {section}: no detections — run detect_tls_section.py first")
         return
     det = pd.read_parquet(det_pq)
-    sub_pq = tc.out_root / "subtypes" / f"{section}.parquet"
+    sub_pq = tc.resolve("subtypes", f"{section}.parquet")
     if sub_pq.exists():
         sub = pd.read_parquet(sub_pq)
         keep = [c for c in ("tls_id", "tls_subtype", "step1_conf") if c in sub.columns]

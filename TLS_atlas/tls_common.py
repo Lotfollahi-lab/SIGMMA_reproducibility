@@ -18,11 +18,41 @@ signature_dir = tls_repo / "data/TLS_signature"
 yolo_step1 = tls_repo / "data/TLS_classification_HE_YOLO_step1.pt"
 yolo_step2 = tls_repo / "data/TLS_classification_HE_YOLO_step2.pt"
 
+# Two roots, and the distinction matters: zh4's area is Zichen's, so we READ from it and
+# never write there. Everything this project produces goes under ss69. Outputs made before
+# 2026-08-18 still live in in_root, so resolve() falls back to it for reads -- that keeps
+# the existing detections/ and subtypes/ usable without copying 3,432 regions around.
+in_root = Path("/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS")   # read-only
+out_root = Path("/lustre/scratch126/cellgen/lotfollahi/ss69/TLS")        # ours to write
+
 # merged local bank: symlinks to dj16's 12 tissue banks + locally built CTCL.h5
 # and adrenocortical_carcinoma.h5 (same checkpoint/forward, one embedding space)
-bank_dir = Path("/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/bank")
-corpus_csv = Path("/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/corpus_sections.csv")
-out_root = Path("/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS")
+bank_dir = in_root / "bank"
+corpus_csv = in_root / "corpus_sections.csv"
+
+
+def resolve(*parts):
+    """Path to an existing artefact: ours if present, else the inherited read-only copy.
+
+    Use for READS of pipeline outputs (detections/, subtypes/, ...). Writes must always
+    address out_root directly -- never write through this.
+    """
+    ours = out_root.joinpath(*parts)
+    if ours.exists():
+        return ours
+    theirs = in_root.joinpath(*parts)
+    return theirs if theirs.exists() else ours  # non-existent: report ours in the error
+
+
+def resolve_glob(subdir, pattern="*.parquet"):
+    """Every matching file from both roots, ours winning on a name clash."""
+    found = {}
+    for root in (in_root, out_root):
+        d = root / subdir
+        if d.is_dir():
+            for f in sorted(d.glob(pattern)):
+                found[f.name] = f
+    return [found[k] for k in sorted(found)]
 
 ckpt_path = ("/lustre/scratch126/cellgen/lotfollahi/dj16/projects/sigmma_outputs/"
              "checkpoints/sigmma_dense_attnpool_gex_svg_a01/36852/checkpoint-step2000.pth")

@@ -4,8 +4,8 @@
 #BSUB -n 2
 #BSUB -M 12000
 #BSUB -R "select[mem>12000] rusage[mem=12000] span[hosts=1]"
-#BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/grade_tls.%J.%I.out
-#BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/grade_tls.%J.%I.err
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/grade_tls.%J.%I.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/grade_tls.%J.%I.err
 #BSUB -G team361
 
 # Per-TLS marker stats for the transcriptomic (ST) maturation grader. CPU only --

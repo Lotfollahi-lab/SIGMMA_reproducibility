@@ -5,8 +5,8 @@
 #BSUB -n 4
 #BSUB -M 48000
 #BSUB -R "select[mem>48000] rusage[mem=48000] span[hosts=1]"
-#BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/assemble_tls.%J.%I.out
-#BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/assemble_tls.%J.%I.err
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/assemble_tls.%J.%I.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ss69/TLS/logs/assemble_tls.%J.%I.err
 #BSUB -G s10396
 
 source /nfs/team361/zh4/Environments/sigmma2/bin/activate

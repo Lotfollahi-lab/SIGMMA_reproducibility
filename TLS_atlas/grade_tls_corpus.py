@@ -195,7 +195,7 @@ def main():
         print(f"  ({n} graded from < {args.min_cells} cells -- 95th pct is unstable there)")
 
     # compare against the H&E YOLO grader, where it has run
-    sub_files = sorted((tc.out_root / "subtypes").glob("*.parquet"))
+    sub_files = tc.resolve_glob("subtypes")
     if sub_files:
         yolo = pd.concat([pd.read_parquet(f) for f in sub_files], ignore_index=True)
         keep = [c for c in ["tls_id", "tls_subtype", "step1_conf", "step2_conf"]
