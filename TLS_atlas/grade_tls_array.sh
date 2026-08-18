@@ -2,8 +2,8 @@
 #BSUB -J grade_tls[1-184]
 #BSUB -q normal
 #BSUB -n 2
-#BSUB -M 32000
-#BSUB -R "select[mem>32000] rusage[mem=32000] span[hosts=1]"
+#BSUB -M 12000
+#BSUB -R "select[mem>12000] rusage[mem=12000] span[hosts=1]"
 #BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/grade_tls.%J.%I.out
 #BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/grade_tls.%J.%I.err
 #BSUB -G team361

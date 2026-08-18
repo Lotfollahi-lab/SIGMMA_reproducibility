@@ -46,7 +46,10 @@ def per_tls_marker_stats(cols, members, pct=95.0):
     X is log1p (tls_common.read_spatial), matching the atlas's log-transform up to a
     constant factor -- grade_tls_corpus.py z-scores each marker, and z-scoring is
     invariant to the log base, so log1p vs log2 makes no difference to the call.
-    Absent markers give NaN and are reported, never silently zero-filled.
+    Absent markers give NaN here and are reported. Whether NaN means "measured as zero"
+    or "not on this panel" cannot be decided per section -- it depends on the section's
+    gene count relative to the rest of the corpus -- so that call is left to
+    grade_tls_corpus.py, which is why n_genes is recorded alongside.
     """
     stats, missing = {}, []
     for g, col in cols.items():
@@ -97,7 +100,7 @@ def main():
     markers = FDC_MARKERS + GC_MARKERS
     det = pd.read_parquet(det_pq)
     if len(det) == 0:
-        cols = ["tls_id", "section", "tissue", "n_cells"]
+        cols = ["tls_id", "section", "tissue", "n_cells", "n_genes"]
         cols += [f"{s}_{g}" for g in markers
                  for s in (f"q{int(args.pct)}", "mean", "frac_pos")]
         pd.DataFrame(columns=cols).to_parquet(out_pq, index=False)
@@ -135,7 +138,7 @@ def main():
         stats, missing = per_tls_marker_stats(cols, members, args.pct)
         missing_any.update(missing)
         rows.append({"tls_id": r.tls_id, "section": section, "tissue": r.tissue,
-                     "n_cells": int(members.sum()), **stats})
+                     "n_cells": int(members.sum()), "n_genes": len(names), **stats})
 
     out = pd.DataFrame(rows)
     out.to_parquet(out_pq, index=False)

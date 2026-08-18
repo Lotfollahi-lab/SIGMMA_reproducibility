@@ -47,6 +47,10 @@ def load_marker_stats(pct):
         col = f"q{int(pct)}_{g}"
         if col not in df.columns:
             raise SystemExit(f"{col} missing -- marker stats written with a different --pct?")
+    if "n_genes" not in df.columns:
+        raise SystemExit("n_genes missing from marker stats -- these were written before "
+                         "the panel-size check existed. Re-run grade_tls_array.sh with "
+                         "--overwrite so absent markers can be told apart from zeros.")
     return df, len(files)
 
 
@@ -94,6 +98,10 @@ def main():
                    help="kmeans only: pool all TLS (atlas) or fit within each tissue")
     p.add_argument("--min-frac", type=float, default=0.05,
                    help="absolute rule: min fraction of member cells expressing a marker")
+    p.add_argument("--min-panel-genes", type=int, default=1000,
+                   help="sections with fewer genes are a different, smaller panel: a "
+                        "missing marker there was never assayed, so they are excluded "
+                        "rather than zero-filled. The corpus splits at 470 vs 4,043")
     p.add_argument("--min-cells", type=int, default=20,
                    help="TLS with fewer member cells are graded but flagged as unreliable")
     p.add_argument("--pct", type=float, default=95.0)
@@ -109,14 +117,41 @@ def main():
     df["grade_st"] = pd.NA
     df["grade_reason"] = ""
 
-    complete = df[fdc_cols + gc_cols].notna().all(axis=1)
-    if not complete.all():
-        absent = [c for c in fdc_cols + gc_cols if df[c].isna().any()]
-        print(f"WARNING: {(~complete).sum()} TLS dropped, markers off panel: {absent}")
-        df.loc[~complete, "grade_reason"] = "marker off panel"
+    # A missing marker means one of two different things, and n_genes distinguishes them
+    # (measured 2026-08-18, panel_coverage.tsv). Sections carrying the ~5K Xenium panel
+    # hold 4,043-4,949 genes, scattered -- dozens of distinct counts within one tissue,
+    # and adjacent sections of the same block differing. That is per-section dropping of
+    # zero-count genes, so an absent marker there was measured and found to be zero:
+    # no FDCs / no germinal centre, i.e. positive evidence for E-TLS. A second group holds
+    # 253-470 genes -- all HEST sections, ~8 CTCL, 1 GBM -- which is a genuinely different,
+    # smaller panel where the marker was never assayed. The gap between 470 and 4,043 is
+    # what --min-panel-genes cuts; nothing in the corpus lies near the default.
+    small = df["n_genes"] < args.min_panel_genes
+    if small.any():
+        df.loc[small, "grade_reason"] = "small panel: marker never assayed"
+        print(f"\n{int(small.sum())} TLS on small-panel sections (< {args.min_panel_genes} "
+              f"genes) excluded -- markers not assayed, absence is uninformative")
+        print(df.loc[small].groupby("tissue")["section"].nunique().to_string())
+
+    big = ~small
+    filled = int(df.loc[big, fdc_cols + gc_cols].isna().sum().sum())
+    if filled:
+        print(f"\n{filled} missing marker value(s) on full-panel sections set to 0 "
+              f"(gene dropped by per-section filtering = zero counts everywhere)")
+        for c in fdc_cols + gc_cols:
+            n = int(df.loc[big, c].isna().sum())
+            if n:
+                print(f"   {c}: {n} TLS")
+        df.loc[big, fdc_cols + gc_cols] = df.loc[big, fdc_cols + gc_cols].fillna(0.0)
+        frac_cols = [c for c in df.columns if c.startswith("frac_pos_")]
+        df.loc[big, frac_cols] = df.loc[big, frac_cols].fillna(0.0)
+
+    complete = big & df[fdc_cols + gc_cols].notna().all(axis=1)
     work = df[complete].copy()
     if len(work) == 0:
-        raise SystemExit("no TLS has all four grading markers on panel")
+        raise SystemExit("no TLS is gradeable: every section is below --min-panel-genes")
+    print(f"\ngradeable: {len(work)}/{len(df)} TLS across "
+          f"{work['section'].nunique()} sections, {work['tissue'].nunique()} tissues")
 
     if args.rule == "kmeans":
         groups = work["tissue"] if args.fit_scope == "tissue" else None
