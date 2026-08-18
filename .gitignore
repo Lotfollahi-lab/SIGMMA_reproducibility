@@ -36,8 +36,9 @@ inspect_big.md
 **/results/tables/
 
 # ── Project material kept out of the code repo ───────────────
-# Planning docs, slide decks and papers live locally, not in the
-# reproducibility repo. They are still on disk, just untracked.
-**/docs/
+# Slide decks and papers live locally, not in the reproducibility repo:
+# they are large and mostly third-party. They are still on disk, just untracked.
+# docs/ IS tracked as of 2026-08-18 -- the decision log and planning docs are
+# what stop work being redone, and they need a copy that is not one laptop.
 **/papers/
 **/slides/
