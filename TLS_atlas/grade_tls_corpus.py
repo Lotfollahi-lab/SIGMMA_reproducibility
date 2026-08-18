@@ -44,7 +44,22 @@ FDC_MARKERS = ["CR2", "FCER2"]      # atlas default, overridden by --fdc-markers
 GC_MARKERS = ["BCL6", "MKI67"]      # atlas default, overridden by --gc-markers
 
 
-def load_marker_stats(pct, fdc, gc):
+def stat_col(stat, pct, gene):
+    """Column name for a per-TLS marker statistic.
+
+    q95 is the atlas's: the 95th percentile over member cells, so a TLS only scores above
+    zero if >5% of its cells express the marker. FDCs are a small minority of a follicle
+    and Xenium counts are sparse, which is the likely reason this corpus called 10.7%
+    mature against the atlas's 45.5% -- they ran on iStar-imputed Visium, where imputation
+    smooths sparse genes. frac_pos (fraction of member cells with any count) is far more
+    sensitive to a rare cell type; mean sits between the two.
+    """
+    return {"q95": f"q{int(pct)}_{gene}",
+            "mean": f"mean_{gene}",
+            "frac_pos": f"frac_pos_{gene}"}[stat]
+
+
+def load_marker_stats(pct, fdc, gc, stat):
     d = tc.out_root / "marker_stats"
     files = sorted(d.glob("*.parquet"))
     if not files:
@@ -52,7 +67,7 @@ def load_marker_stats(pct, fdc, gc):
     df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
     df = df[df["tls_id"].notna()].reset_index(drop=True)
     for g in fdc + gc:
-        col = f"q{int(pct)}_{g}"
+        col = stat_col(stat, pct, g)
         if col not in df.columns:
             raise SystemExit(
                 f"{col} not in the marker stats. Either --pct differs from the run, or "
@@ -97,14 +112,14 @@ def kmeans_split(Z, seed):
                  "n_pos": int(pos.sum()), "n_neg": int((~pos).sum())}
 
 
-def report(step, markers, diag, df, pos, pct):
+def report(step, markers, diag, df, pos, pct, stat):
     print(f"\n-- {step} ({' , '.join(markers)}) --")
     print(f"   n = {len(df)}   positive = {diag['n_pos']}   negative = {diag['n_neg']}")
     print(f"   centroid gap = {diag['centroid_gap']:.3f}   silhouette = {diag['silhouette']:.3f}")
     print(f"   centroids (z) = {diag['centroids']}")
     flipped = []
     for g, sh in zip(markers, diag["share"]):
-        col = f"q{int(pct)}_{g}"
+        col = stat_col(stat, pct, g)
         hi, lo = df.loc[pos, col].mean(), df.loc[~pos, col].mean()
         print(f"   raw {col}: positive mean {hi:.3f}   negative mean {lo:.3f}   "
               f"drives {100 * sh:.0f}% of the split")
@@ -137,6 +152,10 @@ def main():
                         "rather than zero-filled. The corpus splits at 470 vs 4,043")
     p.add_argument("--min-cells", type=int, default=20,
                    help="TLS with fewer member cells are graded but flagged as unreliable")
+    p.add_argument("--stat", default="q95", choices=["q95", "mean", "frac_pos"],
+                   help="per-TLS statistic the split runs on. q95 is the atlas's and is "
+                        "a harsh bar for rare cells on sparse counts; frac_pos is the "
+                        "sensitive alternative (see D22)")
     p.add_argument("--pct", type=float, default=95.0)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default=None)
@@ -144,12 +163,12 @@ def main():
 
     fdc = [g.strip() for g in args.fdc_markers.split(",") if g.strip()]
     gc = [g.strip() for g in args.gc_markers.split(",") if g.strip()]
-    df, n_sections = load_marker_stats(args.pct, fdc, gc)
-    print(f"step 1 markers: {fdc}   step 2 markers: {gc}")
+    df, n_sections = load_marker_stats(args.pct, fdc, gc, args.stat)
+    print(f"statistic: {args.stat}   step 1 markers: {fdc}   step 2 markers: {gc}")
     print(f"{len(df)} TLS from {n_sections} sections, {df['tissue'].nunique()} tissues")
 
-    fdc_cols = [f"q{int(args.pct)}_{g}" for g in fdc]
-    gc_cols = [f"q{int(args.pct)}_{g}" for g in gc]
+    fdc_cols = [stat_col(args.stat, args.pct, g) for g in fdc]
+    gc_cols = [stat_col(args.stat, args.pct, g) for g in gc]
     df["grade_st"] = pd.NA
     df["grade_reason"] = ""
 
@@ -193,14 +212,14 @@ def main():
         groups = work["tissue"] if args.fit_scope == "tissue" else None
         Z = zscore(work, fdc_cols + gc_cols, groups)
         mature, d1 = kmeans_split(Z[["z_" + c for c in fdc_cols]].to_numpy(), args.seed)
-        report("step 1  E-TLS vs mature", fdc, d1, work, mature, args.pct)
+        report("step 1  E-TLS vs mature", fdc, d1, work, mature, args.pct, args.stat)
 
         sub = work[mature]
         Zs = Z.loc[sub.index, ["z_" + c for c in gc_cols]].to_numpy()
         gc_markers = gc
         if len(sub) >= 2:
             is_gc, d2 = kmeans_split(Zs, args.seed)
-            report("step 2  P-TLS vs S-TLS", gc_markers, d2, sub, is_gc, args.pct)
+            report("step 2  P-TLS vs S-TLS", gc_markers, d2, sub, is_gc, args.pct, args.stat)
         else:
             is_gc = np.zeros(len(sub), bool)
             print(f"\n-- step 2 skipped: only {len(sub)} mature TLS --")
@@ -229,7 +248,13 @@ def main():
              + [c for c in work.columns if c.startswith("z_")]],
         on="tls_id", how="left")
 
-    print("\nST grade:", df["grade_st"].value_counts(dropna=False).to_dict())
+    vc = df["grade_st"].value_counts(dropna=False).to_dict()
+    print("\nST grade:", vc)
+    graded = int(sum(v for k, v in vc.items() if isinstance(k, str)))
+    mature = int(sum(v for k, v in vc.items() if k in ("P-TLS", "S-TLS")))
+    if graded:
+        print(f"mature rate: {mature}/{graded} = {100 * mature / graded:.1f}%  "
+              f"(atlas reports 45.5%: 31.0% P + 14.5% S)")
     if df["low_cells"].fillna(False).any():
         n = int(df["low_cells"].fillna(False).sum())
         print(f"  ({n} graded from < {args.min_cells} cells -- 95th pct is unstable there)")
@@ -258,7 +283,7 @@ def main():
     else:
         print("\n(no subtypes/*.parquet -- skipping comparison with the YOLO grader)")
 
-    tag = f"{args.rule}_{'-'.join(fdc)}_{'-'.join(gc)}".lower()
+    tag = f"{args.rule}_{args.stat}_{'-'.join(fdc)}_{'-'.join(gc)}".lower()
     out = (Path(args.out) if args.out
            else tc.out_root / "grades" / f"grades_st_{tag}.parquet")
     out.parent.mkdir(parents=True, exist_ok=True)
