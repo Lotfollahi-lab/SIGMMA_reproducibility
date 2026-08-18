@@ -15,7 +15,9 @@
 # Requires detect_tls_section.py to have run (and ideally subtype_tls_section.py, whose
 # E/P/S calls are joined when present).
 source /nfs/team361/zh4/Environments/sigmma2/bin/activate
-cd /nfs/users/nfs_z/zh4/Important/Zichen_codebase/SIGMMA/TLS_Integrated/scripts
+# Run from wherever the job was submitted, so this works from any checkout.
+# LSF sets LS_SUBCWD to the submission directory; $PWD is the fallback if run directly.
+cd "${LS_SUBCWD:-$PWD}"
 python gaba_proximity_section.py --idx $LSB_JOBINDEX
 
 # Then aggregate and run the test:

@@ -20,5 +20,7 @@
 #   python grade_tls_corpus.py --rule absolute --min-frac 0.05   # D4 alternative
 
 source /nfs/team361/zh4/Environments/sigmma2/bin/activate
-cd /nfs/users/nfs_z/zh4/Important/Zichen_codebase/SIGMMA/TLS_Integrated/scripts
+# Run from wherever the job was submitted, so this works from any checkout.
+# LSF sets LS_SUBCWD to the submission directory; $PWD is the fallback if run directly.
+cd "${LS_SUBCWD:-$PWD}"
 python grade_tls_section.py --idx $LSB_JOBINDEX

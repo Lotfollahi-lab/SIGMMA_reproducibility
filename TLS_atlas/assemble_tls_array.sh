@@ -10,5 +10,7 @@
 #BSUB -G s10396
 
 source /nfs/team361/zh4/Environments/sigmma2/bin/activate
-cd /nfs/users/nfs_z/zh4/Important/Zichen_codebase/SIGMMA/TLS_Integrated/scripts
+# Run from wherever the job was submitted, so this works from any checkout.
+# LSF sets LS_SUBCWD to the submission directory; $PWD is the fallback if run directly.
+cd "${LS_SUBCWD:-$PWD}"
 python assemble_tls_anndata.py --idx $LSB_JOBINDEX
