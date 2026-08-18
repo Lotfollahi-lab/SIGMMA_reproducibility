@@ -11,9 +11,10 @@ __pycache__/
 *.egg-info/
 .venv/
 
-# ── Working journal — personal notes, not shared ─────────────
-notes/
-**/notes/
+# ── Working journal ──────────────────────────────────────────
+# Tracked as of 2026-08-18. STATUS.md is overwritten every session by design, so
+# without version control every earlier state is lost. Keep it professional: it is
+# now visible to anyone with repo access.
 
 # ── Data: large, regenerable, or lives on lustre ─────────────
 *.h5ad
