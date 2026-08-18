@@ -6,7 +6,7 @@
 #BSUB -R "select[mem>32000] rusage[mem=32000] span[hosts=1]"
 #BSUB -o /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/gaba_prox.%J.%I.out
 #BSUB -e /lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/logs/gaba_prox.%J.%I.err
-#BSUB -G s10396
+#BSUB -G team361
 
 # Per-TLS GABA-neighbourhood covariates. CPU only — no GPU, no container.
 # The script self-skips any section that is not renal_cell_carcinoma, so the array can
