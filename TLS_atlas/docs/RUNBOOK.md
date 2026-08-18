@@ -23,7 +23,17 @@ ssh ss69@farm22-head1
 `Could not resolve hostname` — that is a DNS symptom, not a key or account problem
 (confirmed 2026-08-18). Connect the VPN first.
 
-LSF group: `s10396`. Queue used by the array jobs: `training-normal`.
+**LSF cost code depends on the cluster — using the wrong one is rejected at submit.**
+
+| Cluster | Queue | `#BSUB -G` |
+|---|---|---|
+| farm22 (CPU) | `normal` | **`team361`** |
+| cub22 / tiger22 (GPU) | `training-normal` | **`s10396`** |
+
+`s10396` is the GPU cost code; farm22 rejects it (observed 2026-08-17). Every `bsub` in
+this project follows the table: `q1_array.sh`, `grade_tls_array.sh` and
+`gaba_proximity_array.sh` are farm22/`team361`; `detect_`, `subtype_` and
+`assemble_tls_array.sh` are GPU/`s10396`, with `.tiger.sh` variants alongside.
 
 ## Environments
 
