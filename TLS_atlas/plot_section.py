@@ -28,7 +28,8 @@ from matplotlib.patches import Rectangle
 
 import tls_common as tc
 
-B_PAT = re.compile(r"(^|[^a-z])B[ _-]?(lymph|cell)|plasma", re.I)
+B_PAT = re.compile(r"(^|[^a-z])B[ _-]?(lymph|cell)", re.I)   # plasma counted separately
+PLASMA_PAT = re.compile(r"plasma", re.I)
 T_PAT = re.compile(r"(^|[^a-z])T[ _-]?(lymph|cell)|CD4|CD8|Treg|Tfh", re.I)
 LYMPH_PAT = re.compile(r"(B lymph|T lymph|plasma|B cell|T cell|lymphocyte|NK)", re.I)
 GRADE_COL = C_GRADE = None
@@ -80,6 +81,8 @@ def main():
     p.add_argument("--label-col", default="level_3_cell_type")
     p.add_argument("--cell-id-col", default="cell_id")
     p.add_argument("--he-step", type=int, default=32, help="H&E downsample stride")
+    p.add_argument("--min-labelled", type=int, default=10,
+                   help="tiles with fewer labelled cells are drawn grey, not scored")
     p.add_argument("--out")
     args = p.parse_args()
 
@@ -126,13 +129,19 @@ def main():
     df["is_lymph"] = df["lab"].fillna("").str.contains(LYMPH_PAT)
     df["is_B"] = df["lab"].fillna("").str.contains(B_PAT)
     df["is_T"] = df["lab"].fillna("").str.contains(T_PAT)
+    df["is_P"] = df["lab"].fillna("").str.contains(PLASMA_PAT)
     g = df.groupby(["tx", "ty"])
     tiles = pd.DataFrame({
         "n": g.size(), "n_lab": g["lab"].apply(lambda s: s.notna().sum()),
         "n_lymph": g["is_lymph"].sum(), "n_B": g["is_B"].sum(), "n_T": g["is_T"].sum(),
+        "n_P": g["is_P"].sum(),
     }).reset_index()
-    for c, d in (("lymph_frac", "n_lymph"), ("B_frac", "n_B"), ("T_frac", "n_T")):
-        tiles[c] = np.where(tiles["n_lab"] > 0, tiles[d] / tiles["n_lab"].clip(lower=1), np.nan)
+    enough = tiles["n_lab"] >= args.min_labelled
+    for c, d in (("lymph_frac", "n_lymph"), ("B_frac", "n_B"),
+                 ("T_frac", "n_T"), ("P_frac", "n_P")):
+        tiles[c] = np.where(enough, tiles[d] / tiles["n_lab"].clip(lower=1), np.nan)
+    print(f"  {int(enough.sum()):,} tiles with >= {args.min_labelled} labelled cells "
+          f"({int((~enough).sum()):,} drawn grey)")
     print(f"  {len(tiles):,} tiles")
 
     # ---- detected regions, and both grades
@@ -163,8 +172,9 @@ def main():
     # ---- plot
     grade_col = {"S": "#6D2E46", "P": "#A26769", "E": "#C9A227",
                  "mature": "#6D2E46", "early": "#C9A227"}
-    fig, axes = plt.subplots(1, 3, figsize=(19, 6.6))
-    panels = [("H&E", None), ("lymphoid fraction", "lymph_frac"), ("B cell fraction", "B_frac")]
+    fig, axes = plt.subplots(1, 4, figsize=(25, 6.6))
+    panels = [("H&E", None), ("lymphoid fraction  (B+T+plasma+NK)", "lymph_frac"),
+              ("T cell fraction", "T_frac"), ("B cell fraction  (plasma excluded)", "B_frac")]
     for ax, (title, col) in zip(axes, panels):
         if col is None:
             if he is not None:
