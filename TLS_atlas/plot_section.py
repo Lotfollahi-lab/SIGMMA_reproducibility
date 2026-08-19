@@ -111,8 +111,12 @@ def main():
     ty = (xy[:, 1] // tc.fov).astype(int) * tc.fov
     genes = [g for g in tc.load_tls_signature(args.signature) if g in set(names)]
     cell_score = signature_score(X, names, genes, args.score, 0)
-    print(f"  pipeline score: {len(genes)} of the {args.signature} genes on this panel, "
-          f"via {args.score}")
+    absent = [g for g in tc.load_tls_signature(args.signature) if g not in set(names)]
+    print(f"  pipeline score: {len(genes)} of "
+          f"{len(tc.load_tls_signature(args.signature))} {args.signature} genes on this "
+          f"panel, via {args.score}")
+    if absent:
+        print(f"  NOT on this section's panel: {', '.join(absent)}")
     df = pd.DataFrame({"tx": tx, "ty": ty, "score": cell_score})
 
     have_labels = False
@@ -235,8 +239,16 @@ def main():
         ax.set_xlim(*xlim); ax.set_ylim(*ylim)      # y high->low: image orientation
         ax.set_aspect("equal")
         ax.set_xticks([]); ax.set_yticks([])
-    fig.suptitle(f"{section}   ·   {len(det)} detected regions   ·   "
-                 f"outline = gene grade (fallback YOLO)   ·   label = gene/YOLO", fontsize=13)
+    fig.suptitle(f"{section}   ·   {len(det)} regions detected by detect_tls_section.py",
+                 fontsize=14)
+
+    from matplotlib.lines import Line2D
+    seen = [(k, v) for k, v in (("mature / S-TLS", "#6D2E46"), ("P-TLS", "#A26769"),
+                                ("early / E-TLS", "#C9A227"), ("ungraded", "#2C5F2D"))]
+    fig.legend([Line2D([0], [0], color=c, lw=2.4) for _, c in seen], [k for k, _ in seen],
+               loc="upper right", bbox_to_anchor=(0.995, 0.975), frameon=False,
+               fontsize=10, title="rectangle colour = maturity grade", title_fontsize=10,
+               ncol=4)
 
     # what each composition class actually contains, on this section, from these labels
     defs = []
@@ -246,11 +258,18 @@ def main():
         defs.append(f"{k:>8s}  (n={n:,})   =   {rhs}")
     fig.text(0.012, 0.028, "\n".join(defs), fontsize=10.5, family="monospace",
              va="bottom", ha="left", color="#2B1B2E")
-    fig.text(0.012, 0.004,
-             f"one cell carries exactly one label ({args.label_col}); the classes are nested, "
-             f"not overlapping   ·   tiles with < {args.min_labelled} labelled cells drawn grey",
-             fontsize=9.5, style="italic", va="bottom", ha="left", color="#6E6A72")
-    fig.tight_layout(rect=[0, 0.115, 1, 0.97])
+    caption = (
+        f"one cell carries exactly one label ({args.label_col}); the classes are nested, "
+        f"not overlapping   ·   tiles with < {args.min_labelled} labelled cells drawn grey\n"
+        f"rectangles are BOUNDING BOXES of irregular blobs, not the blob outlines — "
+        f"area_px therefore overstates the region   ·   text by each box = geneGrade/yoloGrade\n"
+        f"pipeline score uses {len(genes)} of "
+        f"{len(tc.load_tls_signature(args.signature))} {args.signature} genes present on this "
+        f"section's panel"
+        + (f"; ABSENT: {', '.join(absent)}" if absent else ""))
+    fig.text(0.012, 0.004, caption, fontsize=9.5, style="italic",
+             va="bottom", ha="left", color="#6E6A72")
+    fig.tight_layout(rect=[0, 0.135, 1, 0.955])
     out = args.out or str(tc.out_root / "plots" / "sections" / f"{section}.png")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=170, bbox_inches="tight")
