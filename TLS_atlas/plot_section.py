@@ -27,6 +27,7 @@ import pandas as pd
 from matplotlib.patches import Rectangle
 
 import tls_common as tc
+from detect_tls_section import signature_score
 
 B_PAT = re.compile(r"(^|[^a-z])B[ _-]?(lymph|cell)", re.I)   # plasma counted separately
 PLASMA_PAT = re.compile(r"plasma", re.I)
@@ -81,6 +82,10 @@ def main():
     p.add_argument("--label-col", default="level_3_cell_type")
     p.add_argument("--cell-id-col", default="cell_id")
     p.add_argument("--he-step", type=int, default=32, help="H&E downsample stride")
+    p.add_argument("--signature", default="lymphoid", choices=["lymphoid", "tls"],
+                   help="which marker list the pipeline score panel uses")
+    p.add_argument("--score", default="score_genes", choices=["score_genes", "mean"],
+                   help="D19: score_genes is ours, mean is the atlas's")
     p.add_argument("--min-labelled", type=int, default=10,
                    help="tiles with fewer labelled cells are drawn grey, not scored")
     p.add_argument("--out")
@@ -104,7 +109,11 @@ def main():
     print(f"  {len(xy):,} cells")
     tx = (xy[:, 0] // tc.fov).astype(int) * tc.fov
     ty = (xy[:, 1] // tc.fov).astype(int) * tc.fov
-    df = pd.DataFrame({"tx": tx, "ty": ty})
+    genes = [g for g in tc.load_tls_signature(args.signature) if g in set(names)]
+    cell_score = signature_score(X, names, genes, args.score, 0)
+    print(f"  pipeline score: {len(genes)} of the {args.signature} genes on this panel, "
+          f"via {args.score}")
+    df = pd.DataFrame({"tx": tx, "ty": ty, "score": cell_score})
 
     have_labels = False
     if args.donated:
@@ -134,7 +143,7 @@ def main():
     tiles = pd.DataFrame({
         "n": g.size(), "n_lab": g["lab"].apply(lambda s: s.notna().sum()),
         "n_lymph": g["is_lymph"].sum(), "n_B": g["is_B"].sum(), "n_T": g["is_T"].sum(),
-        "n_P": g["is_P"].sum(),
+        "n_P": g["is_P"].sum(), "sig_score": g["score"].mean(),
     }).reset_index()
     enough = tiles["n_lab"] >= args.min_labelled
     for c, d in (("lymph_frac", "n_lymph"), ("B_frac", "n_B"),
@@ -172,9 +181,14 @@ def main():
     # ---- plot
     grade_col = {"S": "#6D2E46", "P": "#A26769", "E": "#C9A227",
                  "mature": "#6D2E46", "early": "#C9A227"}
-    fig, axes = plt.subplots(1, 4, figsize=(25, 6.6))
-    panels = [("H&E", None), ("lymphoid fraction  (B+T+plasma+NK)", "lymph_frac"),
-              ("T cell fraction", "T_frac"), ("B cell fraction  (plasma excluded)", "B_frac")]
+    fig, axes = plt.subplots(2, 3, figsize=(19.5, 12.4))
+    axes = axes.ravel()
+    panels = [("H&E", None),
+              (f"PIPELINE SCORE  ({args.signature}, {args.score})", "sig_score"),
+              ("lymphoid fraction  (B+T+plasma+NK)", "lymph_frac"),
+              ("T cell fraction", "T_frac"),
+              ("B cell fraction  (plasma excluded)", "B_frac"),
+              ("plasma cell fraction", "P_frac")]
     for ax, (title, col) in zip(axes, panels):
         if col is None:
             if he is not None:
@@ -188,7 +202,8 @@ def main():
                        s=6, c="#EEE9E7", marker="s", linewidths=0)
             sc = ax.scatter(tiles.tx[ok] + tc.fov/2, tiles.ty[ok] + tc.fov/2, s=6, c=v[ok],
                             marker="s", cmap="rocket_r" if "rocket_r" in plt.colormaps() else "magma_r",
-                            vmin=0, vmax=max(0.2, np.nanpercentile(v, 99)), linewidths=0)
+                            vmin=np.nanpercentile(v, 1) if col == "sig_score" else 0,
+                            vmax=max(np.nanpercentile(v, 99), 1e-6), linewidths=0)
             plt.colorbar(sc, ax=ax, fraction=0.035, pad=0.02)
         for r in det.itertuples():
             gg = gene_grade.get(r.tls_id)
@@ -196,7 +211,7 @@ def main():
             c = grade_col.get(str(gg), grade_col.get(yy, "#2C5F2D"))
             ax.add_patch(Rectangle((r.x0, r.y0), r.x1-r.x0, r.y1-r.y0,
                                    fill=False, ec=c, lw=1.6))
-            if col == "B_frac":
+            if col == "sig_score":
                 ax.annotate(f"{gg or '·'}/{yy or '·'}", (r.x0, r.y0-40), fontsize=7, color=c)
         ax.set_title(title, fontsize=11)
         ax.set_aspect("equal"); ax.invert_yaxis()
