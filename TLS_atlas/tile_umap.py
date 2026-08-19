@@ -154,7 +154,7 @@ def main():
 
     A = ad.AnnData(E, obs=T.reset_index(drop=True))
     sc.pp.pca(A, n_comps=min(30, E.shape[1] - 1), random_state=args.seed)
-    embeddings = {}
+    embeddings, reps = {}, {}
     for tag in [t.strip() for t in args.correct.split(",") if t.strip()]:
         rep = "X_pca"
         if tag == "centred":
@@ -172,6 +172,44 @@ def main():
         sc.pp.neighbors(A, use_rep=rep, n_neighbors=15, random_state=args.seed, key_added=tag)
         sc.tl.umap(A, neighbors_key=tag, random_state=args.seed)
         embeddings[tag] = A.obsm["X_umap"].copy()
+        reps[tag] = rep
+
+    # quantify each row, so "the lymphoid tiles look grouped" becomes a number.
+    # UMAP invents apparent structure, so these are computed in the CORRECTED SPACE the
+    # neighbour graph was built from, never on the 2-D coordinates.
+    from sklearn.neighbors import NearestNeighbors
+    lab = A.obs["class"].to_numpy()
+    sect = A.obs["section"].to_numpy()
+    agg = lab == "aggregate"
+    say = []
+    print("\n" + "=" * 78)
+    print(f"{'row':<10} {'agg purity':>12} {'(chance)':>10} {'cross-section':>15} {'AUROC':>8}")
+    for tag, rep in reps.items():
+        Z = A.obsm[rep]
+        k = min(16, len(Z))
+        nn = NearestNeighbors(n_neighbors=k).fit(Z)
+        _, ind = nn.kneighbors(Z)
+        ind = ind[:, 1:]                                   # drop self
+        # conservation: are an aggregate tile's neighbours also aggregates?
+        pur = agg[ind].mean(1)[agg].mean() if agg.sum() else np.nan
+        chance = agg.mean()
+        # mixing: what fraction of neighbours come from a DIFFERENT section?
+        cross = (sect[ind] != sect[:, None]).mean()
+        # and the supervised check, in the same space
+        auc = np.nan
+        if agg.sum() >= 10 and (~agg).sum() >= 10:
+            from sklearn.linear_model import LogisticRegression
+            from sklearn.model_selection import cross_val_score
+            m = lab != "unlabelled"
+            auc = cross_val_score(LogisticRegression(max_iter=2000, class_weight="balanced"),
+                                  Z[m], agg[m], cv=5, scoring="roc_auc").mean()
+        line = f"{tag:<10} {pur:>12.3f} {chance:>10.3f} {cross:>15.3f} {auc:>8.3f}"
+        print(line); say.append(line)
+    print("\nagg purity  fraction of an aggregate tile's 15 neighbours that are also aggregates")
+    print("            -- compare against (chance) = the overall aggregate rate")
+    print("cross-section  fraction of neighbours from a DIFFERENT slide. Higher = better mixed")
+    print("AUROC       supervised check in the same space, 5-fold")
+    print("=" * 78 + "\n")
 
     cols = [("section", None), ("lymph_frac", "magma_r"), ("B_frac", "magma_r"), ("class", None)]
     fig, axes = plt.subplots(len(embeddings), 4, figsize=(21, 5.4*len(embeddings)), squeeze=False)
