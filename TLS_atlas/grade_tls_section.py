@@ -77,7 +77,8 @@ def main():
     p.add_argument("--idx", type=int, required=True)
     # these must match the detection run, or membership will not line up
     p.add_argument("--signature", default="lymphoid", choices=["lymphoid", "tls"])
-    p.add_argument("--score", default="score_genes", choices=["score_genes", "mean"])
+    p.add_argument("--score", default="score_genes",
+                   choices=["score_genes", "mean", "score_genes_prop"])
     p.add_argument("--grid-px", type=int, default=32)
     p.add_argument("--smooth", type=float, default=1.0)
     p.add_argument("--k", type=int, default=5)

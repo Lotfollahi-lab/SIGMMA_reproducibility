@@ -84,7 +84,8 @@ def main():
     p.add_argument("--he-step", type=int, default=32, help="H&E downsample stride")
     p.add_argument("--signature", default="lymphoid", choices=["lymphoid", "tls"],
                    help="which marker list the pipeline score panel uses")
-    p.add_argument("--score", default="score_genes", choices=["score_genes", "mean"],
+    p.add_argument("--score", default="score_genes",
+                   choices=["score_genes", "mean", "score_genes_prop"],
                    help="D19: score_genes is ours, mean is the atlas's")
     p.add_argument("--state-col", help="an obs column in the donated object to highlight at "
                    "CELL level, e.g. Annotation_Merged — reproduces Carlo-style state maps in "

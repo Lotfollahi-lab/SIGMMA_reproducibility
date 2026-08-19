@@ -50,24 +50,60 @@ def detect(xy, score, grid_px, smooth, k, n_top, min_cells):
     return lab, cell_comp, n
 
 
-def signature_score(X, names, genes, how, seed):
-    """Per-cell signature score. `mean` = atlas plain average; `score_genes` = Scanpy's
-    background-subtracted score (mean of signature minus mean of an expression-bin-matched
-    control set, drawn within this section)."""
+def signature_score(X, names, genes, how, seed, n_bins=25, ctrl_size=50):
+    """Per-cell signature score, three modes.
+
+    mean               the atlas's plain average of the markers. No control at all.
+    score_genes        Scanpy's default: markers minus an expression-matched control set.
+                       Scanpy draws ctrl_size genes from EVERY abundance group holding a
+                       marker, regardless of how many markers that group holds -- so the
+                       control does not mirror the markers' abundance profile and the
+                       subtraction is only approximately matched.
+    score_genes_prop   same control genes, but each group's contribution to the control
+                       mean is weighted by its share of the markers, so the match is exact
+                       by construction. Non-standard: use it to test whether the quirk
+                       matters (check_control_bins.py), not as the default.
+    """
+    idx = {g: i for i, g in enumerate(names)}
+
+    def colmean(gs):
+        return np.asarray(X[:, [idx[g] for g in gs]].mean(axis=1)).ravel()
+
     if how == "mean":
-        idx = {g: i for i, g in enumerate(names)}
-        cols = [idx[g] for g in genes]
-        return np.asarray(X[:, cols].mean(axis=1)).ravel()
-    a = ad.AnnData(X); a.var_names = names
-    sc.tl.score_genes(a, genes, score_name="s", random_state=seed)
-    return a.obs["s"].to_numpy()
+        return colmean(genes)
+
+    if how == "score_genes":
+        a = ad.AnnData(X); a.var_names = names
+        sc.tl.score_genes(a, genes, score_name="s", random_state=seed,
+                          n_bins=n_bins, ctrl_size=ctrl_size)
+        return a.obs["s"].to_numpy()
+
+    if how != "score_genes_prop":
+        raise ValueError(f"unknown --score {how}")
+
+    # scanpy's binning, then a marker-share-weighted control mean
+    mu = pd.Series(np.asarray(X.mean(axis=0)).ravel(), index=names)
+    n_items = max(int(round(len(names) / (n_bins - 1))), 1)
+    cut = (mu.rank(method="min") // n_items).astype(int)
+    rng = np.random.default_rng(seed)
+    marker_set = set(genes)
+    ctrl = 0.0
+    for b in sorted(cut[genes].unique()):
+        in_b = [g for g in genes if cut[g] == b]
+        pool = cut.index[cut == b]
+        take = rng.choice(pool, ctrl_size, replace=False) if len(pool) > ctrl_size else pool
+        keep = [g for g in take if g not in marker_set]
+        if keep:
+            ctrl = ctrl + (len(in_b) / len(genes)) * colmean(keep)
+    return colmean(genes) - ctrl
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--idx", type=int, required=True)
     p.add_argument("--signature", default="lymphoid", choices=["lymphoid", "tls"])
-    p.add_argument("--score", default="score_genes", choices=["score_genes", "mean"],
+    p.add_argument("--score", default="score_genes",
+                   choices=["score_genes", "mean", "score_genes_prop"],
                    help="scoring arithmetic; see D19. Default matches all runs to date")
     p.add_argument("--grid-px", type=int, default=32, help="grid bin in px (32 = 16um)")
     p.add_argument("--smooth", type=float, default=1.0)

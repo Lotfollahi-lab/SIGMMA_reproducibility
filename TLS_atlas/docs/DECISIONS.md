@@ -870,3 +870,37 @@ better question than either grader alone and is the design behind the WP5 figure
 
 **Decided:** gene grade primary. Report kappa and the crosstab in the paper; do not
 present the two as interchangeable.
+
+---
+
+## D22 — `score_genes_prop`: a third scoring mode, not a replacement
+
+**Status: added 2026-08-19, OFF by default.** · **Extends:** D19.
+
+Scanpy's `score_genes` draws `ctrl_size` (50) genes from **every abundance group that holds a
+marker, regardless of how many markers that group holds**. So if 10 of 17 markers sit in one
+group, the marker average is dominated by that abundance range while the control average
+weights all occupied groups equally. The background subtraction is therefore only
+*approximately* matched.
+
+`score_genes_prop` keeps the same control genes but weights each group's contribution to the
+control mean by its share of the markers:
+
+    control mean = SUM_b  w_b * mean(controls in group b),   w_b = (markers in group b) / |S|
+
+Exactly matched by construction.
+
+**Default unchanged, deliberately.** `score_genes` is what every other scanpy user runs and the
+atlas uses a plain mean; a third custom variant that silently became the default would leave our
+numbers comparable to neither. So this is a flag, alongside `--score mean` from D19.
+
+**Decide it with evidence, not argument.** `check_control_bins.py` prints the per-group marker
+and control shares for a section and correlates the two scores:
+
+- **r > 0.99** -> cosmetic. Keep `score_genes`, and record the number so the question stays shut.
+- **they diverge** -> the quirk is real, and `score_genes_prop` earns a place in the methods.
+
+Not yet run.
+
+**Implemented in** `detect_tls_section.signature_score()`, which `grade_tls_section.py` and
+`plot_section.py` both import — so the three cannot drift apart.
