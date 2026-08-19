@@ -33,8 +33,7 @@ logs/
 q1_*.md
 inspect_small.md
 inspect_big.md
-**/results/figures/
-**/results/tables/
+**/results/
 
 # ── Project material kept out of the code repo ───────────────
 # Slide decks and papers live locally, not in the reproducibility repo:
