@@ -22,10 +22,22 @@ import re
 import h5py
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import LeaveOneGroupOut
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
+
+# Three deliberately different inductive biases. Logistic regression is LINEAR, and a
+# linear probe is the standard evaluation for a contrastively-trained embedding — but it
+# can only report linear separability. kNN makes no model assumption at all, and boosting
+# finds non-linear interactions. If all three agree the answer does not depend on the model.
+CLASSIFIERS = {
+    "logreg": lambda: LogisticRegression(max_iter=2000, class_weight="balanced"),
+    "knn15": lambda: KNeighborsClassifier(n_neighbors=15),
+    "boost": lambda: HistGradientBoostingClassifier(max_iter=200, random_state=0),
+}
 
 import tls_common as tc
 
@@ -181,17 +193,31 @@ def main():
         open(args.out, "w").write("\n".join(L) + "\n")
         return
 
-    def auroc(M, name):
+    def auroc(M, name, which="logreg"):
         """leave-one-section-out AUROC — never tests on a section it trained on"""
         aucs = []
         for tr, te in LeaveOneGroupOut().split(M, y, grp):
             if len(set(y[tr])) < 2 or len(set(y[te])) < 2:
                 continue
-            s = StandardScaler().fit(M[tr])
-            clf = LogisticRegression(max_iter=2000, class_weight="balanced")
-            clf.fit(s.transform(M[tr]), y[tr])
-            aucs.append(roc_auc_score(y[te], clf.predict_proba(s.transform(M[te]))[:, 1]))
+            sc_ = StandardScaler().fit(M[tr])
+            clf = CLASSIFIERS[which]()
+            clf.fit(sc_.transform(M[tr]), y[tr])
+            aucs.append(roc_auc_score(y[te], clf.predict_proba(sc_.transform(M[te]))[:, 1]))
         return name, (float(np.mean(aucs)) if aucs else np.nan), len(aucs)
+
+    # does the answer depend on the classifier?
+    say("## Does the answer depend on the classifier?\n")
+    say("| classifier | assumption | AUROC on the embedding |")
+    say("|---|---|---|")
+    for w, note in (("logreg", "linear — the standard probe for a contrastive embedding"),
+                    ("knn15", "none — purely local, non-parametric"),
+                    ("boost", "non-linear, finds feature interactions")):
+        try:
+            _, a, k = auroc(E, "", w)
+            say(f"| `{w}` | {note} | {a:.3f} |")
+        except Exception as e:
+            say(f"| `{w}` | {note} | failed: {e} |")
+    say("\nIf all three agree, the result is a property of the embedding, not of the model.\n")
 
     say("## Leave-one-section-out AUROC\n")
     say("| representation | AUROC | folds |")
