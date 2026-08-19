@@ -636,9 +636,9 @@ section *within* tissue only; (c) report both and state it. Never (a-as-b) silen
 
 ---
 
-## D16 — The H&E modality may be unusable in this corpus
+## D16 — The H&E modality carries no aggregate signal in this corpus
 
-**Status: PROVISIONAL 2026-08-17 — recorded on evidence, expected to change.**
+**Status: DECIDED 2026-08-19.** Was provisional; the degeneracy check settled it.
 · **Blocks:** what the paper can claim SIGMMA contributes.
 
 Q1 on ccRCC (6,234 tiles, 340 aggregate, 8 sections, leave-one-section-out AUROC):
@@ -904,3 +904,84 @@ Not yet run.
 
 **Implemented in** `detect_tls_section.signature_score()`, which `grade_tls_section.py` and
 `plot_section.py` both import — so the three cannot drift apart.
+
+---
+
+## D16 addendum — settled 2026-08-19: healthy embeddings, genuinely uninformative
+
+`decide_d16_d20.sh`, job 474224. Every embedding key, both tissues, all three scales:
+
+| key | `\|v\|` | var (median) | dead dims | mean pairwise cos |
+|---|---|---|---|---|
+| image_emb_macro (RCC) | 1.000 | 0.00139 | 0 | +0.258 |
+| image_emb_meso | 1.000 | 0.00138 | 0 | +0.246 |
+| image_emb_micro | 1.000 | 0.00145 | 0 | +0.243 |
+| st_emb_macro | 1.000 | 0.00132 | 0 | +0.277 |
+| (skin mirrors this exactly) | | | | |
+
+**No dead dimensions anywhere. Pairwise cosine ~0.25, so tiles are genuinely distinct. And the
+image embeddings are statistically indistinguishable from the ST ones** — same norm, same
+variance, same spread.
+
+So `image_emb_macro` is a well-formed, varied representation that scores 0.533 on the aggregate
+task while its ST twin scores 0.937. **Not broken — it simply does not encode lymphoid
+organisation.** D16 is a finding to report, not a bug to fix. Tell dj16 and Carlo.
+
+Two by-products:
+- **The bank is already L2-normalised** (norm exactly 1.000), so the normalisation in
+  `fetch_joint()` and `bank_section()` is a no-op. Harmless; keep it for safety on other banks.
+- **Scale is not the rescue** — micro and meso are structurally identical to macro. Still worth
+  one Q1 run at micro for completeness, but the structural hypothesis is dead.
+
+---
+
+## D20 addendum — settled 2026-08-19: the inversion was a q95 artefact; the verdict stands
+
+| statistic | BCL6 positive vs negative | BCL6 share of split | MKI67 share |
+|---|---|---|---|
+| `q95` | 0.149 vs 0.173 — **inverted** | 3% | 97% |
+| `frac_pos` | 0.044 vs 0.037 — correct direction | 7% | 93% |
+| `mean` | 0.089 vs 0.000 | 41% | 59% |
+
+**The inversion was indeed a q95 sparsity artefact** — `frac_pos` restores the correct direction.
+**But BCL6 still contributes only 7%.** Step 2 is a one-marker split on MKI67 under every
+statistic, i.e. a proliferation detector, not a germinal-centre detector. D20's conclusion is
+unchanged; only its cause was slightly misdiagnosed.
+
+**`--stat mean` is unusable for grading:** 2 mature of 624, kappa 0.006. The zeros drown it.
+
+**Keep `q95`.** Best agreement with YOLO (kappa 0.257 vs 0.182 vs 0.006), and step 1 is sound
+either way — silhouette 0.931, with CR2 and FCER2 both contributing (31% / 69%).
+
+**Next for step 2:** replace BCL6, do not tune it. AICDA is the obvious candidate — specific to
+germinal-centre B cells, where MKI67 marks anything dividing. `--gc-markers AICDA,MKI67` is the
+one-line test.
+
+---
+
+## D23 — Our mature rate is 10.7%; the atlas reports 45.5%
+
+**Status: open 2026-08-19.** · **Blocks:** any claim that our grades are comparable to theirs.
+
+| | E | P | S | mature |
+|---|---|---|---|---|
+| this pipeline (q95, n=624) | 557 | 53 | 14 | **10.7%** |
+| Cho et al. atlas | — | 31.0% | 14.5% | **45.5%** |
+
+A four-fold gap in the same nominal method.
+
+**Leading hypothesis: platform.** The atlas grades **iStar-imputed super-resolution Visium**; we
+grade **measured Xenium**. Imputation yields smooth dense values, so the 95th percentile of a
+rare FDC marker over a region's cells sits far higher than in Xenium, where most cells have
+literally zero counts for CR2. The same threshold therefore calls far fewer regions mature.
+
+If that holds it is a genuine methods finding — the atlas's grading thresholds do not transfer
+from imputed Visium to measured Xenium — and it may also explain part of the kappa 0.257
+disagreement with the YOLO grader, since a systematically conservative gene grader will
+under-call mature relative to one trained on histology.
+
+**Tests:** compare the raw q95 distributions of CR2/FCER2 against the atlas's published values
+if available; check whether the gap narrows on the densest sections; and see whether `frac_pos`,
+which is scale-free, moves us closer (it does not — 7.1% — which is itself informative).
+
+**Do not present our maturity rates alongside the atlas's until this is resolved.**
