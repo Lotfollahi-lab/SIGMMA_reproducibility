@@ -2,8 +2,13 @@
 
 Carlo's plan (meeting 2026-08-19) steps 1, 3, 4 and 5 in one figure:
 
-  row 1   raw            does the embedding organise tiles by SECTION (batch) or by biology?
-  row 2   harmony        the same, after correcting on the batch key
+  row 1   raw            L2-normalised only (the bank already is). Does the embedding organise
+                         tiles by SECTION (batch) or by biology?
+  row 2   centred        each section's mean vector subtracted. The MILDEST correction: removes
+                         a constant per-slide offset without warping the space. Often enough,
+                         and much harder to over-correct with than harmony.
+  row 3   harmony        iterative correction on the batch key. Strongest, and the one that can
+                         quietly take the biology with the batch.
 
   columns   section · lymphoid fraction · B fraction · aggregate class
 
@@ -84,6 +89,8 @@ def main():
     p.add_argument("--label-col", default="level_3_cell_type")
     p.add_argument("--cell-id-col", default="cell_id")
     p.add_argument("--keys", default="image_emb_macro,st_emb_macro")
+    p.add_argument("--correct", default="raw,centred,harmony",
+                   help="comma-separated rows to draw: raw · centred · harmony")
     p.add_argument("--batch-key", default="section",
                    help="what to correct on. NEVER tissue or disease — see D15")
     p.add_argument("--max-sections", type=int, default=12)
@@ -148,9 +155,17 @@ def main():
     A = ad.AnnData(E, obs=T.reset_index(drop=True))
     sc.pp.pca(A, n_comps=min(30, E.shape[1] - 1), random_state=args.seed)
     embeddings = {}
-    for tag in ("raw", "harmony"):
+    for tag in [t.strip() for t in args.correct.split(",") if t.strip()]:
         rep = "X_pca"
-        if tag == "harmony":
+        if tag == "centred":
+            if A.obs[args.batch_key].nunique() < 2:
+                print("only one batch — skipping centring"); continue
+            P = A.obsm["X_pca"].copy()
+            for b in A.obs[args.batch_key].unique():          # subtract each slide's mean
+                m = (A.obs[args.batch_key] == b).to_numpy()
+                P[m] -= P[m].mean(0)
+            A.obsm["X_c"] = P; rep = "X_c"
+        elif tag == "harmony":
             if A.obs[args.batch_key].nunique() < 2:
                 print("only one batch — skipping harmony"); continue
             A.obsm["X_h"] = harmony(A, "X_pca", args.batch_key, args.seed); rep = "X_h"
