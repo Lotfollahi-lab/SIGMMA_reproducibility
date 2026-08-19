@@ -45,6 +45,11 @@ def main():
     p.add_argument("--genes", help="comma-separated, overrides --signature")
     p.add_argument("--cells", action="store_true", help="per cell instead of per tile")
     p.add_argument("--min-cells", type=int, default=5, help="tiles below this are drawn grey")
+    p.add_argument("--shared-scale", action="store_true",
+                   help="one colour scale across every gene, so panels are comparable in "
+                        "MAGNITUDE. Off by default because abundance spans orders of "
+                        "magnitude and the rare genes vanish; on, it shows what actually "
+                        "drives the mean the detector scores on")
     p.add_argument("--out")
     args = p.parse_args()
 
@@ -92,7 +97,19 @@ def main():
         note = f"per tile, mean of >= {args.min_cells} cells"
         print(f"  {len(t):,} tiles ({int((~keep).sum()):,} below the cell minimum)")
 
-    n = len(genes)
+    # each gene's mean over the section — what it contributes to the unweighted mean score
+    contrib = pd.Series({g: float(np.nanmean(vals[g])) for g in genes}).sort_values(ascending=False)
+    print("\nmean expression per gene (the score is an unweighted mean, so this is "
+          "each gene's pull on it):")
+    for g, v in contrib.items():
+        tag = "contaminant" if g in CONTAMINANT else ("organiser" if g in ORGANISER else "")
+        print(f"  {g:10s} {v:8.4f}  {tag}")
+    share = contrib[[g for g in contrib.index if g in CONTAMINANT]].sum() / max(contrib.sum(), 1e-9)
+    if any(g in CONTAMINANT for g in genes):
+        print(f"\n  contaminants (CD74/PTGDS/CD52/CD1D) are {100*share:.0f}% of the total signal")
+
+    gmax = float(np.nanpercentile(np.concatenate([vals[g] for g in genes]), 99.5))
+    n = len(genes) + 1                       # +1 for the contribution panel
     ncol = 5 if n > 8 else min(n, 4)
     nrow = int(np.ceil(n / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(3.6*ncol, 3.5*nrow))
@@ -100,7 +117,7 @@ def main():
     for ax, g in zip(axes, genes):
         v = vals[g]
         ok = ~np.isnan(v)
-        hi = np.nanpercentile(v, 99) if ok.any() else 1
+        hi = gmax if args.shared_scale else (np.nanpercentile(v, 99) if ok.any() else 1)
         ax.scatter(px[~ok], py[~ok], s=2, c="#EEE9E7", marker="s", linewidths=0)
         sc = ax.scatter(px[ok], py[ok], s=2 if args.cells else 5, c=v[ok], marker="s",
                         cmap="magma_r", vmin=0, vmax=max(hi, 1e-6), linewidths=0)
@@ -115,13 +132,25 @@ def main():
                      color="#B85042" if g in CONTAMINANT else
                            ("#6D2E46" if g in ORGANISER else "black"))
         ax.set_aspect("equal"); ax.invert_yaxis(); ax.set_xticks([]); ax.set_yticks([])
+    bx = axes[len(genes)]
+    cols = ["#B85042" if g in CONTAMINANT else "#6D2E46" if g in ORGANISER else "#A9A2A6"
+            for g in contrib.index]
+    bx.barh(range(len(contrib))[::-1], contrib.to_numpy(), color=cols)
+    bx.set_yticks(range(len(contrib))[::-1]); bx.set_yticklabels(contrib.index, fontsize=8)
+    bx.set_title("mean expression\n(pull on the score)", fontsize=10)
+    bx.tick_params(labelsize=7); bx.spines[["top", "right"]].set_visible(False)
     for ax in axes[n:]:
         ax.axis("off")
     fig.suptitle(f"{section} · {args.signature} signature · {note} · "
-                 f"each panel scaled to its own 99th percentile", fontsize=12)
+                 + ("ONE shared colour scale — panels comparable in magnitude"
+                    if args.shared_scale
+                    else "each panel scaled to its own 99th percentile — patterns "
+                         "comparable, magnitudes NOT"), fontsize=12)
     fig.tight_layout()
     lvl = "cells" if args.cells else "tiles"
-    out = args.out or str(tc.out_root / "plots" / "genes" / f"{section}_{args.signature}_{lvl}.png")
+    sc_tag = "_shared" if args.shared_scale else ""
+    out = args.out or str(tc.out_root / "plots" / "genes" /
+                          f"{section}_{args.signature}_{lvl}{sc_tag}.png")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(f"\nwrote {out}")
