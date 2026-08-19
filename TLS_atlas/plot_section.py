@@ -139,6 +139,16 @@ def main():
     df["is_B"] = df["lab"].fillna("").str.contains(B_PAT)
     df["is_T"] = df["lab"].fillna("").str.contains(T_PAT)
     df["is_P"] = df["lab"].fillna("").str.contains(PLASMA_PAT)
+
+    # exactly which labels went into each class, straight from the data
+    lv = df["lab"].dropna().astype(str)
+    def members(pat):
+        u = sorted({x for x in lv.unique() if pat.search(x)})
+        return u, int(lv.isin(u).sum())
+    cls = {"lymphoid": members(LYMPH_PAT), "B": members(B_PAT),
+           "T": members(T_PAT), "plasma": members(PLASMA_PAT)}
+    for k, (u, n) in cls.items():
+        print(f"  {k:9s} n={n:7,}  = {' u '.join(u) if u else '(none on this section)'}")
     g = df.groupby(["tx", "ty"])
     tiles = pd.DataFrame({
         "n": g.size(), "n_lab": g["lab"].apply(lambda s: s.notna().sum()),
@@ -217,8 +227,21 @@ def main():
         ax.set_aspect("equal"); ax.invert_yaxis()
         ax.set_xticks([]); ax.set_yticks([])
     fig.suptitle(f"{section}   ·   {len(det)} detected regions   ·   "
-                 f"outline = gene grade (fallback YOLO)   ·   label = gene/YOLO", fontsize=12)
-    fig.tight_layout()
+                 f"outline = gene grade (fallback YOLO)   ·   label = gene/YOLO", fontsize=13)
+
+    # what each composition class actually contains, on this section, from these labels
+    defs = []
+    for k in ("lymphoid", "B", "T", "plasma"):
+        u, n = cls[k]
+        rhs = "  \u222a  ".join(u) if u else "(no cells with this label)"
+        defs.append(f"{k:>8s}  (n={n:,})   =   {rhs}")
+    fig.text(0.012, 0.028, "\n".join(defs), fontsize=10.5, family="monospace",
+             va="bottom", ha="left", color="#2B1B2E")
+    fig.text(0.012, 0.004,
+             f"one cell carries exactly one label ({args.label_col}); the classes are nested, "
+             f"not overlapping   ·   tiles with < {args.min_labelled} labelled cells drawn grey",
+             fontsize=9.5, style="italic", va="bottom", ha="left", color="#6E6A72")
+    fig.tight_layout(rect=[0, 0.115, 1, 0.97])
     out = args.out or str(tc.out_root / "plots" / "sections" / f"{section}.png")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=170, bbox_inches="tight")
