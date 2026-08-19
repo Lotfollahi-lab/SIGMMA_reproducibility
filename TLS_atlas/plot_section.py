@@ -183,14 +183,22 @@ def main():
     if isinstance(row.get("he_zarr"), str):
         try:
             z = tc.open_he(row["he_zarr"])
+            he_H, he_W = int(z.shape[1]), int(z.shape[2])      # (C, H, W) at 0.5 um/px
             he = np.transpose(np.asarray(z[:, ::args.he_step, ::args.he_step]), (1, 2, 0))
-            print(f"  H&E {z.shape} -> thumbnail {he.shape}")
+            print(f"  H&E {z.shape} -> thumbnail {he.shape}  (extent 0-{he_W} x 0-{he_H} px)")
         except Exception as e:
             print(f"  H&E unavailable ({e})")
 
     # ---- plot
     grade_col = {"S": "#6D2E46", "P": "#A26769", "E": "#C9A227",
                  "mature": "#6D2E46", "early": "#C9A227"}
+    if he is not None:
+        xlim, ylim = (0, he_W), (he_H, 0)
+    else:
+        pad = 2 * tc.fov
+        xlim = (tiles.tx.min() - pad, tiles.tx.max() + tc.fov + pad)
+        ylim = (tiles.ty.max() + tc.fov + pad, tiles.ty.min() - pad)
+
     fig, axes = plt.subplots(2, 3, figsize=(19.5, 12.4))
     axes = axes.ravel()
     panels = [("H&E", None),
@@ -202,7 +210,7 @@ def main():
     for ax, (title, col) in zip(axes, panels):
         if col is None:
             if he is not None:
-                ax.imshow(he, extent=[0, he.shape[1]*args.he_step, he.shape[0]*args.he_step, 0])
+                ax.imshow(he, extent=[0, he_W, he_H, 0], interpolation="nearest")
             else:
                 ax.text(.5, .5, "no H&E", ha="center", transform=ax.transAxes, color="grey")
         else:
@@ -224,7 +232,8 @@ def main():
             if col == "sig_score":
                 ax.annotate(f"{gg or '·'}/{yy or '·'}", (r.x0, r.y0-40), fontsize=7, color=c)
         ax.set_title(title, fontsize=11)
-        ax.set_aspect("equal"); ax.invert_yaxis()
+        ax.set_xlim(*xlim); ax.set_ylim(*ylim)      # y high->low: image orientation
+        ax.set_aspect("equal")
         ax.set_xticks([]); ax.set_yticks([])
     fig.suptitle(f"{section}   ·   {len(det)} detected regions   ·   "
                  f"outline = gene grade (fallback YOLO)   ·   label = gene/YOLO", fontsize=13)
