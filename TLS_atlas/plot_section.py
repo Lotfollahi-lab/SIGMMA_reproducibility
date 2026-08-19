@@ -1,0 +1,209 @@
+"""Everything we know about one section, side by side, in real space.
+
+Built for the by-eye validation slide (Carlo, 2026-08-19: CV1_KID_0_FT_2 in ccRCC has a
+TLS visible in H&E). The point is to hold the detector, the two graders and the expert
+cell labels against a slide where the answer is known by eye.
+
+Panels: H&E thumbnail | tiles by lymphoid fraction | tiles by B-cell fraction
+Detected regions are outlined on all three, coloured by gene grade where available.
+
+Every layer degrades gracefully — a missing grader or annotation just drops that layer
+and says so, so this still runs on sections with no donated labels.
+
+  python plot_section.py --section CV1-KID-0-FT-2 --tissue renal_cell_carcinoma \
+      --donated /nfs/team361/cl35/Mintflow/adata_st.h5ad \
+      --label-col level_3_cell_type --section-col batch_renamed
+"""
+import argparse
+import re
+from pathlib import Path
+
+import h5py
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Rectangle
+
+import tls_common as tc
+
+B_PAT = re.compile(r"(^|[^a-z])B[ _-]?(lymph|cell)|plasma", re.I)
+T_PAT = re.compile(r"(^|[^a-z])T[ _-]?(lymph|cell)|CD4|CD8|Treg|Tfh", re.I)
+LYMPH_PAT = re.compile(r"(B lymph|T lymph|plasma|B cell|T cell|lymphocyte|NK)", re.I)
+GRADE_COL = C_GRADE = None
+
+
+def h5_obs(path, col):
+    with h5py.File(path, "r") as h:
+        if col not in h["obs"]:
+            return None
+        n = h["obs"][col]
+        if isinstance(n, h5py.Group):
+            cats = [c.decode() if isinstance(c, bytes) else str(c) for c in n["categories"][:]]
+            return np.array([cats[c] if 0 <= c < len(cats) else "" for c in n["codes"][:]])
+        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in n[:]])
+
+
+def cell_ids(spatial_h5):
+    with h5py.File(spatial_h5, "r") as h:
+        k = h["obs"].attrs.get("_index", "_index")
+        k = k.decode() if isinstance(k, bytes) else k
+        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in h["obs"][k][:]])
+
+
+def find_grades(section):
+    """Gene grade per tls_id, from whatever grade_tls_corpus.py wrote."""
+    for p in sorted(tc.out_root.glob("grade*")) + sorted(tc.out_root.glob("*/grade*")):
+        if p.suffix not in (".csv", ".parquet", ".tsv"):
+            continue
+        try:
+            d = pd.read_parquet(p) if p.suffix == ".parquet" else pd.read_csv(p, sep=None, engine="python")
+        except Exception:
+            continue
+        gcol = next((c for c in d.columns if re.fullmatch(r"grade(_st)?", str(c), re.I)), None)
+        if gcol and "tls_id" in d.columns:
+            d = d[d["tls_id"].astype(str).str.startswith(section + ":")]
+            if len(d):
+                return dict(zip(d["tls_id"], d[gcol])), p.name
+    return {}, None
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--section", required=True)
+    p.add_argument("--tissue", required=True)
+    p.add_argument("--donated")
+    p.add_argument("--section-col", default="batch_renamed")
+    p.add_argument("--label-col", default="level_3_cell_type")
+    p.add_argument("--cell-id-col", default="cell_id")
+    p.add_argument("--he-step", type=int, default=32, help="H&E downsample stride")
+    p.add_argument("--out")
+    args = p.parse_args()
+
+    corpus = tc.load_corpus()
+    # accept CV1_KID_0_FT_2 or CV1-KID-0-FT-2
+    cands = {args.section, args.section.replace("_", "-"), args.section.replace("-", "_")}
+    row = corpus[corpus["sample_name"].isin(cands)]
+    if row.empty:
+        hits = corpus[corpus["sample_name"].str.replace("[-_]", "", regex=True)
+                      .str.contains(args.section.replace("_", "").replace("-", ""), case=False)]
+        raise SystemExit(f"{args.section} not in corpus_sections.csv."
+                         + (f" Close matches: {list(hits['sample_name'])}" if len(hits) else ""))
+    row = row.iloc[0]
+    section = row["sample_name"]
+    print(f"section {section}   tissue {row['tissue']}")
+
+    # ---- cells, and per-tile composition
+    xy, names, X = tc.read_spatial(row["spatial_h5"])
+    print(f"  {len(xy):,} cells")
+    tx = (xy[:, 0] // tc.fov).astype(int) * tc.fov
+    ty = (xy[:, 1] // tc.fov).astype(int) * tc.fov
+    df = pd.DataFrame({"tx": tx, "ty": ty})
+
+    have_labels = False
+    if args.donated:
+        d_sec = h5_obs(args.donated, args.section_col)
+        d_lab = h5_obs(args.donated, args.label_col)
+        d_cid = h5_obs(args.donated, args.cell_id_col)
+        if d_sec is not None and d_lab is not None and d_cid is not None:
+            m = d_sec == section
+            if m.sum():
+                lab = pd.Series(d_lab[m], index=d_cid[m])
+                lab = lab[~lab.index.duplicated()]
+                df["lab"] = lab.reindex(cell_ids(row["spatial_h5"])).values
+                have_labels = df["lab"].notna().any()
+                print(f"  {int(df['lab'].notna().sum()):,} cells carry an expert label "
+                      f"({100*df['lab'].notna().mean():.0f}%)")
+            else:
+                print(f"  no cells for `{section}` in the donated object under `{args.section_col}`")
+    if not have_labels:
+        print("  no expert labels — composition panels will be blank")
+        df["lab"] = np.nan
+
+    df["is_lymph"] = df["lab"].fillna("").str.contains(LYMPH_PAT)
+    df["is_B"] = df["lab"].fillna("").str.contains(B_PAT)
+    df["is_T"] = df["lab"].fillna("").str.contains(T_PAT)
+    g = df.groupby(["tx", "ty"])
+    tiles = pd.DataFrame({
+        "n": g.size(), "n_lab": g["lab"].apply(lambda s: s.notna().sum()),
+        "n_lymph": g["is_lymph"].sum(), "n_B": g["is_B"].sum(), "n_T": g["is_T"].sum(),
+    }).reset_index()
+    for c, d in (("lymph_frac", "n_lymph"), ("B_frac", "n_B"), ("T_frac", "n_T")):
+        tiles[c] = np.where(tiles["n_lab"] > 0, tiles[d] / tiles["n_lab"].clip(lower=1), np.nan)
+    print(f"  {len(tiles):,} tiles")
+
+    # ---- detected regions, and both grades
+    det_p = tc.out_root / "detections" / f"{section}.parquet"
+    det = pd.read_parquet(det_p) if det_p.exists() else pd.DataFrame()
+    print(f"  {len(det)} detected regions" + ("" if det_p.exists() else "  (no detections file)"))
+    sub_p = tc.out_root / "subtypes" / f"{section}.parquet"
+    yolo = {}
+    if sub_p.exists():
+        s = pd.read_parquet(sub_p)
+        if "tls_subtype" in s.columns:
+            yolo = dict(zip(s["tls_id"], s["tls_subtype"]))
+    gene_grade, gsrc = find_grades(section)
+    print(f"  YOLO grades: {len(yolo)}   gene grades: {len(gene_grade)}"
+          + (f" (from {gsrc})" if gsrc else ""))
+
+    # ---- H&E thumbnail
+    he = None
+    if isinstance(row.get("he_zarr"), str):
+        try:
+            z = tc.open_he(row["he_zarr"])
+            he = np.transpose(np.asarray(z[:, ::args.he_step, ::args.he_step]), (1, 2, 0))
+            print(f"  H&E {z.shape} -> thumbnail {he.shape}")
+        except Exception as e:
+            print(f"  H&E unavailable ({e})")
+
+    # ---- plot
+    grade_col = {"S": "#6D2E46", "P": "#A26769", "E": "#C9A227",
+                 "mature": "#6D2E46", "early": "#C9A227"}
+    fig, axes = plt.subplots(1, 3, figsize=(19, 6.6))
+    panels = [("H&E", None), ("lymphoid fraction", "lymph_frac"), ("B cell fraction", "B_frac")]
+    for ax, (title, col) in zip(axes, panels):
+        if col is None:
+            if he is not None:
+                ax.imshow(he, extent=[0, he.shape[1]*args.he_step, he.shape[0]*args.he_step, 0])
+            else:
+                ax.text(.5, .5, "no H&E", ha="center", transform=ax.transAxes, color="grey")
+        else:
+            v = tiles[col].to_numpy()
+            ok = ~np.isnan(v)
+            ax.scatter(tiles.tx[~ok] + tc.fov/2, tiles.ty[~ok] + tc.fov/2,
+                       s=6, c="#EEE9E7", marker="s", linewidths=0)
+            sc = ax.scatter(tiles.tx[ok] + tc.fov/2, tiles.ty[ok] + tc.fov/2, s=6, c=v[ok],
+                            marker="s", cmap="rocket_r" if "rocket_r" in plt.colormaps() else "magma_r",
+                            vmin=0, vmax=max(0.2, np.nanpercentile(v, 99)), linewidths=0)
+            plt.colorbar(sc, ax=ax, fraction=0.035, pad=0.02)
+        for r in det.itertuples():
+            gg = gene_grade.get(r.tls_id)
+            yy = str(yolo.get(r.tls_id, "")).replace("-TLS", "")
+            c = grade_col.get(str(gg), grade_col.get(yy, "#2C5F2D"))
+            ax.add_patch(Rectangle((r.x0, r.y0), r.x1-r.x0, r.y1-r.y0,
+                                   fill=False, ec=c, lw=1.6))
+            if col == "B_frac":
+                ax.annotate(f"{gg or '·'}/{yy or '·'}", (r.x0, r.y0-40), fontsize=7, color=c)
+        ax.set_title(title, fontsize=11)
+        ax.set_aspect("equal"); ax.invert_yaxis()
+        ax.set_xticks([]); ax.set_yticks([])
+    fig.suptitle(f"{section}   ·   {len(det)} detected regions   ·   "
+                 f"outline = gene grade (fallback YOLO)   ·   label = gene/YOLO", fontsize=12)
+    fig.tight_layout()
+    out = args.out or str(tc.out_root / "plots" / "sections" / f"{section}.png")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=170, bbox_inches="tight")
+    print(f"\nwrote {out}")
+
+    if len(det):
+        det2 = det.copy()
+        det2["gene_grade"] = det2["tls_id"].map(gene_grade)
+        det2["yolo"] = det2["tls_id"].map(yolo)
+        cols = [c for c in ("tls_id", "n_cells", "area_px", "tls_score", "gene_grade", "yolo")
+                if c in det2.columns]
+        print("\n" + det2[cols].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
