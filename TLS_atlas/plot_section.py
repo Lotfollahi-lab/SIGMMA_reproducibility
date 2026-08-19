@@ -54,7 +54,9 @@ def cell_ids(spatial_h5):
 
 def find_grades(section):
     """Gene grade per tls_id, from whatever grade_tls_corpus.py wrote."""
-    for p in sorted(tc.out_root.glob("grade*")) + sorted(tc.out_root.glob("*/grade*")):
+    roots = [tc.out_root] + ([tc.in_root] if str(tc.in_root) else [])
+    cands = [q for r in roots for q in sorted(r.glob("grade*")) + sorted(r.glob("*/grade*"))]
+    for p in cands:
         if p.suffix not in (".csv", ".parquet", ".tsv"):
             continue
         try:
@@ -134,10 +136,11 @@ def main():
     print(f"  {len(tiles):,} tiles")
 
     # ---- detected regions, and both grades
-    det_p = tc.out_root / "detections" / f"{section}.parquet"
+    det_p = tc.resolve("detections", f"{section}.parquet")
     det = pd.read_parquet(det_p) if det_p.exists() else pd.DataFrame()
-    print(f"  {len(det)} detected regions" + ("" if det_p.exists() else "  (no detections file)"))
-    sub_p = tc.out_root / "subtypes" / f"{section}.parquet"
+    print(f"  {len(det)} detected regions"
+          + (f"  [{det_p}]" if det_p.exists() else f"  (no file at {det_p})"))
+    sub_p = tc.resolve("subtypes", f"{section}.parquet")
     yolo = {}
     if sub_p.exists():
         s = pd.read_parquet(sub_p)
