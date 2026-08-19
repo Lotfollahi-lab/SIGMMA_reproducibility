@@ -1,0 +1,199 @@
+"""Tile-level UMAP, with and without batch correction, side by side.
+
+Carlo's plan (meeting 2026-08-19) steps 1, 3, 4 and 5 in one figure:
+
+  row 1   raw            does the embedding organise tiles by SECTION (batch) or by biology?
+  row 2   harmony        the same, after correcting on the batch key
+
+  columns   section · lymphoid fraction · B fraction · aggregate class
+
+Read it as: if the raw row separates by section, correction is needed. If the corrected row
+mixes sections while KEEPING the lymphoid/B structure, correction worked. If the lymphoid
+structure disappears too, it over-corrected — which is the failure that matters.
+
+D15's trap applies: never correct on the variable you intend to show conservation across.
+Correct on section or patient, never on tissue or disease.
+
+  python tile_umap.py --tissue renal_cell_carcinoma \
+      --donated /nfs/team361/cl35/Mintflow/adata_st.h5ad --max-sections 12
+"""
+import argparse
+import re
+
+import h5py
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import scanpy as sc
+import anndata as ad
+from pathlib import Path
+
+import tls_common as tc
+
+LYMPH = re.compile(r"(B lymph|T lymph|plasma|B cell|T cell|lymphocyte|NK)", re.I)
+BCELL = re.compile(r"(^|[^a-z])B[ _-]?(lymph|cell)", re.I)
+
+
+def h5_obs(path, col):
+    with h5py.File(path, "r") as h:
+        if col not in h["obs"]:
+            return None
+        n = h["obs"][col]
+        if isinstance(n, h5py.Group):
+            cats = [c.decode() if isinstance(c, bytes) else str(c) for c in n["categories"][:]]
+            return np.array([cats[c] if 0 <= c < len(cats) else "" for c in n["codes"][:]])
+        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in n[:]])
+
+
+def cell_ids(sp):
+    with h5py.File(sp, "r") as h:
+        k = h["obs"].attrs.get("_index", "_index")
+        k = k.decode() if isinstance(k, bytes) else k
+        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in h["obs"][k][:]])
+
+
+def bank_section(tissue, section, keys):
+    with h5py.File(tc.bank_dir / f"{tissue}.h5", "r") as h:
+        sid = np.array([v.decode() if isinstance(v, bytes) else str(v) for v in h["section_id"][:]])
+        idx = np.where(sid == section)[0]
+        if idx.size == 0:
+            return None
+        xs, ys = h["x_start"][idx].astype(int), h["y_start"][idx].astype(int)
+        blocks = []
+        for k in keys:
+            E = h[k][idx].astype(np.float32)
+            n = np.linalg.norm(E, axis=1, keepdims=True)
+            blocks.append(E / np.where(n > 0, n, 1.0))
+    return xs, ys, np.hstack(blocks)
+
+
+def harmony(A, basis, key, seed=0):
+    import harmonypy
+    z = np.asarray(harmonypy.run_harmony(A.obsm[basis].astype(np.float64), A.obs, key,
+                                         random_state=seed, max_iter_harmony=50).Z_corr)
+    return (z.T if z.shape[0] != A.n_obs else z).astype(np.float32)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--tissue", required=True)
+    p.add_argument("--donated")
+    p.add_argument("--section-col", default="batch_renamed")
+    p.add_argument("--label-col", default="level_3_cell_type")
+    p.add_argument("--cell-id-col", default="cell_id")
+    p.add_argument("--keys", default="image_emb_macro,st_emb_macro")
+    p.add_argument("--batch-key", default="section",
+                   help="what to correct on. NEVER tissue or disease — see D15")
+    p.add_argument("--max-sections", type=int, default=12)
+    p.add_argument("--min-labelled", type=int, default=10)
+    p.add_argument("--lymphoid-frac", type=float, default=0.5)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--out")
+    args = p.parse_args()
+    keys = [k.strip() for k in args.keys.split(",") if k.strip()]
+
+    corpus = tc.load_corpus()
+    secs = corpus[corpus["tissue"] == args.tissue]["sample_name"].tolist()[:args.max_sections]
+    d_sec = d_lab = d_cid = None
+    if args.donated:
+        d_sec = h5_obs(args.donated, args.section_col)
+        d_lab = h5_obs(args.donated, args.label_col)
+        d_cid = h5_obs(args.donated, args.cell_id_col)
+
+    rows, embs = [], []
+    for sec in secs:
+        b = bank_section(args.tissue, sec, keys)
+        if b is None:
+            print(f"  {sec}: not in the bank"); continue
+        xs, ys, E = b
+        t = pd.DataFrame({"x_start": xs, "y_start": ys, "section": sec})
+        t["lymph_frac"] = np.nan; t["B_frac"] = np.nan; t["n_lab"] = 0
+        crow = corpus[corpus["sample_name"] == sec]
+        if d_sec is not None and not crow.empty and not pd.isna(crow.iloc[0].get("spatial_h5")):
+            sp = crow.iloc[0]["spatial_h5"]
+            m = d_sec == sec
+            if m.sum():
+                xy, names, _ = tc.read_spatial(sp)
+                lab = pd.Series(d_lab[m], index=d_cid[m])
+                lab = lab[~lab.index.duplicated()].reindex(cell_ids(sp))
+                d = pd.DataFrame({"tx": (xy[:, 0] // tc.fov).astype(int) * tc.fov,
+                                  "ty": (xy[:, 1] // tc.fov).astype(int) * tc.fov,
+                                  "lab": lab.values})
+                d["l"] = d["lab"].fillna("").str.contains(LYMPH)
+                d["b"] = d["lab"].fillna("").str.contains(BCELL)
+                g = d.groupby(["tx", "ty"])
+                comp = pd.DataFrame({"n_lab": g["lab"].apply(lambda s: s.notna().sum()),
+                                     "n_l": g["l"].sum(), "n_b": g["b"].sum()}).reset_index()
+                comp = comp.rename(columns={"tx": "x_start", "ty": "y_start"})
+                t = t.drop(columns=["lymph_frac", "B_frac", "n_lab"]).merge(
+                    comp, on=["x_start", "y_start"], how="left")
+                ok = t["n_lab"].fillna(0) >= args.min_labelled
+                t["lymph_frac"] = np.where(ok, t["n_l"] / t["n_lab"].clip(lower=1), np.nan)
+                t["B_frac"] = np.where(ok, t["n_b"] / t["n_lab"].clip(lower=1), np.nan)
+        rows.append(t); embs.append(E)
+        print(f"  {sec}: {len(t):,} tiles, "
+              f"{int((t['lymph_frac'] >= args.lymphoid_frac).sum())} aggregate")
+
+    if not rows:
+        raise SystemExit("no tiles — check the tissue name and the bank")
+    T = pd.concat(rows, ignore_index=True)
+    E = np.vstack(embs)
+    T["class"] = np.where(T["lymph_frac"] >= args.lymphoid_frac, "aggregate",
+                          np.where(T["lymph_frac"].notna(), "background", "unlabelled"))
+    print(f"\n{len(T):,} tiles · {T.section.nunique()} sections · {E.shape[1]}-D\n"
+          + T["class"].value_counts().to_string())
+
+    A = ad.AnnData(E, obs=T.reset_index(drop=True))
+    sc.pp.pca(A, n_comps=min(30, E.shape[1] - 1), random_state=args.seed)
+    embeddings = {}
+    for tag in ("raw", "harmony"):
+        rep = "X_pca"
+        if tag == "harmony":
+            if A.obs[args.batch_key].nunique() < 2:
+                print("only one batch — skipping harmony"); continue
+            A.obsm["X_h"] = harmony(A, "X_pca", args.batch_key, args.seed); rep = "X_h"
+        sc.pp.neighbors(A, use_rep=rep, n_neighbors=15, random_state=args.seed, key_added=tag)
+        sc.tl.umap(A, neighbors_key=tag, random_state=args.seed)
+        embeddings[tag] = A.obsm["X_umap"].copy()
+
+    cols = [("section", None), ("lymph_frac", "magma_r"), ("B_frac", "magma_r"), ("class", None)]
+    fig, axes = plt.subplots(len(embeddings), 4, figsize=(21, 5.4*len(embeddings)), squeeze=False)
+    for r, (tag, U) in enumerate(embeddings.items()):
+        for c, (col, cmap) in enumerate(cols):
+            ax = axes[r][c]
+            if cmap:
+                v = A.obs[col].to_numpy(dtype=float)
+                ok = ~np.isnan(v)
+                ax.scatter(U[~ok, 0], U[~ok, 1], s=1.5, c="#EEE9E7", linewidths=0)
+                sc_ = ax.scatter(U[ok, 0], U[ok, 1], s=2.5, c=v[ok], cmap=cmap, linewidths=0,
+                                 vmin=0, vmax=max(np.nanpercentile(v, 99), 1e-6))
+                plt.colorbar(sc_, ax=ax, fraction=0.035, pad=0.02)
+            else:
+                vals = A.obs[col].astype(str)
+                order = (["unlabelled", "background", "aggregate"] if col == "class"
+                         else list(pd.unique(vals)))
+                pal = {"aggregate": "#6D2E46", "background": "#C9C2C6", "unlabelled": "#EEE9E7"}
+                for i, u in enumerate(order):
+                    k = (vals == u).to_numpy()
+                    if not k.any():
+                        continue
+                    ax.scatter(U[k, 0], U[k, 1], s=3 if col == "class" else 2,
+                               c=pal.get(u, plt.get_cmap("tab20")(i % 20)), linewidths=0,
+                               label=f"{u} ({k.sum():,})")
+                if col == "class" or vals.nunique() <= 14:
+                    ax.legend(fontsize=6.5, markerscale=3, frameon=False, loc="best")
+            ax.set_title(f"{tag}  ·  {col}", fontsize=11)
+            ax.set_xticks([]); ax.set_yticks([])
+    fig.suptitle(f"{args.tissue} · tile UMAP on {' + '.join(keys)} · "
+                 f"harmony batch key = {args.batch_key} · {len(T):,} tiles", fontsize=13)
+    fig.tight_layout()
+    out = args.out or str(tc.out_root / "plots" / "umap" / f"{args.tissue}_tiles.png")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    print(f"\nwrote {out}")
+
+
+if __name__ == "__main__":
+    main()
