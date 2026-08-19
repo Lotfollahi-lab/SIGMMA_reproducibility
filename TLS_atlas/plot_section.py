@@ -86,6 +86,13 @@ def main():
                    help="which marker list the pipeline score panel uses")
     p.add_argument("--score", default="score_genes", choices=["score_genes", "mean"],
                    help="D19: score_genes is ours, mean is the atlas's")
+    p.add_argument("--state-col", help="an obs column in the donated object to highlight at "
+                   "CELL level, e.g. Annotation_Merged — reproduces Carlo-style state maps in "
+                   "our coordinate frame (their um x2 = our px, verified 2026-08-19)")
+    p.add_argument("--states", help="comma-separated values of --state-col to colour; "
+                   "everything else is grey. Default: the 6 commonest")
+    p.add_argument("--crop", action="store_true",
+                   help="frame to the tissue rather than the whole slide")
     p.add_argument("--min-labelled", type=int, default=10,
                    help="tiles with fewer labelled cells are drawn grey, not scored")
     p.add_argument("--out")
@@ -129,7 +136,17 @@ def main():
             if m.sum():
                 lab = pd.Series(d_lab[m], index=d_cid[m])
                 lab = lab[~lab.index.duplicated()]
-                df["lab"] = lab.reindex(cell_ids(row["spatial_h5"])).values
+                cid_order = cell_ids(row["spatial_h5"])
+                df["lab"] = lab.reindex(cid_order).values
+                if args.state_col:
+                    sv = h5_obs(args.donated, args.state_col)
+                    if sv is not None:
+                        st = pd.Series(sv[m], index=d_cid[m])
+                        df["state"] = st[~st.index.duplicated()].reindex(cid_order).values
+                        print(f"  state column `{args.state_col}`: "
+                              f"{df['state'].notna().sum():,} cells")
+                    else:
+                        print(f"  no `{args.state_col}` in the donated obs")
                 have_labels = df["lab"].notna().any()
                 print(f"  {int(df['lab'].notna().sum()):,} cells carry an expert label "
                       f"({100*df['lab'].notna().mean():.0f}%)")
@@ -197,13 +214,12 @@ def main():
     # ---- plot
     grade_col = {"S": "#6D2E46", "P": "#A26769", "E": "#C9A227",
                  "mature": "#6D2E46", "early": "#C9A227"}
-    if he is not None:
+    if args.crop or he is None:
+        pad = 3 * tc.fov
+        xlim = (xy[:, 0].min() - pad, xy[:, 0].max() + pad)
+        ylim = (xy[:, 1].max() + pad, xy[:, 1].min() - pad)
+    elif he is not None:
         xlim, ylim = (0, he_W), (he_H, 0)
-    else:
-        pad = 2 * tc.fov
-        xlim = (tiles.tx.min() - pad, tiles.tx.max() + tc.fov + pad)
-        ylim = (tiles.ty.max() + tc.fov + pad, tiles.ty.min() - pad)
-
     fig, axes = plt.subplots(2, 3, figsize=(19.5, 12.4))
     axes = axes.ravel()
     panels = [("H&E", None),
@@ -211,13 +227,26 @@ def main():
               ("lymphoid fraction  (B+T+plasma+NK)", "lymph_frac"),
               ("T cell fraction", "T_frac"),
               ("B cell fraction  (plasma excluded)", "B_frac"),
-              ("plasma cell fraction", "P_frac")]
+              (f"cells by {args.state_col}" if args.state_col else "plasma cell fraction",
+               "__state__" if args.state_col else "P_frac")]
     for ax, (title, col) in zip(axes, panels):
         if col is None:
             if he is not None:
                 ax.imshow(he, extent=[0, he_W, he_H, 0], interpolation="nearest")
             else:
                 ax.text(.5, .5, "no H&E", ha="center", transform=ax.transAxes, color="grey")
+        elif col == "__state__":
+            sv = df["state"] if "state" in df else pd.Series(index=df.index, dtype=object)
+            wanted = ([w.strip() for w in args.states.split(",")] if args.states
+                      else list(sv.value_counts().index[:6]))
+            ax.scatter(xy[:, 0], xy[:, 1], s=1, c="#E7E3E6", linewidths=0)
+            pal = ["#6D2E46", "#A26769", "#2C5F2D", "#C9A227", "#1E2761", "#B85042"]
+            for w, c in zip(wanted, pal):
+                k = (sv == w).to_numpy()
+                if k.any():
+                    ax.scatter(xy[k, 0], xy[k, 1], s=3.5, c=c, linewidths=0,
+                               label=f"{w}  ({k.sum():,})")
+            ax.legend(fontsize=7, markerscale=2.4, frameon=False, loc="upper right")
         else:
             v = tiles[col].to_numpy()
             ok = ~np.isnan(v)
