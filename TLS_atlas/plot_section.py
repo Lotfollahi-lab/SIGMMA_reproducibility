@@ -69,8 +69,8 @@ def find_grades(section):
         if gcol and "tls_id" in d.columns:
             d = d[d["tls_id"].astype(str).str.startswith(section + ":")]
             if len(d):
-                return dict(zip(d["tls_id"], d[gcol])), p.name
-    return {}, None
+                return d.rename(columns={gcol: "grade"}).set_index("tls_id"), p.name
+    return pd.DataFrame(), None
 
 
 def main():
@@ -178,7 +178,8 @@ def main():
         s = pd.read_parquet(sub_p)
         if "tls_subtype" in s.columns:
             yolo = dict(zip(s["tls_id"], s["tls_subtype"]))
-    gene_grade, gsrc = find_grades(section)
+    gdf, gsrc = find_grades(section)
+    gene_grade = gdf["grade"].to_dict() if len(gdf) else {}
     print(f"  YOLO grades: {len(yolo)}   gene grades: {len(gene_grade)}"
           + (f" (from {gsrc})" if gsrc else ""))
 
@@ -279,9 +280,16 @@ def main():
         det2 = det.copy()
         det2["gene_grade"] = det2["tls_id"].map(gene_grade)
         det2["yolo"] = det2["tls_id"].map(yolo)
-        cols = [c for c in ("tls_id", "n_cells", "area_px", "tls_score", "gene_grade", "yolo")
-                if c in det2.columns]
-        print("\n" + det2[cols].to_string(index=False))
+        # the marker values the gene grader actually decided on
+        mk = [c for c in gdf.columns if re.search(r"(CR2|FCER2|BCL6|MKI67|AICDA)$", str(c))]
+        for c in mk:
+            det2[c] = det2["tls_id"].map(gdf[c])
+        cols = ([c for c in ("tls_id", "n_cells", "area_px", "tls_score", "gene_grade", "yolo")
+                 if c in det2.columns] + mk)
+        print("\n" + det2[cols].to_string(index=False, float_format=lambda v: f"{v:.3f}"))
+        if mk:
+            print("\nstep 1 (E vs mature) splits on CR2/FCER2; step 2 (P vs S) on BCL6/MKI67 "
+                  "-- D20: BCL6 runs backwards, MKI67 carries the split")
 
 
 if __name__ == "__main__":

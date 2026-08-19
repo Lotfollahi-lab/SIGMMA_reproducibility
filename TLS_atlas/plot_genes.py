@@ -28,13 +28,20 @@ import tls_common as tc
 
 CONTAMINANT = {"CD74", "PTGDS", "CD52", "CD1D"}      # D4
 ORGANISER = {"CXCL13", "CXCR5", "CR2", "FCER2", "PDCD1", "CCL19", "CCL21", "LTA", "LTB"}
+# the grader's markers. BCL6 and MKI67 are in NEITHER shipped signature, so they are
+# otherwise unplottable. AICDA is the GC alternative to BCL6 suggested by D20.
+MATURITY = ["CR2", "FCER2", "BCL6", "MKI67", "AICDA"]
+MATURITY_ROLE = {"CR2": "step 1 · FDC, primary follicle", "FCER2": "step 1 · FDC, mature",
+                 "BCL6": "step 2 · GC  [runs backwards, D20]", "MKI67": "step 2 · proliferation",
+                 "AICDA": "GC alternative to BCL6"}
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--section", required=True)
     p.add_argument("--tissue", required=True)
-    p.add_argument("--signature", default="lymphoid", choices=["lymphoid", "tls"])
+    p.add_argument("--signature", default="lymphoid",
+                   choices=["lymphoid", "tls", "maturity"])
     p.add_argument("--genes", help="comma-separated, overrides --signature")
     p.add_argument("--cells", action="store_true", help="per cell instead of per tile")
     p.add_argument("--min-cells", type=int, default=5, help="tiles below this are drawn grey")
@@ -51,6 +58,7 @@ def main():
 
     xy, names, X = tc.read_spatial(row["spatial_h5"])
     want = ([g.strip() for g in args.genes.split(",")] if args.genes
+            else MATURITY if args.signature == "maturity"
             else tc.load_tls_signature(args.signature))
     genes = [g for g in want if g in set(names)]
     missing = [g for g in want if g not in set(names)]
@@ -100,7 +108,9 @@ def main():
         for r in det.itertuples():
             ax.add_patch(Rectangle((r.x0, r.y0), r.x1-r.x0, r.y1-r.y0,
                                    fill=False, ec="#2C5F2D", lw=1.0))
-        tag = "  [contaminant]" if g in CONTAMINANT else ("  [organiser]" if g in ORGANISER else "")
+        tag = ("  [contaminant]" if g in CONTAMINANT
+               else f"\n{MATURITY_ROLE[g]}" if args.signature == "maturity" and g in MATURITY_ROLE
+               else "  [organiser]" if g in ORGANISER else "")
         ax.set_title(f"{g}{tag}", fontsize=10,
                      color="#B85042" if g in CONTAMINANT else
                            ("#6D2E46" if g in ORGANISER else "black"))
