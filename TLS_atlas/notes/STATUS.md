@@ -1,44 +1,51 @@
-# Status — updated 2026-08-18
+# Status — updated 2026-08-19
 
 ## Where I am
-Q1 stands from 2026-08-17: **SIGMMA's ST embedding separates lymphoid-aggregate tiles well
-(AUROC 0.937, leave-one-section-out), beats MintFlow's 10-gene panel (0.781), and is not a
-density artefact (0.493).** The H&E embedding is at chance (0.533) and the joint arm (0.905)
-is worse than ST alone — D16/D17, both provisional.
+The gene-based maturation grader is **written, run, and has produced findings**. 998 TLS
+measured, 624 gradeable; 374 excluded because 37 sections carry a 253–470-gene panel that
+lacks the markers (16 CTCL, 10 GBM, 11 HEST) — that exclusion cost 37% of the TLS, far more
+than the zero-vs-not-assayed problem it was built to avoid.
 
-Today: read the pan-cancer TLS atlas paper (Cho et al., *Science* 2026) and found we had been
-using only **one of its two maturation graders** — the H&E/YOLO one, i.e. the modality D16
-shows is at chance in this corpus. Wrote the missing gene-based grader:
-`grade_tls_section.py` (per section, measures 4 markers per TLS) + `grade_tls_corpus.py`
-(pools, fits, calls E/P/S, prints the crosstab against the YOLO grades) + `grade_tls_array.sh`.
-Existing scripts untouched. **Neither new script has been run** — no scientific Python locally,
-paths are farm-side.
+- **Step 1 (E-TLS vs mature) is sound.** Early q95 CR2 0.004 / FCER2 0.000 against mature
+  0.328 / 0.764, silhouette 0.931. The absolute rule (70 FDC+) and k-means (67) agree, which
+  settles D4 for step 1.
+- **Step 2 (P vs S) is invalid — D20.** BCL6 runs *backwards*: higher in P (0.173) than S
+  (0.149). MKI67 supplies the entire separation, so step 2 is a proliferation detector, not a
+  germinal-centre detector. Independently underpowered anyway: E 557 / P 53 / S 14.
+- **The two graders disagree — D21.** kappa 0.257 overall, 0.305 for E-vs-mature. 67 mature by
+  genes, 96 by YOLO, only 32 by both. Gene grade is primary; YOLO retained as comparator.
 
-Also confirmed our detection signature is the atlas's, gene for gene (17-gene `lymphoid`), and
-found one arithmetic divergence: they take a plain mean, we use `sc.tl.score_genes`.
+Q1 still stands from 08-17: ST embedding 0.937, H&E 0.533, joint 0.905, density 0.493
+(D16/D17, provisional).
 
 ## Next step
-Submit `grade_tls_array.sh` (184 tasks, CPU, no GPU), then run `grade_tls_corpus.py --rule
-kmeans` and `--rule absolute` and read the ST-vs-YOLO agreement it prints.
+`grade_tls_corpus.py --stat frac_pos` — does D20's BCL6 inversion survive a statistic that is
+sensitive to rare cells, or is it a q95 sparsity artefact? The `--stat` flag was added in
+3e8ebf7 for exactly this and has not been run. Cheap: the corpus job used 159 MB.
 
 ## Open questions
-- **D18/D19 recorded, both provisional** — gene grade is now the primary maturity call
-  (D18); `score_genes` kept but made reversible via `--score mean` (D19). Both need the
-  first real run before they can be marked decided.
-- **Is the H&E modality usable in this corpus at all?** Two independent failures now
-  (HookNet 2026-07, `image_emb_macro` at chance). If it holds, dj16 and Carlo should hear it.
-- Is `image_emb_macro` degenerate or merely uninformative? Per-dimension variance and vector
-  norms on ~3,000 bank rows — one command, still not run. Then rerun image-only with
-  `--max-sections 30`.
+- **D20 — is step 2 rescuable?** `--stat frac_pos` answers it. If BCL6 still inverts, the
+  atlas's step 2 does not transfer to Xenium panels and should be replaced, not tuned.
+- **Is the H&E modality usable in this corpus at all?** Three independent signals now:
+  HookNet failed (2026-07), `image_emb_macro` at chance (D16), and the YOLO grader disagrees
+  with the gene grader (D21). dj16 and Carlo should hear this.
+- Is `image_emb_macro` degenerate or merely uninformative? Per-dimension variance and norms on
+  ~3,000 bank rows — one command, still not run.
 - **D1** — 8 tissues or 14? Data argues for 14. Awaiting Carlo.
-- **D4** — absolute composition rule vs relative threshold. `--rule absolute` now makes this
-  directly testable rather than theoretical.
-- What is `CV4-KID-0-FT-1-s3`? 65.8% lymphoid across only 149 tiles — possibly a lymph node.
-- Does the skin section-ID join work? ccRCC was 98.2%; the skin half of `check_join` is unread.
+- **D18/D19** provisional until reviewed against the run that has now happened.
+- Does maturity concentrate in one tissue? The per-tissue `grade_st` crosstab is unwritten.
+- What is `CV4-KID-0-FT-1-s3`? 65.8% lymphoid across 149 tiles — possibly a lymph node.
+- Skin section-ID join: ccRCC was 98.2%, the skin half of `check_join` is still unread.
 
 ## Blocked on
 - **Lloyd Steele** — which of the 77 label columns in the skin object is final. Unguessable.
 - **Danyial / dj17** — where the ccRCC patient IDs live (`donor` is a file path, so D5's
-  patient grouping is impossible for RCC as things stand).
-- **liver** (zh4 / Jonas — ownership unresolved) and **lung** (no owner at all). Together
-  1,748 of 3,432 regions and the two most TLS-likely tissues.
+  patient grouping is impossible for RCC).
+- **liver** (zh4 / Jonas, ownership unresolved) and **lung** (no owner). Together 1,748 of
+  3,432 regions and the two most TLS-likely tissues.
+
+## Housekeeping
+- Grader tasks peaked at **213 MB against 12 GB requested** (~50× over); corpus job 159 MB of
+  8 GB. Right-size both before any repeat run.
+- `grade_tls_corpus.py` emits pandas FutureWarnings (concat with all-NA columns, fillna
+  downcasting) — cosmetic now, will break on a pandas bump.
