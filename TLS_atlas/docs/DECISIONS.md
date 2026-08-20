@@ -638,7 +638,8 @@ section *within* tissue only; (c) report both and state it. Never (a-as-b) silen
 
 ## D16 — The H&E modality carries no aggregate signal in this corpus
 
-**Status: DECIDED 2026-08-19.** Was provisional; the degeneracy check settled it.
+**Status: SUPERSEDED 2026-08-20 by D24. The claim below is WRONG — it was an artefact of
+using a linear probe. Kept for the record; read D24 instead.**
 · **Blocks:** what the paper can claim SIGMMA contributes.
 
 Q1 on ccRCC (6,234 tiles, 340 aggregate, 8 sections, leave-one-section-out AUROC):
@@ -1045,3 +1046,65 @@ scorings — which maps exactly onto the aggregate-vs-TLS distinction in D4.
 
 Change the detector default to `--score mean`, and re-run detection. Every existing region was
 called with the worse scoring. Until then, do not treat the 3,432 regions as final.
+
+---
+
+## D24 — SUPERSEDES D16. The H&E embedding does carry aggregate signal — non-linearly.
+
+**Status: DECIDED 2026-08-20.** · **Supersedes:** D16 (wrong). · **Softens:** D17.
+
+D16 concluded the H&E embedding "does not encode lymphoid organisation". That was measured with
+**logistic regression only**, and logistic regression is linear. Running three classifiers with
+different inductive biases over the same tiles, labels and leave-one-section-out folds:
+
+| arm | `logreg` (linear) | `knn15` (local, non-parametric) | `boost` (non-linear) |
+|---|---|---|---|
+| `image_emb_macro` | 0.533 | 0.660 | **0.760** |
+| `st_emb_macro` | **0.938** | 0.743 | 0.918 |
+| joint 1024-D | 0.906 | 0.742 | 0.918 |
+| *(cell density baseline)* | *0.493* | | |
+| *(MintFlow 10-gene score)* | *0.781* | | |
+
+**H&E goes from 0.533 to 0.760 by changing nothing but the model.** Well clear of the density
+baseline, and level with a curated 10-gene expression signature. The signal was always there;
+the linear probe could not read it.
+
+### How this was caught
+
+Shadi noticed lymphoid separation in the H&E-only tile UMAP, which contradicted D16's
+prediction. UMAP is built on **local neighbourhood structure** — exactly what kNN and boosting
+exploit and what a linear model misses. The observation was correct and the prediction was
+wrong; the classifier sweep was run to adjudicate and confirmed the observation.
+
+**Lesson: a linear probe is the conventional evaluation for a contrastive embedding, but it is
+a lower bound, not a measurement.** Reporting it alone under-read the image arm by 0.227 AUROC.
+
+### The real finding, which is more interesting than D16 was
+
+The two modalities encode the same biology with **different geometry**:
+
+- **ST — global and linear.** Best under logreg (0.938); boosting does not help (0.918).
+- **H&E — local and non-linear.** At chance under logreg (0.533); 0.760 under boosting.
+
+So **linear probing systematically under-reads SIGMMA's image arm.** That applies to any
+evaluation of this embedding, not only to this project — tell dj16.
+
+### Consequences
+
+- **D17 softens.** Under boosting, joint (0.918) ties ST (0.918); under logreg it is below
+  (0.906 vs 0.938). Joint never *beats* ST, but with an adequate model it does not hurt either.
+  "Adds nothing" rather than "actively dilutes".
+- **The HookNet failure is no longer corroborating evidence.** D16 leaned on it; that inference
+  is withdrawn. HookNet's H&E head not transferring says something about HookNet, not about
+  whether this corpus's H&E contains usable morphology.
+- **Every downstream analysis should use a non-linear readout**, or report both. Q2 and Q3
+  neighbourhood work built on a linear assumption would repeat the same error.
+
+### Caveats that still stand
+
+- **370 of 409 aggregate tiles (90%) sit in two CV4 sections**; four of eight sections have zero
+  or one, so only 4 folds ran. Every AUROC here is fragile.
+- Boosting is a stronger model and could overfit — leave-one-section-out guards against it, but
+  0.760 on 4 folds is not a tight estimate.
+- Still to run: the purity numbers from the three-row UMAP, which test whether the H&E structure
+  survives batch correction or is partly slide identity.
