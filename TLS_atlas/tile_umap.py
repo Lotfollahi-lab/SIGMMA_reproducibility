@@ -22,7 +22,15 @@ Carlo's plan (meeting 2026-08-19) steps 1, 3, 4 and 5 in one figure:
                          doubling cross-section mixing; centring gave up more purity for less
                          mixing. Computed from X_pca, independently of row 2.
 
-  columns   section · lymphoid fraction · B fraction · aggregate class
+  columns   section · lymphoid fraction · B fraction · pipeline lymphoid score
+
+  The 4th column is the DETECTION PIPELINE's own score (--col4 score, the default), not the
+  aggregate/background/unlabelled class. Two reasons. The class was only column 2 thresholded
+  at --lymphoid-frac, so it carried no new information; and it is undefined on tiles with
+  fewer than --min-labelled annotated cells, which is most of them. The pipeline score needs
+  only expression, so it is defined on EVERY tile and the panel has no blank points.
+  Pass --col4 class for the old behaviour. The class is still computed either way, because
+  the purity metric below is defined on it.
 
 Read it as: if the raw row separates by section, correction is needed. If the corrected row
 mixes sections while KEEPING the lymphoid/B structure, correction worked. If the lymphoid
@@ -48,6 +56,8 @@ import anndata as ad
 from pathlib import Path
 
 import tls_common as tc
+# the DETECTION pipeline's own scorer, imported so the two cannot drift apart
+from detect_tls_section import signature_score
 
 LYMPH = re.compile(r"(B lymph|T lymph|plasma|B cell|T cell|lymphocyte|NK)", re.I)
 BCELL = re.compile(r"(^|[^a-z])B[ _-]?(lymph|cell)", re.I)
@@ -108,6 +118,14 @@ def main():
     p.add_argument("--max-sections", type=int, default=12)
     p.add_argument("--min-labelled", type=int, default=10)
     p.add_argument("--lymphoid-frac", type=float, default=0.5)
+    p.add_argument("--col4", default="score", choices=["score", "class"],
+                   help="last column: 'score' = the detection pipeline's continuous lymphoid "
+                        "score, defined on every tile; 'class' = the annotation-derived "
+                        "aggregate/background/unlabelled call, which is just column 2 thresholded.")
+    p.add_argument("--signature", default="lymphoid", choices=["lymphoid", "tls"])
+    p.add_argument("--score", default="mean",
+                   choices=["mean", "score_genes", "score_genes_prop"],
+                   help="D19 RESOLVED: mean. score_genes is wrong on a targeted panel.")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out")
     args = p.parse_args()
@@ -129,12 +147,29 @@ def main():
         xs, ys, E = b
         t = pd.DataFrame({"x_start": xs, "y_start": ys, "section": sec})
         t["lymph_frac"] = np.nan; t["B_frac"] = np.nan; t["n_lab"] = 0
+        t["sig"] = np.nan
         crow = corpus[corpus["sample_name"] == sec]
-        if d_sec is not None and not crow.empty and not pd.isna(crow.iloc[0].get("spatial_h5")):
-            sp = crow.iloc[0]["spatial_h5"]
+        sp = (crow.iloc[0]["spatial_h5"]
+              if not crow.empty and not pd.isna(crow.iloc[0].get("spatial_h5")) else None)
+        if sp is not None:
+            xy, names, X = tc.read_spatial(sp)
+            # The detection pipeline's own lymphoid score, same genes and same arithmetic
+            # (D19: --score mean). Unlike lymph_frac this needs only expression, so it is
+            # defined on EVERY tile -- including the ones with too few labelled cells to class.
+            genes = [g for g in tc.load_tls_signature(args.signature) if g in set(names)]
+            cs = signature_score(X, names, genes, args.score, args.seed)
+            sg = (pd.DataFrame({"x_start": (xy[:, 0] // tc.fov).astype(int) * tc.fov,
+                                "y_start": (xy[:, 1] // tc.fov).astype(int) * tc.fov,
+                                "s": cs})
+                  .groupby(["x_start", "y_start"])["s"].mean().reset_index()
+                  .rename(columns={"s": "sig_"}))
+            t = t.drop(columns=["sig"]).merge(sg, on=["x_start", "y_start"], how="left")
+            t = t.rename(columns={"sig_": "sig"})
+            print(f"  {sec}: scored {len(genes)} of "
+                  f"{len(tc.load_tls_signature(args.signature))} {args.signature} genes")
+        if d_sec is not None and sp is not None:
             m = d_sec == sec
             if m.sum():
-                xy, names, _ = tc.read_spatial(sp)
                 lab = pd.Series(d_lab[m], index=d_cid[m])
                 lab = lab[~lab.index.duplicated()].reindex(cell_ids(sp))
                 d = pd.DataFrame({"tx": (xy[:, 0] // tc.fov).astype(int) * tc.fov,
@@ -163,6 +198,18 @@ def main():
                           np.where(T["lymph_frac"].notna(), "background", "unlabelled"))
     print(f"\n{len(T):,} tiles · {T.section.nunique()} sections · {E.shape[1]}-D\n"
           + T["class"].value_counts().to_string())
+
+    ok = T["sig"].notna() & T["lymph_frac"].notna()
+    if ok.sum() > 20:
+        from scipy.stats import spearmanr
+        rho = spearmanr(T.loc[ok, "sig"], T.loc[ok, "lymph_frac"]).statistic
+        agg_ok = T.loc[ok, "class"] == "aggregate"
+        print(f"\npipeline score vs annotation, on the {int(ok.sum()):,} tiles where both exist:"
+              f"\n  spearman rho = {rho:.3f}"
+              f"\n  median score, aggregate tiles  = {T.loc[ok & agg_ok, 'sig'].median():.4f}"
+              f"\n  median score, background tiles = {T.loc[ok & ~agg_ok, 'sig'].median():.4f}")
+    print(f"  pipeline score defined on {int(T['sig'].notna().sum()):,} of {len(T):,} tiles; "
+          f"annotation on {int(T['lymph_frac'].notna().sum()):,}")
 
     A = ad.AnnData(E, obs=T.reset_index(drop=True))
     sc.pp.pca(A, n_comps=min(30, E.shape[1] - 1), random_state=args.seed)
@@ -230,7 +277,8 @@ def main():
     print("            Never random k-fold: neighbouring tiles would leak across folds.")
     print("=" * 78 + "\n")
 
-    cols = [("section", None), ("lymph_frac", "magma_r"), ("B_frac", "magma_r"), ("class", None)]
+    last = ("sig", "viridis") if args.col4 == "score" else ("class", None)
+    cols = [("section", None), ("lymph_frac", "magma_r"), ("B_frac", "magma_r"), last]
     fig, axes = plt.subplots(len(embeddings), 4, figsize=(21, 5.4*len(embeddings)), squeeze=False)
     for r, (tag, U) in enumerate(embeddings.items()):
         for c, (col, cmap) in enumerate(cols):
@@ -256,7 +304,10 @@ def main():
                                label=f"{u} ({k.sum():,})")
                 if col == "class" or vals.nunique() <= 14:
                     ax.legend(fontsize=6.5, markerscale=3, frameon=False, loc="best")
-            ax.set_title(f"{tag}  ·  {col}", fontsize=11)
+            nice = {"sig": f"pipeline {args.signature} score ({args.score})",
+                    "lymph_frac": "lymphoid fraction (annotation)",
+                    "B_frac": "B fraction (annotation)"}.get(col, col)
+            ax.set_title(f"{tag}  ·  {nice}", fontsize=11)
             ax.set_xticks([]); ax.set_yticks([])
     fig.suptitle(f"{args.tissue} · tile UMAP on {' + '.join(keys)} · "
                  f"harmony batch key = {args.batch_key} · {len(T):,} tiles", fontsize=13)
