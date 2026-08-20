@@ -129,9 +129,12 @@ def build_html(runs, css):
 
     nsec_used = sum(1 for s in secs if s[2] > 0)
     top2 = sum(s[2] for s in secs[:2])
-    scale_note = ("<p><b>micro / meso / macro are not three tile sizes.</b> The grid is always "
-                  "256 px = 128 µm. They are three outputs of one multi-scale encoder over the "
-                  "<b>same pixels</b> — three levels of abstraction, not three fields of view.</p>"
+    scale_note = ("<p><b>micro / meso / macro are not three tile sizes.</b> The tile is always "
+                  "256 px = 128 µm. The scale sets the <b>graph receptive field inside that "
+                  "tile</b>: cells are gridded into b×b blocks with graph edges allowed only "
+                  "<i>within</i> a block — <b>b = 1 macro, 2 meso, 4 micro</b> (SIGMMA §5.2). "
+                  "So micro confines message passing to each sixteenth of a tile (fine local "
+                  "cell–cell structure); macro lets it span the whole tile.</p>"
                   if multi else "")
     hdr_scale = '<th style="width:6%">scale</th>' if multi else ""
     sub = (f"Leave-one-section-out AUROC · ccRCC · "
