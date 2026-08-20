@@ -216,43 +216,83 @@ def main():
         open(args.out, "w").write("\n".join(L) + "\n")
         return
 
-    def auroc(M, name, which="logreg"):
-        """leave-one-section-out AUROC — never tests on a section it trained on"""
-        aucs = []
+    def auroc(M, name, which="logreg", per_fold=None):
+        """Leave-one-section-out AUROC — never tests on a section it trained on.
+
+        Returns POOLED out-of-fold AUROC as the headline, not the mean over folds.
+
+        Why: an unweighted mean gives every fold equal weight regardless of how much
+        evidence it holds. In this corpus that is not a detail. The held-out sections carry
+        207, 98, 34 and *1* positive tiles, so the one-positive fold -- whose AUROC is a
+        single draw with sd ~0.29 -- contributes a quarter of the answer and roughly 0.07 of
+        pure noise, which is wider than the differences between arms we are trying to read.
+
+        Pooled AUROC ranks every out-of-fold prediction together, so a tile counts once and
+        sections contribute in proportion to their size. Its own caveat: per-fold models are
+        calibrated slightly differently, so pooling mixes score scales. Reporting all three
+        (pooled / mean / positives-weighted mean) makes any disagreement visible instead of
+        hiding it behind one number.
+        """
+        aucs, wts, oy, op, rowsf = [], [], [], [], []
         for tr, te in LeaveOneGroupOut().split(M, y, grp):
             if len(set(y[tr])) < 2 or len(set(y[te])) < 2:
                 continue
             sc_ = StandardScaler().fit(M[tr])
             clf = CLASSIFIERS[which]()
             clf.fit(sc_.transform(M[tr]), y[tr])
-            aucs.append(roc_auc_score(y[te], clf.predict_proba(sc_.transform(M[te]))[:, 1]))
-        return name, (float(np.mean(aucs)) if aucs else np.nan), len(aucs)
+            pr = clf.predict_proba(sc_.transform(M[te]))[:, 1]
+            a = roc_auc_score(y[te], pr)
+            npos = int(y[te].sum())
+            aucs.append(a); wts.append(npos)
+            oy.append(y[te]); op.append(pr)
+            rowsf.append((str(grp[te][0]), len(te), npos, a))
+        if not aucs:
+            return name, np.nan, 0, np.nan, np.nan, []
+        pooled = float(roc_auc_score(np.concatenate(oy), np.concatenate(op)))
+        m = float(np.mean(aucs))
+        wm = float(np.average(aucs, weights=wts)) if sum(wts) else np.nan
+        return name, pooled, len(aucs), m, wm, rowsf
 
     # does the answer depend on the classifier?
     say("## Does the answer depend on the classifier?\n")
-    say("| classifier | assumption | AUROC on the embedding |")
-    say("|---|---|---|")
+    say("| classifier | assumption | **AUROC (pooled)** | mean over folds | pos-weighted mean |")
+    say("|---|---|---|---|---|")
+    detail = {}
     for w, note in (("logreg", "linear — the standard probe for a contrastive embedding"),
                     ("knn15", "none — purely local, non-parametric"),
                     ("boost", "non-linear, finds feature interactions")):
         try:
-            _, a, k = auroc(E, "", w)
-            say(f"| `{w}` | {note} | {a:.3f} |")
+            _, a, k, m, wm, rf = auroc(E, "", w)
+            detail[w] = rf
+            say(f"| `{w}` | {note} | {a:.3f} | {m:.3f} | {wm:.3f} |")
         except Exception as e:
-            say(f"| `{w}` | {note} | failed: {e} |")
-    say("\nIf all three agree, the result is a property of the embedding, not of the model.\n")
+            say(f"| `{w}` | {note} | failed: {e} | | |")
+    say("\nIf all three classifiers agree, the result is a property of the embedding, not the model.")
+    say("**Quote the pooled column.** The unweighted mean gives the 1-positive fold the same "
+        "weight as the 207-positive one; where pooled and mean disagree, the mean is the "
+        "fragile one.\n")
+    say("### Per-fold detail — where the evidence actually is\n")
+    say("| held-out section | test tiles | positives | logreg | knn15 | boost |")
+    say("|---|---|---|---|---|---|")
+    for i, (secn, nte, npos, _) in enumerate(detail.get("logreg", [])):
+        cells = " | ".join(f"{detail[w][i][3]:.3f}" if w in detail else "—"
+                           for w in ("logreg", "knn15", "boost"))
+        flag = "  ⚠ single positive" if npos < 5 else ""
+        say(f"| `{secn}`{flag} | {nte:,} | {npos} | {cells} |")
+    say("\nA fold with <5 positives is a near-coin-flip: its AUROC has sd of order 0.3, and "
+        "under the unweighted mean it still carries 1/n of the total.\n")
 
     say("## Leave-one-section-out AUROC\n")
-    say("| representation | AUROC | folds |")
-    say("|---|---|---|")
+    say("| representation | AUROC (pooled) | mean over folds | folds |")
+    say("|---|---|---|---|")
     res = [
         auroc(E, f"**SIGMMA `{join.join(keys)}`** ({E.shape[1]}-D)"),
         auroc(C, "baseline: lymphoid fraction (the label itself — sanity ceiling)"),
         auroc(T[["tls_score"]].to_numpy(), "baseline: MintFlow TLS module score"),
         auroc(T[["n_cells"]].to_numpy(), "baseline: cell density only"),
     ]
-    for n, a, k in res:
-        say(f"| {n} | {a:.3f} | {k} |")
+    for n, a, k, m, wm, _ in res:
+        say(f"| {n} | {a:.3f} | {m:.3f} | {k} |")
     say("")
     sig = res[0][1]
     dens = res[3][1]

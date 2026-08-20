@@ -140,7 +140,8 @@ def build_html(runs, css):
     sub = (f"Leave-one-section-out AUROC · ccRCC · "
            f"{'three encoder scales × ' if multi else ''}three representations × three classifiers · "
            f"identical tiles, labels and folds throughout, so every difference below is the model, "
-           f"the representation{' or the scale' if multi else ''} — nothing else")
+           f"the representation{' or the scale' if multi else ''} — nothing else. "
+           f"AUROC is POOLED out-of-fold where the report provides it.")
 
     c_label = f"""<div class="card"><h2>How a tile gets its label — and why it is not circular</h2>
 <p><span class="k">tile</span>256 px = <b>128 µm</b> square</p>

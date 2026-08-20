@@ -1232,3 +1232,46 @@ Corrected in `make_auroc_table.py`.
 
 This agrees with the scale sweep: aggregate detection is about local lymphocyte packing, so the
 fine-grained graph (b=4, micro) wins for expression at 0.961.
+
+### D24 addendum 3 (2026-08-20) — the fold statistic was wrong: use POOLED, not the mean
+
+Every Q1 AUROC to date is an **unweighted mean over leave-one-section-out folds**. On this
+corpus that is not a detail, because the folds hold wildly unequal evidence:
+
+| held-out section | test tiles | positives | weight in the mean |
+|---|---|---|---|
+| `CV4-KID-0-FO-1` | 1,864 | 207 | 25% |
+| `CV4-KID-0-FT-1-s3` | 149 | 98 | 25% |
+| `CV1-KID-0-FO-1` | 1,662 | 34 | 25% |
+| `CV3-KID-0-FT-3-s3` | 588 | **1** | **25%** |
+
+**A fold with one positive tile carries the same weight as one with 207.** That fold's AUROC is
+a single draw — "what fraction of 587 negatives did this one tile outrank" — approximately
+uniform, sd ~0.29. At 1/4 weight it injects roughly **0.07** of noise into every reported number.
+
+**So the noise floor on absolute AUROCs is ~0.07, not the ~0.03 I had been quoting.** Paired
+comparisons between arms are better behaved, since all arms share the same folds and the same
+lone tile, but that fold remains a coin flip contributing to any difference.
+
+#### What this does and does not touch
+
+- **D24 is safe.** H&E 0.533 → 0.760 is +0.227, far outside 0.07, across three classifiers.
+- **D17 is safe.** Joint loses to ST at all three scales — three consistent replications.
+- **The scale ranking is NOT safe.** micro-vs-macro gaps of ~0.024 sit inside the noise floor.
+  D25 must not be written as "micro is better" on this evidence; the 6-of-6 consistency of the
+  sweep is the real argument, not any individual gap.
+
+#### Fix
+
+`q1_separability.py` now reports **pooled out-of-fold AUROC** as the headline: ranking every
+out-of-fold prediction together so each tile counts once and sections contribute in proportion
+to their size. The unweighted mean and a positives-weighted mean are reported alongside, plus a
+**per-fold table** flagging any fold with <5 positives, so the fragility is visible in the report
+rather than argued about afterwards.
+
+Pooling has its own caveat, stated in the docstring: per-fold models are calibrated slightly
+differently, so pooling mixes score scales. Where pooled and mean disagree, the mean is the
+fragile one here.
+
+**Every number in `results/q1/` predates this change and is the unweighted mean.** Re-run
+`q1_scales.sh` to regenerate; the PDF picks the pooled column up automatically.
