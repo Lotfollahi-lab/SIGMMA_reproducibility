@@ -1102,8 +1102,11 @@ evaluation of this embedding, not only to this project — tell dj16.
 
 ### Caveats that still stand
 
-- **370 of 409 aggregate tiles (90%) sit in two CV4 sections**; four of eight sections have zero
-  or one, so only 4 folds ran. Every AUROC here is fragile.
+- **305 of 340 aggregate tiles (90%) sit in two CV4 sections** (CV4-KID-0-FO-1: 207, and
+  CV4-KID-0-FT-1-s3: 98 of only 149 tiles). Four of eight sections hold zero aggregates and a
+  fifth holds one, so only 4 folds ran. Every AUROC here is a 4-point mean, not a tight estimate.
+  (An earlier draft of this entry said 370/409 — those are the `tile_umap.py` counts, which use
+  `--min-labelled 10` against Q1's `--min-cells 20` and so admit more tiles.)
 - Boosting is a stronger model and could overfit — leave-one-section-out guards against it, but
   0.760 on 4 folds is not a tight estimate.
 - Still to run: the purity numbers from the three-row UMAP, which test whether the H&E structure
