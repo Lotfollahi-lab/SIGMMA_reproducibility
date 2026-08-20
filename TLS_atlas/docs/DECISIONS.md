@@ -985,3 +985,63 @@ if available; check whether the gap narrows on the densest sections; and see whe
 which is scale-free, moves us closer (it does not — 7.1% — which is itself informative).
 
 **Do not present our maturity rates alongside the atlas's until this is resolved.**
+
+---
+
+## D19 RESOLVED — use `--score mean`. score_genes assumes a background a targeted panel does not have.
+
+**Status: DECIDED 2026-08-20** on measurement (`score_sweep.py`, ccRCC, 6,932 tiles, 409
+aggregate, 8 sections). · **Supersedes** the D19 default. · **Changes** every detection.
+
+All six variants scored per tile and compared against the expert cell composition — the only
+quantity in the pipeline not derived from expression:
+
+| signature | score | rho (lymphoid) | AUROC | rho (B cells) |
+|---|---|---|---|---|
+| `lymphoid` | **`mean`** | **0.649** | **0.771** | 0.211 |
+| `tls` | `mean` | 0.650 | 0.770 | 0.214 |
+| `tls` | `score_genes_prop` | 0.402 | 0.589 | 0.302 |
+| `lymphoid` | `score_genes_prop` | 0.385 | 0.577 | 0.319 |
+| `lymphoid` | `score_genes` | 0.377 | 0.565 | **0.351** |
+| `tls` | `score_genes` | 0.225 | 0.517 | 0.314 |
+
+**`mean` beats `score_genes` by 0.229 AUROC.** Not marginal.
+
+### Why — and this is the part that generalises
+
+`score_genes` draws its control from genes of similar abundance, assuming a random draw gives
+*uninformative background*. True for a whole transcriptome, where most genes are housekeeping.
+**False for a targeted Xenium panel**, where every gene was selected because someone thought it
+was informative. The control set is therefore other cell-type markers, and subtracting it
+removes real signal.
+
+**Consequence beyond this project: `sc.tl.score_genes` is the wrong tool on targeted panels.**
+
+### The trade-off the B-cell column reveals
+
+`mean` is **best at total lymphocytes (0.649) and worst at B cells (0.211)**. `score_genes` is
+the reverse (0.377 / 0.351). `mean` is dominated by abundant genes — CD74, CD3E, PTGDS — which
+are T and myeloid; background subtraction strips the "everything is high" component and leaves
+relative specificity, where rare B markers live.
+
+**So: `mean` to FIND aggregates, `score_genes` to find B COMPARTMENTS.** Two jobs, two
+scorings — which maps exactly onto the aggregate-vs-TLS distinction in D4.
+
+### D4 and D22, in passing
+
+- **D4 (which gene list):** `lymphoid` 0.638 vs `tls` 0.625 — a 0.012 difference, i.e. nothing.
+  The five organisation genes do not help *detection*: they are rare, and an unweighted mean
+  barely moves for a rare gene. They remain essential for *grading*.
+- **D22 (proportional control):** `score_genes_prop` 0.583 vs `score_genes` 0.541 — helps by
+  0.042. Real, not cosmetic. But both sit far behind `mean`.
+
+### Caveats
+
+- **370 of 409 aggregate tiles (90%) come from two CV4 sections**; four of eight sections have
+  zero or one. The same concentration that limits Q1.
+- Every section here carries only **11 of the 17** lymphoid genes — a reduced panel.
+
+### Action
+
+Change the detector default to `--score mean`, and re-run detection. Every existing region was
+called with the worse scoring. Until then, do not treat the 3,432 regions as final.
