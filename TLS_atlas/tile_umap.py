@@ -199,16 +199,23 @@ def main():
         auc = np.nan
         if agg.sum() >= 10 and (~agg).sum() >= 10:
             from sklearn.linear_model import LogisticRegression
-            from sklearn.model_selection import cross_val_score
+            from sklearn.model_selection import LeaveOneGroupOut, cross_val_score
             m = lab != "unlabelled"
+            # GROUP BY SECTION. A plain cv=5 leaks badly here: adjacent 128 um tiles
+            # inside one aggregate are near-duplicates, so random folds put a tile's own
+            # neighbours in the training set and the score reports memorisation. That bug
+            # reported H&E at 0.976 when the leave-one-section-out truth is 0.760 (D24).
+            g = sect[m]
+            cv = LeaveOneGroupOut() if len(set(g)) > 1 else 5
             auc = cross_val_score(LogisticRegression(max_iter=2000, class_weight="balanced"),
-                                  Z[m], agg[m], cv=5, scoring="roc_auc").mean()
+                                  Z[m], agg[m], groups=g, cv=cv, scoring="roc_auc").mean()
         line = f"{tag:<10} {pur:>12.3f} {chance:>10.3f} {cross:>15.3f} {auc:>8.3f}"
         print(line); say.append(line)
     print("\nagg purity  fraction of an aggregate tile's 15 neighbours that are also aggregates")
     print("            -- compare against (chance) = the overall aggregate rate")
     print("cross-section  fraction of neighbours from a DIFFERENT slide. Higher = better mixed")
-    print("AUROC       supervised check in the same space, 5-fold")
+    print("AUROC       supervised check in the same space, LEAVE-ONE-SECTION-OUT.")
+    print("            Never random k-fold: neighbouring tiles would leak across folds.")
     print("=" * 78 + "\n")
 
     cols = [("section", None), ("lymph_frac", "magma_r"), ("B_frac", "magma_r"), ("class", None)]

@@ -1108,3 +1108,40 @@ evaluation of this embedding, not only to this project — tell dj16.
   0.760 on 4 folds is not a tight estimate.
 - Still to run: the purity numbers from the three-row UMAP, which test whether the H&E structure
   survives batch correction or is partly slide identity.
+
+### D24 addendum (2026-08-20) — the batch-correction check, and a leaky-CV bug it exposed
+
+The open question left above was whether the H&E structure is biology or slide identity.
+**It is biology.** Three-row UMAP metrics, computed in the corrected space, not on 2-D coords:
+
+| arm | purity raw | centred | harmony | chance | cross-section raw → harmony |
+|---|---|---|---|---|---|
+| **H&E** | 0.364 | 0.332 | **0.328** | 0.005 | 0.257 → **0.654** |
+| ST | 0.376 | 0.343 | 0.373 | 0.005 | 0.281 → 0.619 |
+| joint | 0.391 | 0.358 | 0.374 | 0.005 | 0.225 → 0.621 |
+
+H&E purity falls only 10% (0.364 → 0.328) while cross-section mixing rises **2.5×**. Harmony
+removed the slide structure and left the aggregate structure at **66× chance**. Had the
+separation been batch, purity would have decayed toward 0.005 as mixing rose.
+
+**The cleanest form of the argument needs no classifier at all:** in the harmony row 65% of
+each tile's neighbours are from a *different section*, and aggregate purity is still 0.328.
+Aggregate tiles from different slides are each other's nearest neighbours. No train/test
+split, nothing to leak. H&E is within 0.045 of ST on purity in every row — **on this metric
+the two modalities are near-equivalent**, which is stronger than D24 above claims.
+
+#### Bug found and fixed: `tile_umap.py` reported a leaky AUROC
+
+That table's AUROC column read **H&E 0.976** against Q1's 0.533/0.760. The gap was not a
+finding — `tile_umap.py:204` used `cross_val_score(..., cv=5)` with no `groups`. Random folds
+put **spatially adjacent tiles of the same aggregate** in both train and test; neighbouring
+128 µm tiles are near-duplicates, so the score reported memorisation.
+
+Fixed to `LeaveOneGroupOut` by section, matching `q1_separability.py`.
+**0.760 is the honest H&E figure. Do not quote 0.976, and do not quote any AUROC printed by
+tile_umap.py before this commit** — every row of every earlier three-row run is inflated
+(ST and joint at 0.99 are the same artefact and cannot be compared to Q1's 0.938).
+
+**General rule for this project: any tile-level train/test split must be grouped by section.**
+Spatial autocorrelation makes ungrouped CV meaningless on this data. Purity and cross-section
+are unaffected — they are split-free descriptive statistics.
