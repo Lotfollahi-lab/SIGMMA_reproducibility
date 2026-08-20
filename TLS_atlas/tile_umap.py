@@ -4,11 +4,23 @@ Carlo's plan (meeting 2026-08-19) steps 1, 3, 4 and 5 in one figure:
 
   row 1   raw            L2-normalised only (the bank already is). Does the embedding organise
                          tiles by SECTION (batch) or by biology?
-  row 2   centred        each section's mean vector subtracted. The MILDEST correction: removes
-                         a constant per-slide offset without warping the space. Often enough,
-                         and much harder to over-correct with than harmony.
-  row 3   harmony        iterative correction on the batch key. Strongest, and the one that can
-                         quietly take the biology with the batch.
+  row 2   centred        each section's mean vector subtracted. A rigid per-slide translation:
+                         within-section geometry is preserved EXACTLY, only between-section
+                         relationships change.
+                         CAUTION, and it is the opposite of what you would expect: this row
+                         over-corrects on THIS corpus. Subtracting a section's mean assumes that
+                         mean is a pure batch offset, which holds only if every section has a
+                         similar composition. Ours run from 0% to 65.8% aggregate, so on a
+                         lymphoid-rich slide the mean sits near the AGGREGATE centroid and
+                         centring subtracts the biology along with the batch. Read row 2 as a
+                         diagnostic rung, never as the production correction.
+  row 3   harmony        iterative correction on the batch key. Nominally the strongest and the
+                         one that can quietly take the biology with the batch -- but because it
+                         corrects WITHIN soft clusters rather than globally, it is partly
+                         composition-aware, and on this corpus it is the SAFER of the two. That
+                         is what the numbers show: harmony held purity at 0.328 while more than
+                         doubling cross-section mixing; centring gave up more purity for less
+                         mixing. Computed from X_pca, independently of row 2.
 
   columns   section · lymphoid fraction · B fraction · aggregate class
 

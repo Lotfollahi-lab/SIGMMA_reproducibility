@@ -1148,3 +1148,44 @@ tile_umap.py before this commit** — every row of every earlier three-row run i
 **General rule for this project: any tile-level train/test split must be grouped by section.**
 Spatial autocorrelation makes ungrouped CV meaningless on this data. Purity and cross-section
 are unaffected — they are split-free descriptive statistics.
+
+### D24 addendum 2 (2026-08-20) — the `centred` row over-corrects; read it as a diagnostic only
+
+The centring arithmetic is correct (`tile_umap.py`: per-section mean subtracted in 30-D PCA space).
+What was wrong is the claim attached to it — that it is the mild, hard-to-over-correct option.
+
+**Per-section centring assumes every section has a similar composition.** Subtracting the section
+mean removes a pure batch offset only under that assumption. Ours violate it badly:
+
+| section | aggregate |
+|---|---|
+| `CV4-KID-0-FT-1-s3` | **65.8%** |
+| `CV4-KID-0-FO-1` | 11.1% |
+| `CV1-KID-0-FO-1` | 2.0% |
+| four others | **0%** |
+
+On a 0%-aggregate slide the mean is the background centroid; on a 66% slide it sits near the
+**aggregate** centroid. So centring subtracts a different biological quantity from each slide, and
+on the lymphoid-rich slide it removes the signal along with the batch. Part of the 0.364 → 0.332
+purity drop is therefore signal destruction, not batch removal — I previously read all of it as
+the ordinary cost of correcting.
+
+**The expected ordering is reversed on this corpus.** Harmony corrects *within soft clusters*
+rather than globally, so it is partly composition-aware and is the SAFER of the two here. The
+numbers agree: harmony held purity at 0.328 while more than doubling cross-section mixing;
+centring gave up more purity for less mixing. This is the known limitation of global linear
+corrections (centring, ComBat) versus MNN-family methods, which were designed to relax the
+shared-composition assumption.
+
+**Nothing else is affected.** Harmony is computed from `X_pca`, not from the centred space, so the
+three rows are independent. Every D24 claim uses the raw and harmony columns only — purity 0.328 at
+66× chance with 65% of neighbours cross-section. **D24 stands unchanged.**
+
+#### Consequences
+- **Production correction stays harmony.** `centred` is a diagnostic rung, not a candidate.
+- A background-only centring (reference = non-aggregate tiles) would separate batch removal from
+  signal destruction — but it needs labels, inherits the arbitrary 0.50 threshold, and for the
+  **H&E arm it would import expression-derived information into the image pipeline, destroying the
+  non-circularity that D24 depends on**. Acceptable as a one-off measurement on the ST arm; never
+  as a feature-generating step.
+- **Never feed centred features to a classifier**, for the same reason.
