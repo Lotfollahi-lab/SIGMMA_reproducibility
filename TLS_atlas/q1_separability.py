@@ -61,8 +61,20 @@ def h5_obs(path, col):
         return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in v])
 
 
-def fetch_joint(bank, section, tiles, keys):
-    """Concatenate several bank representations, each L2-normalised. See D2."""
+def fetch_joint(bank, section, tiles, keys, fuse="concat"):
+    """Combine several bank representations, each L2-normalised. See D2.
+
+    fuse="concat"  stack them side by side -> sum of dims. Works for ANY keys, including
+                   different scales, because it makes no assumption that they share a space.
+    fuse="mean"    average them and renormalise -> one 512-D vector. ONLY valid for
+                   same-scale image+st pairs: SIGMMA aligns z_I and z_S with InfoNCE per
+                   scale (paper S3), so only those live in a shared space. Averaging across
+                   scales, or averaging unaligned keys, is meaningless.
+
+    Note for interpreting a mean-vs-concat comparison: for a LINEAR model concat already
+    contains mean (set w = [w0/2, w0/2]), so mean cannot win on expressiveness -- only by
+    halving the parameter count and overfitting less.
+    """
     blocks, found = [], None
     for k in keys:
         E, f = bank.fetch(section, tiles, key=k)
@@ -76,6 +88,13 @@ def fetch_joint(bank, section, tiles, keys):
         blocks.append(E)
     if not blocks or blocks[0].size == 0:
         return np.zeros((0, 0), np.float32), found
+    if fuse == "mean":
+        d = {b.shape[1] for b in blocks}
+        if len(d) != 1:
+            raise SystemExit(f"--fuse mean needs equal-width blocks, got {sorted(d)}")
+        M = np.mean(blocks, axis=0)
+        n = np.linalg.norm(M, axis=1, keepdims=True)
+        return (M / np.where(n > 0, n, 1.0)).astype(np.float32), found
     return np.hstack(blocks).astype(np.float32), found
 
 
@@ -99,6 +118,9 @@ def main():
                         "(no learned fusion). Each block is L2-normalised first so neither "
                         "modality dominates by magnitude. Pass one key alone for the V6 baselines.")
     p.add_argument("--scale", default="macro")
+    p.add_argument("--fuse", default="concat", choices=["concat", "mean"],
+                   help="concat = stack (any keys). mean = average + renormalise; valid ONLY "
+                        "for same-scale image+st pairs, which are the ones InfoNCE aligns.")
     p.add_argument("--min-cells", type=int, default=20, help="min labelled cells per tile")
     p.add_argument("--lymphoid-frac", type=float, default=0.5,
                    help="tile is 'aggregate' at or above this lymphoid fraction")
@@ -113,7 +135,8 @@ def main():
         L.append(s)
 
     keys = [k.strip() for k in args.key.split(",") if k.strip()]
-    say(f"# Q1 — aggregate-tile separability in `{' + '.join(keys)}`\n")
+    join = ' + ' if args.fuse == "concat" else ' MEAN '
+    say(f"# Q1 — aggregate-tile separability in `{join.join(keys)}`\n")
     say(f"tissue `{args.tissue}` · label `{args.label_col}` · "
         f"lymphoid fraction >= {args.lymphoid_frac} · >= {args.min_cells} labelled cells/tile\n")
 
@@ -166,7 +189,7 @@ def main():
         t["section"] = sec
 
         tiles = list(zip(t["tx"].astype(int), t["ty"].astype(int)))
-        E, found = fetch_joint(bank, sec, tiles, keys)
+        E, found = fetch_joint(bank, sec, tiles, keys, args.fuse)
         t = t[found].reset_index(drop=True)
         if len(t) == 0:
             say(f"- `{sec}`: no tiles found in the bank — check the grid origin")
@@ -223,7 +246,7 @@ def main():
     say("| representation | AUROC | folds |")
     say("|---|---|---|")
     res = [
-        auroc(E, f"**SIGMMA `{' + '.join(keys)}`** ({E.shape[1]}-D)"),
+        auroc(E, f"**SIGMMA `{join.join(keys)}`** ({E.shape[1]}-D)"),
         auroc(C, "baseline: lymphoid fraction (the label itself — sanity ceiling)"),
         auroc(T[["tls_score"]].to_numpy(), "baseline: MintFlow TLS module score"),
         auroc(T[["n_cells"]].to_numpy(), "baseline: cell density only"),
