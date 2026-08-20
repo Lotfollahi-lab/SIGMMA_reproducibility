@@ -1189,3 +1189,46 @@ three rows are independent. Every D24 claim uses the raw and harmony columns onl
   non-circularity that D24 depends on**. Acceptable as a one-off measurement on the ST arm; never
   as a feature-generating step.
 - **Never feed centred features to a classifier**, for the same reason.
+
+### D2 addendum (2026-08-20) — verified against the SIGMMA paper: there is NO fused embedding
+
+D2 recorded "joint = concatenate, no learned fusion" on dj16's relayed word. Checked against the
+paper itself (`~/Downloads/SIGMMA.pdf`). **The conclusion is correct; the reason is much stronger.**
+
+SIGMMA is a **two-tower contrastive model**. §3: an HE image encoder `f()` and an ST graph encoder
+`g()` yield `z_I = f(I)` and `z_S = g(S)`; the objective is to *jointly optimise* the two encoders
+so paired embeddings are **aligned in a shared latent space**, via bidirectional InfoNCE
+(matching `contrastive_temperature: 0.07` in `tls_common.sigmma_model`).
+
+So "joint representations" in the paper means the encoders are jointly *optimised* into a *shared*
+space — **not** that a third fused vector exists. Two outputs per tile per scale, and the bank's
+`image_emb_*` + `st_emb_*` is the complete set. There is nothing to go looking for.
+
+#### This reframes two other decisions
+
+- **D17 becomes a prediction of the architecture, not an empirical oddity.** The training objective
+  actively pulls `z_I` and `z_S` together for the same tile, so the two are redundant by
+  construction and concatenation appends a near-copy. Joint losing to ST at all three scales
+  (0.949/0.961, 0.932/0.934, 0.905/0.937) is the model behaving as designed.
+- **D24 gains a mechanism.** The H&E encoder was explicitly trained so its output sits near the
+  matching expression embedding. It carries lymphoid signal because it was optimised to. The
+  surprising number was always 0.533, not 0.760.
+
+#### A fusion that IS valid here, and is worth testing
+
+Because both vectors occupy the **same** space — unlike a concat of unrelated spaces — the mean is
+meaningful: `z = normalize(z_I + z_S)`, 512-D rather than 1024-D. Two aligned views of one tile,
+averaged, which may denoise rather than dilute. One-line change to `fetch_joint`. **Untested.**
+
+#### What micro/meso/macro actually are — corrects an earlier claim of mine
+
+§5.2: cells are gridded into `b x b` blocks and graph edges are allowed **only within a block**,
+never across, with **b = 1 macro, 2 meso, 4 micro**. The scale therefore sets the **graph receptive
+field inside the tile**, not the tile size — the tile is always 256 px = 128 um.
+
+I had described the scales as "three levels of abstraction, not three fields of view". The tile size
+part is right, but for the ST arm it genuinely is a receptive-field change, just *within* the tile.
+Corrected in `make_auroc_table.py`.
+
+This agrees with the scale sweep: aggregate detection is about local lymphocyte packing, so the
+fine-grained graph (b=4, micro) wins for expression at 0.961.
