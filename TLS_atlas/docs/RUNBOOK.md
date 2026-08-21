@@ -137,17 +137,67 @@ bsub < gaba_proximity_array.sh  # ccRCC GABA-neighbourhood covariates
 
 `.tiger.sh` variants are the same jobs pointed at the tiger22 GPU cluster.
 
-Single section, interactively:
+Single section. **Submit it, do not run it on a head node** — `farm22-head1/2` are
+submit-only, and these read multi-GB objects:
 
 ```bash
-python detect_tls_section.py --idx 1
-python gaba_proximity_section.py --idx 1
+bsub -G team361 -q normal -n 2 -M 16000 -R "select[mem>16000] rusage[mem=16000] span[hosts=1]" \
+  -o logs/%J.out -e logs/%J.err \
+  "cd ~/SIGMMA_reproducibility/TLS_atlas && source /nfs/team361/zh4/Environments/sigmma2/bin/activate && python detect_tls_section.py --idx 1"
 ```
 
-Notebook on a compute node (`jupyter.sh` prints the tunnel command it needs):
+### Four things that cost a round trip every time
+
+1. **`python` does not exist until the env is activated.** A bare `python` on the farm returns
+   "Command 'python' not found". `source /nfs/team361/zh4/Environments/sigmma2/bin/activate`
+   first — that is what provides it.
+2. **Run from `TLS_atlas/`, not the repo root.** Every script does `import tls_common`, which
+   resolves against the working directory. From `~/SIGMMA_reproducibility` it is
+   `ModuleNotFoundError` even with the env active.
+3. **`scp` runs on the Mac, not inside the farm session.** Issued on the farm it becomes
+   farm→farm, the source does not exist, and it prompts for a password because the head nodes
+   have no key between them. Better: commit on the Mac, `git pull` on the farm.
+4. **Grep only the NEW job's log.** `logs/jupyter.*.out` matches every past session, so a
+   stale token from a dead job looks current. Use `logs/jupyter.<jobid>.err`.
+
+### Where `validate_detections.py` writes — two filesystems
+
+| output | path |
+|---|---|
+| report | `~/SIGMMA_reproducibility/TLS_atlas/results/validation_<tissue>.md` (repo, relative to cwd) |
+| figure | `<out_root>/plots/validation/<section>.png` (lustre) |
+
+Pull both to the laptop from a **local** Mac terminal:
 
 ```bash
-ssh -N -L 8899:<compute-node>:<PORT> ss69@farm22-head1
+cd ~/work/projects/SIGMMA_reproducibility && mkdir -p TLS_atlas/results/plots/validation
+scp ss69@farm22-head1:~/SIGMMA_reproducibility/TLS_atlas/results/validation_*.md TLS_atlas/results/
+rsync -av ss69@farm22-head1:/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/plots/validation/ TLS_atlas/results/plots/validation/
+```
+
+### Notebook on a compute node
+
+`jupyter.sh` is farm22 / `normal` / `team361`, activates `sigmma2`, and starts JupyterLab in the
+**submission directory** — so submit from `TLS_atlas/` or `import tls_common` fails in every cell.
+
+```bash
+cd ~/SIGMMA_reproducibility/TLS_atlas && mkdir -p logs && bsub < jupyter.sh
+bjobs -w                                            # wait for RUN, note the jobid
+grep -h "=== NODE\|token=" logs/jupyter.<jobid>.*   # THAT job only, not the glob
+```
+
+Then from a **local** Mac terminal, and leave it running:
+
+```bash
+ssh -N -L 8899:<node>:<PORT> ss69@farm22-head1
+```
+
+Open `http://localhost:8899/lab` and paste the token. Do not switch kernels: the job activates
+`sigmma2` before launching, so the default kernel is already correct.
+
+```bash
+bkill <jobid>     # WHEN YOU FINISH. Closing the browser does not release the reservation.
+module load cellgen/job-query && job-query --id <jobid> --json    # then right-size the next ask
 ```
 
 ## Gotchas

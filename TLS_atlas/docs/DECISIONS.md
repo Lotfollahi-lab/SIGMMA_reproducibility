@@ -1275,3 +1275,57 @@ fragile one here.
 
 **Every number in `results/q1/` predates this change and is the unweighted mean.** Re-run
 `q1_scales.sh` to regenerate; the PDF picks the pooled column up automatically.
+
+---
+
+## D25 — The pipeline decisions from the 2026-08-21 group meeting
+
+**Status:** decided (group) 2026-08-21 · **Supersedes** the provisional block in
+[PLAN.md](PLAN.md) · **Blocks:** WP4, WP5.
+
+Agreed shape: detect aggregate-enriched tiles → subset to those regions → pull micro/meso/macro
+embeddings → summarise per aggregate → compare across tissues.
+
+| | Decision | State |
+|---|---|---|
+| **A** | No batch correction during detection. Aggregate presence is a patient/section property, so a robust score should recover it uncorrected. | in force |
+| **B** | Stratify every metric by section **and patient**. | **unmet** — `q1_separability.py:211` groups by section only; `patient_id` is absent for ccRCC (blocked on dj17) |
+| **C** | Correction deferred to the cross-tissue comparison, and then only over patient/section *within* tissue. Never over disease or tissue (D15 trap; `disease == tissue` per D10). | in force |
+| **E** | External validation on the Science-cohort H&E, scored against a null, is the headline figure. Requires an image-only detector, which does not exist yet. | to build |
+| **F** | Cell-type definitions first, then TLS-callable tiles, then tissue selection. One manual curation step is accepted as necessary, not a flaw. | in force |
+| **H** | This figure is pipeline and proof of concept; the discovery lives in the companion figure. | in force |
+
+Two points recorded against A. It conflicts with the 2026-08-19 analysis plan, which opened
+with "batch correction first, before any of this analysis" — the two reconcile only if that step
+belongs to the cross-tissue stage (C). And the room accepted "harmony destroys the signal"
+without the D24 addendum 2 confound caveat: sections run 0–65.8% aggregate, so the section mean
+is confounded with biology and harmony is the *safer* arm here. Neither was settled.
+
+Evidence: `notes/meetings/2026-08-21-sigmma-group.md` (auto-transcript, speaker labels
+mis-attributed, reconstructed by content), `docs/PLAN.md`.
+
+---
+
+## D26 — Validation has three separate legs; one must not stand in for another
+
+**Status:** decided (framing) 2026-08-21.
+
+"Is the detection validated?" has three different answers, and they have been conflated in
+conversation more than once:
+
+| leg | what it tests | script | state |
+|---|---|---|---|
+| **score** | the continuous per-tile signature score vs expert cell composition | `score_sweep.py` | done — AUROC 0.771, rho 0.649 (`lymphoid` + `mean`) |
+| **regions** | do the detected regions land on expert-annotated lymphoid areas | `validate_detections.py` | script written 2026-08-21, first run unread |
+| **embedding** | can the embedding separate aggregate tiles | `q1_separability.py` | numbers exist but are the wrong statistic (D24 addendum 3) |
+
+The score leg does **not** cover the regions leg: `score_sweep.py` never touches the detector's
+output, so KMeans-keeps-top-cluster, 8-connectivity and the 10,000 µm² floor are untested by it.
+Until the regions leg is read, "the detector works" rests on the score plus one by-eye section
+(the MintFlow TLS slide, where our detection recovers the same region and it is visible in H&E).
+
+A fourth thing is not validation at all and should never be quoted as such: the 3,432 regions
+on disk were called with `--score score_genes` (0.565), not the `mean` D19 resolved to (0.771).
+
+Evidence: `results/score_sweep.md`, `results/q1/*.md` (none contains "pooled"),
+`validate_detections.py`.
