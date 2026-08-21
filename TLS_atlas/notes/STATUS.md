@@ -1,51 +1,44 @@
-# Status — updated 2026-08-19
+# Status — updated 2026-08-21
 
 ## Where I am
-The gene-based maturation grader is **written, run, and has produced findings**. 998 TLS
-measured, 624 gradeable; 374 excluded because 37 sections carry a 253–470-gene panel that
-lacks the markers (16 CTCL, 10 GBM, 11 HEST) — that exclusion cost 37% of the TLS, far more
-than the zero-vs-not-assayed problem it was built to avoid.
+The group meeting fixed the pipeline shape and the headline deliverable. Detection is
+validated two ways out of three: the **score** against expert composition (AUROC 0.771,
+`lymphoid` + `mean`), and **by eye** on the MintFlow TLS section, where our detector recovers
+the same region and it is visible in the H&E. The third leg — do the detected **regions** land
+on expert-annotated lymphoid areas — now has a script (`validate_detections.py`) and one run
+on `CV1-KID-0-FT-2` whose results are still on the farm.
 
-- **Step 1 (E-TLS vs mature) is sound.** Early q95 CR2 0.004 / FCER2 0.000 against mature
-  0.328 / 0.764, silhouette 0.931. The absolute rule (70 FDC+) and k-means (67) agree, which
-  settles D4 for step 1.
-- **Step 2 (P vs S) is invalid — D20.** BCL6 runs *backwards*: higher in P (0.173) than S
-  (0.149). MKI67 supplies the entire separation, so step 2 is a proliferation detector, not a
-  germinal-centre detector. Independently underpowered anyway: E 557 / P 53 / S 14.
-- **The two graders disagree — D21.** kappa 0.257 overall, 0.305 for E-vs-mature. 67 mature by
-  genes, 96 by YOLO, only 32 by both. Gene grade is primary; YOLO retained as comparator.
-
-Q1 still stands from 08-17: ST embedding 0.937, H&E 0.533, joint 0.905, density 0.493
-(D16/D17, provisional).
+- **Plan:** `docs/PLAN.md`, decisions A–H, provisional until promoted to `docs/DECISIONS.md`.
+- **Notebook:** `pipeline_A_all_stages.ipynb`, all five stages, never yet executed.
+- **Q1 numbers are the wrong statistic.** All nine reports and the PDF predate `a94f505`
+  (pooled AUROC), so 0.937 / 0.533 / 0.905 are 4-fold unweighted means. Re-run needed before
+  any of them is quoted again.
+- **The 3,432 regions used `--score score_genes`** (AUROC 0.565), not the `mean` D19 resolved
+  to (0.771). The default was never changed. Do not treat them as final.
 
 ## Next step
-`grade_tls_corpus.py --stat frac_pos` — does D20's BCL6 inversion survive a statistic that is
-sensitive to rare cells, or is it a q95 sparsity artefact? The `--stat` flag was added in
-3e8ebf7 for exactly this and has not been run. Cheap: the corpus job used 159 MB.
+Pull the validation output to the laptop and read it: does precision clear the random-placement
+null, and did the membership check pass? Both paths are in `docs/RUNBOOK.md`.
 
 ## Open questions
-- **D20 — is step 2 rescuable?** `--stat frac_pos` answers it. If BCL6 still inverts, the
-  atlas's step 2 does not transfer to Xenium panels and should be replaced, not tuned.
-- **Is the H&E modality usable in this corpus at all?** Three independent signals now:
-  HookNet failed (2026-07), `image_emb_macro` at chance (D16), and the YOLO grader disagrees
-  with the gene grader (D21). dj16 and Carlo should hear this.
-- Is `image_emb_macro` degenerate or merely uninformative? Per-dimension variance and norms on
-  ~3,000 bank rows — one command, still not run.
-- **D1** — 8 tissues or 14? Data argues for 14. Awaiting Carlo.
-- **D18/D19** provisional until reviewed against the run that has now happened.
-- Does maturity concentrate in one tissue? The per-tissue `grade_st` crosstab is unwritten.
-- What is `CV4-KID-0-FT-1-s3`? 65.8% lymphoid across 149 tiles — possibly a lymph node.
-- Skin section-ID join: ccRCC was 98.2%, the skin half of `check_join` is still unread.
+- **Does the detector land on the expert areas?** One section run, unread. That number decides
+  whether stage 4/5 work is worth building on.
+- **Re-detect with `--score mean`?** It changes every region and invalidates the graders unless
+  they are re-run with the same flag. Cheap to do, disruptive to sequence.
+- **D20 — is step 2 rescuable?** `--stat frac_pos` still not run; the flag was added in
+  `3e8ebf7` for exactly this.
+- **D1** — 8 tissues or 14? Data argues 14. Awaiting Carlo.
+- **Is the H&E modality usable?** D24 says yes non-linearly (0.760 boosted), superseding D16 —
+  but that figure is also a fold mean, so it moves when Q1 is re-run.
+- What is `CV4-KID-0-FT-1-s3`? 65.8% lymphoid across 149 tiles, possibly a lymph node.
 
 ## Blocked on
-- **Lloyd Steele** — which of the 77 label columns in the skin object is final. Unguessable.
-- **Danyial / dj17** — where the ccRCC patient IDs live (`donor` is a file path, so D5's
-  patient grouping is impossible for RCC).
-- **liver** (zh4 / Jonas, ownership unresolved) and **lung** (no owner). Together 1,748 of
-  3,432 regions and the two most TLS-likely tissues.
+- **dj17 / Danyial** — where ccRCC patient IDs live. Until then `q1_separability.py` groups by
+  section only, so it leaks across sections of one patient and decision B cannot be met.
+- **Lloyd Steele** — which of the 77 skin label columns is final.
+- **liver** (ownership unresolved) and **lung** (no owner): 1,748 of 3,432 regions.
 
 ## Housekeeping
-- Grader tasks peaked at **213 MB against 12 GB requested** (~50× over); corpus job 159 MB of
-  8 GB. Right-size both before any repeat run.
-- `grade_tls_corpus.py` emits pandas FutureWarnings (concat with all-NA columns, fillna
-  downcasting) — cosmetic now, will break on a pandas bump.
+- `notes/` is **tracked**, not gitignored — the claim inside `notes/DECISIONS.md` is stale, and
+  the meeting note with names will publish on the next push. Decide before pushing.
+- Grader tasks peaked at 213 MB against 12 GB requested (~50× over). Right-size before repeats.
