@@ -1329,3 +1329,64 @@ on disk were called with `--score score_genes` (0.565), not the `mean` D19 resol
 
 Evidence: `results/score_sweep.md`, `results/q1/*.md` (none contains "pooled"),
 `validate_detections.py`.
+
+---
+
+## D27 — The detector calls ~42% of a slide, so the stage-5 "clusters by organ" result is about the detector, not about aggregates
+
+**Status:** measured 2026-08-24 (`pipeline_A_all_stages.ipynb`, commit `4fbcebe`, 12
+bank-labelled sections, cancer scope) · **Blocks:** WP4, WP5 · **Amends** D4 and D15.
+
+### The measurement
+
+Tile labels on `NCBI783`, every tile of the slide:
+
+| label | share |
+|---|---|
+| core (aggregate interior) | 11.6% |
+| rim (aggregate edge) | 30.6% |
+| ring (collar outside) | 22.9% |
+| background | **34.8%** |
+
+**42% of the slide is inside a detected region.** The region score spans 0.24–0.33 — a shallow
+gradient being sliced, not structures being found. Region size: median **6 tiles**, mean 11,
+max **257** (~4.2 mm²). 0% are single-tile; 72.9% span 5 or more.
+
+### Two consequences
+
+**1. D15's sizing assumption is wrong for this corpus.** D15 says "an aggregate spans 1–4 tiles,
+so it may sit at the resolution floor". Measured, the floor is not the problem: only 1.2% of
+regions have a bounding box smaller than one tile. The regions are far too *large*, which is the
+opposite failure and follows directly from D4's relative threshold (top KMeans cluster of 5 is
+always kept).
+
+**2. The stage-5 result cannot be read as biology yet.** Across all nine representations and
+both comparison methods, aggregates cluster **by organ**: different-tissue neighbour fraction
+0.105–0.196 against a shuffled null of 0.755, z from −83 to −188, with clean per-tissue islands
+in the UMAP and no matching structure in the `n_tiles` or `coherence` panels (so not a size or
+coherence artefact). But if a "region" is 42% of a kidney slide, its embedding is largely
+*kidney*, and organ clustering follows by construction. **This is a measurement of the detector.**
+
+### Recorded because they are stable orderings, not noise
+
+- **Energy > mean in all nine representations** (ST macro 0.156 vs 0.129). The set comparison
+  crosses tissue slightly more than the mean, so an aggregate's internal spread carries
+  organ-independent information that mean-pooling destroys.
+- **H&E 0.17–0.20 > ST 0.11–0.16 > joint 0.105–0.128.** Expression *defines* an organ;
+  morphology is the least organ-bound modality. This is an argument for path B on scientific
+  grounds, not only as an external-validation device.
+
+### What follows
+
+Re-detection is now the blocking item, not a refinement: **blob mask + `--score mean` (D19) +
+per-region p-value against a rotation null + an absolute floor on B/T counts**, in one pass,
+then re-run subtype, grade, assemble, and this notebook. Store the statistic, not the decision —
+`p_value`, `mass`, `n_B_cells`, `n_T_cells` as columns — so changing the cutoff never requires
+another corpus re-run.
+
+Until then, stage 5c (`4fbcebe`) is the interim test: compare `aggregate − its own ring` instead
+of absolute position. It removes organ context without ever using a tissue label, so it is not
+the D15 circularity trap.
+
+Evidence: `results/run2.ipynb`, `results/stage5_cross_tissue.csv`,
+`results/plots/pipeline/stage2_tilemap_NCBI783.png`, `stage5_agg_umap.png`.
