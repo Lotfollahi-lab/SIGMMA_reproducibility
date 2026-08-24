@@ -1,0 +1,24 @@
+# Fetal pancreas (SGP252) — THE ONLY SAMPLES WE MAY USE.
+# Sam Ogden (so21), 2026-08-24, in writing. Most of this data becomes public with the TERRA
+# paper; the rest is embargoed until a later paper. Using anything outside this list is a
+# data-use breach, not a methods choice. Filter on it in code, never by memory.
+#
+# obs["Sample"] in /nfs/team361/so21/data/pancreas/adata_new/fet_pan_atlas.h5ad carries these
+# names. The RUN1/RUN2 suffix was added by Sam because the S4/S5 field is unreliable: it was
+# meant to denote the section but sometimes names the sample, and section names are sometimes
+# duplicated. So join on Sample, never on a parsed S-number.
+#
+# 17 pcw is the only stage with two donors; every other stage is a single donor.
+sample	stage
+Sml4-PNC-0-FFPE-1_s4_RUN1	8_pcw
+Sml4-PNC-0-FFPE-1_s4_RUN2	8_pcw
+Hml2-PNC-0-FFPE-1_s4_RUN2	10_pcw
+Hml4-PNC-0-FFPE-1_s4_RUN1	11_pcw
+Hml4-PNC-0-FFPE-1_s4_RUN2	11_pcw
+Sml6-PNC-0-FFPE-1_s4_RUN1	12_pcw
+Hml7-PNC-0-FFPE-1_s4_RUN2	13_pcw
+Sml7-PNC-0-FFPE-1_s4_RUN2	14_pcw
+Hml9-PNC-0-FFPE-1_s5_RUN1	17_pcw
+Sml9-PNC-0-FFPE-1_s5_RUN1	17_pcw
+Hml9-PNC-0-FFPE-1_s4_RUN2	17_pcw
+Sml9-PNC-0-FFPE-1_s4_RUN2	17_pcw
