@@ -1,44 +1,48 @@
-# Status — updated 2026-08-21
+# Status — updated 2026-08-24
 
 ## Where I am
-The group meeting fixed the pipeline shape and the headline deliverable. Detection is
-validated two ways out of three: the **score** against expert composition (AUROC 0.771,
-`lymphoid` + `mean`), and **by eye** on the MintFlow TLS section, where our detector recovers
-the same region and it is visible in the H&E. The third leg — do the detected **regions** land
-on expert-annotated lymphoid areas — now has a script (`validate_detections.py`) and one run
-on `CV1-KID-0-FT-2` whose results are still on the farm.
+The A-path pipeline runs end to end and produced its first real result, which is a **negative
+one about the detector rather than about biology** (D27).
 
-- **Plan:** `docs/PLAN.md`, decisions A–H, provisional until promoted to `docs/DECISIONS.md`.
-- **Notebook:** `pipeline_A_all_stages.ipynb`, all five stages, never yet executed.
-- **Q1 numbers are the wrong statistic.** All nine reports and the PDF predate `a94f505`
-  (pooled AUROC), so 0.937 / 0.533 / 0.905 are 4-fold unweighted means. Re-run needed before
-  any of them is quoted again.
-- **The 3,432 regions used `--score score_genes`** (AUROC 0.565), not the `mean` D19 resolved
-  to (0.771). The default was never changed. Do not treat them as final.
+- **The detector calls ~42% of a slide.** On `NCBI783`: core 11.6%, rim 30.6%, ring 22.9%,
+  background 34.8%. Regions are median 6 tiles, max 257 (~4.2 mm²). These are not 100–500 µm
+  structures, and D15's "1–4 tiles" assumption is wrong for this corpus.
+- **Aggregates cluster by organ in all nine representations**, both energy and mean: 0.105–0.196
+  different-tissue neighbours against a null of 0.755, z −83 to −188. Not a size or coherence
+  artefact. But uninterpretable while a region is half a slide.
+- **Two stable orderings worth keeping:** energy beats mean in all nine (set comparison sees
+  something the mean loses); H&E crosses tissue most and joint least, so morphology is the least
+  organ-bound modality.
+- **Detection validated on two legs of three** (D26): score vs expert composition AUROC 0.771,
+  and by eye on the MintFlow TLS section. The regions-vs-annotation leg has a script
+  (`validate_detections.py`) whose first run is still unread.
 
 ## Next step
-Pull the validation output to the laptop and read it: does precision clear the random-placement
-null, and did the membership check pass? Both paths are in `docs/RUNBOOK.md`.
+Run stage 5c: compare `aggregate − its own ring` instead of absolute position. Written and
+committed (`4fbcebe`), never executed. It is the cheapest test of whether the organ clustering
+is tissue context or the aggregates themselves.
 
 ## Open questions
-- **Does the detector land on the expert areas?** One section run, unread. That number decides
-  whether stage 4/5 work is worth building on.
-- **Re-detect with `--score mean`?** It changes every region and invalidates the graders unless
-  they are re-run with the same flag. Cheap to do, disruptive to sequence.
-- **D20 — is step 2 rescuable?** `--stat frac_pos` still not run; the flag was added in
-  `3e8ebf7` for exactly this.
-- **D1** — 8 tissues or 14? Data argues 14. Awaiting Carlo.
-- **Is the H&E modality usable?** D24 says yes non-linearly (0.760 boosted), superseding D16 —
-  but that figure is also a fold mean, so it moves when Q1 is re-run.
-- What is `CV4-KID-0-FT-1-s3`? 65.8% lymphoid across 149 tiles, possibly a lymph node.
+- **Does the contrast free the cross-organ signal?** Stage 5c answers it. If contrast is still
+  far below the null, that is a real negative result and worth reporting as one.
+- **Re-detection design.** Mask + `--score mean` + p-value against a rotation null + an absolute
+  B/T floor, in one pass. Store `p_value`/`mass`/`n_B_cells`/`n_T_cells` as columns so changing
+  the cutoff never needs another corpus run. The null must rotate the smoothed score map inside
+  the tissue mask, not shuffle cells freely.
+- **D1** — 8 tissues or 14? Data argues 14; still awaiting Carlo.
+- **D20** — is grader step 2 rescuable? `--stat frac_pos` added in `3e8ebf7`, still not run.
+- Q1's published numbers are all pre-`a94f505` fold means; `q1_scales.sh` re-run not done.
 
 ## Blocked on
-- **dj17 / Danyial** — where ccRCC patient IDs live. Until then `q1_separability.py` groups by
-  section only, so it leaks across sections of one patient and decision B cannot be met.
+- **dj17 / Danyial** — ccRCC patient IDs. Under cancer scope `patient_id` coverage is **0%**
+  (liver at 89% is the only source and cancer scope drops it), so decision B cannot be met.
 - **Lloyd Steele** — which of the 77 skin label columns is final.
 - **liver** (ownership unresolved) and **lung** (no owner): 1,748 of 3,432 regions.
 
 ## Housekeeping
-- `notes/` is **tracked**, not gitignored — the claim inside `notes/DECISIONS.md` is stale, and
-  the meeting note with names will publish on the next push. Decide before pushing.
-- Grader tasks peaked at 213 MB against 12 GB requested (~50× over). Right-size before repeats.
+- `notes/` is **tracked**. `notes/meetings/2026-08-21-sigmma-group.md` is still uncommitted and
+  contains names and candid lines; committing publishes it to the lab GitHub.
+- JupyterLab autosaves notebooks, so `git stash` before `git pull` loops forever. Kill the
+  Jupyter job first, or set up an output-stripping filter.
+- Assembler now has a farm22 CPU variant (`assemble_tls_array.cpu.sh`) with `--overwrite`; the
+  GPU variant lacked the flag and was a silent no-op. Memory request 32 GB is an unmeasured guess.
