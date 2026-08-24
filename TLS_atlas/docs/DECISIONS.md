@@ -1390,3 +1390,56 @@ the D15 circularity trap.
 
 Evidence: `results/run2.ipynb`, `results/stage5_cross_tissue.csv`,
 `results/plots/pipeline/stage2_tilemap_NCBI783.png`, `stage5_agg_umap.png`.
+
+### D27 addendum (2026-08-24) — removing local context recovers half the cross-organ signal, then plateaus
+
+Stage 5c, `pipeline_A_all_stages.ipynb`. Absolute and contrast computed on the **same** 347
+aggregates (a ring exists only in the 12 bank-labelled sections), so the only difference between
+rows is whether each aggregate's own collar was subtracted.
+
+| representation | absolute | contrast r=1 | contrast r=2 | null |
+|---|---|---|---|---|
+| H&E micro | 0.355 | 0.473 | 0.453 | 0.632 |
+| H&E meso | 0.351 | 0.463 | 0.459 | 0.632 |
+| **H&E macro** | 0.329 | **0.479** | 0.464 | 0.634 |
+| ST micro | 0.212 | 0.364 | 0.370 | 0.633 |
+| ST meso | 0.215 | 0.387 | 0.391 | 0.638 |
+| ST macro | 0.225 | 0.419 | 0.418 | 0.637 |
+| joint micro | 0.212 | 0.407 | 0.397 | 0.633 |
+| joint meso | 0.218 | 0.415 | 0.406 | 0.634 |
+| joint macro | 0.220 | 0.433 | 0.427 | 0.634 |
+
+**1. The contrast closes about half the gap to chance, in all nine.** ST macro
+(0.419−0.225)/(0.635−0.225) = 47%; H&E macro 49%. z improves from −25.6 to −10.0 (ST macro) and
+−18.5 to −6.9 (H&E macro). Same direction in every representation, so it is not a quirk of one
+scale or modality.
+
+**2. A wider collar adds nothing.** r=2 versus r=1 across the nine: six slightly down, three
+slightly up, mean change −0.006. One tile (128 µm) of collar already holds all the removable
+local context. So the residual is **not** context we failed to capture, which was the competing
+explanation.
+
+**3. H&E is the least organ-bound modality, for the fourth independent time.** Best cell in the
+table is H&E macro with contrast: 0.479 against a null of 0.634, z −6.9, versus ST macro at
+z −10.0. Expression *defines* an organ and carries that identity whether or not we want it;
+morphology carries much less. This makes path B a scientific choice, not only a validation
+device.
+
+### What may still be said, and what may not
+
+**May be said:** roughly half the apparent organ specificity of lymphoid aggregates is the tissue
+they sit in rather than the aggregates themselves; the remainder is not explained by a wider
+tissue context.
+
+**May NOT be said:** that aggregates are conserved across organs. z −6.9 at best is well below
+chance.
+
+### Caveats that bound this result
+
+- **347 aggregates, 5 tissues, no RCC**, and `hest_IDC` is 52% of the subset. The absolute figure
+  in the main D27 entry used 997 across 8. Raising `MAX_SECTIONS_BANK` is a prerequisite before
+  this goes in a figure.
+- **Both collars surround over-called regions.** With a region covering 42% of a slide, an r=1
+  and an r=2 collar resemble each other by construction, so finding 3 does not prove the ring is
+  a good reference — only that more of the same reference does not help. Settled only by
+  re-detection.
