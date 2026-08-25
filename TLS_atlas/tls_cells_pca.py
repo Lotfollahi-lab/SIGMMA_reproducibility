@@ -91,6 +91,10 @@ def main():
                         "happen. 0 keeps everything.")
     p.add_argument("--min-shared-genes", type=int, default=100)
     p.add_argument("--n-pcs", type=int, default=50)
+    p.add_argument("--umap", action="store_true",
+                   help="also compute a UMAP from the PCs and plot it beside "
+                        "PC1/PC2. t-SNE is deliberately not offered: UMAP "
+                        "answers the same question and scales better.")
     p.add_argument("--plot-cells", type=int, default=250000)
     p.add_argument("--out", default="results/tls_cells")
     args = p.parse_args()
@@ -246,6 +250,12 @@ def main():
     print(f"\nPC1 {100*vr[0]:.1f}% of variance, PC2 {100*vr[1]:.1f}%, "
           f"first {len(vr)} PCs {100*vr.sum():.1f}%")
 
+    if args.umap:
+        sc.pp.neighbors(A, n_neighbors=15, n_pcs=A.obsm["X_pca"].shape[1],
+                        random_state=args.seed)
+        sc.tl.umap(A, random_state=args.seed)
+        print("UMAP done")
+
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     A.write_h5ad(out.with_suffix(".h5ad"))
@@ -260,37 +270,48 @@ def main():
     o = A.obs.iloc[idx]
     p1, p2 = P[idx, 0], P[idx, 1]
 
-    fig, axes = plt.subplots(1, 2, figsize=(17, 7.4))
+    embs = [("PCA", P[idx, 0], P[idx, 1], f"PC1 ({100*vr[0]:.1f}%)", f"PC2 ({100*vr[1]:.1f}%)")]
+    if "X_umap" in A.obsm:
+        U = A.obsm["X_umap"]
+        embs.append(("UMAP", U[idx, 0], U[idx, 1], "UMAP1", "UMAP2"))
+
+    fig, axes = plt.subplots(len(embs), 2, figsize=(17, 7.4 * len(embs)), squeeze=False)
 
     grey = (o.cell_type == NO_ANNOT).values
-    axes[0].scatter(p1[grey], p2[grey], s=1.2, c="#D8D3D6", linewidths=0,
-                    label=f"{NO_ANNOT} ({grey.sum():,})", rasterized=True)
-    types = o.cell_type[~grey].value_counts()
     cmap = plt.get_cmap("tab20")
-    for i, (t, n) in enumerate(types.items()):
-        m = (o.cell_type == t).values
-        axes[0].scatter(p1[m], p2[m], s=2.2, c=[cmap(i % 20)], linewidths=0,
-                        label=f"{t} ({n:,})", rasterized=True)
-    axes[0].legend(frameon=False, fontsize=6, markerscale=4, loc="best", ncol=2)
-    axes[0].set_title("expert cell type (grey = no annotation for that tissue)", fontsize=10)
+    types = o.cell_type[~grey].value_counts()
+    for row, (nm, a1, a2, xl, yl) in enumerate(embs):
+        ax = axes[row][0]
+        ax.scatter(a1[grey], a2[grey], s=1.2, c="#D8D3D6", linewidths=0,
+                   label=f"{NO_ANNOT} ({grey.sum():,})", rasterized=True)
+        for i, (t, n) in enumerate(types.items()):
+            m = (o.cell_type == t).values
+            ax.scatter(a1[m], a2[m], s=2.2, c=[cmap(i % 20)], linewidths=0,
+                       label=f"{t} ({n:,})", rasterized=True)
+        if row == 0:
+            ax.legend(frameon=False, fontsize=6, markerscale=4, loc="best", ncol=2)
+        ax.set_title(f"{nm} — expert cell type (grey = no annotation)", fontsize=10)
 
-    for i, (t, g) in enumerate(o.groupby("tissue", observed=True)):
-        m = (o.tissue == t).values
-        axes[1].scatter(p1[m], p2[m], s=1.6, c=[cmap(i % 20)], linewidths=0,
-                        label=f"{t} ({m.sum():,})", rasterized=True)
-    axes[1].legend(frameon=False, fontsize=7, markerscale=5, loc="best")
-    axes[1].set_title("tissue", fontsize=10)
+        ax = axes[row][1]
+        for i, (t, g) in enumerate(o.groupby("tissue", observed=True)):
+            m = (o.tissue == t).values
+            ax.scatter(a1[m], a2[m], s=1.6, c=[cmap(i % 20)], linewidths=0,
+                       label=f"{t} ({m.sum():,})", rasterized=True)
+        if row == 0:
+            ax.legend(frameon=False, fontsize=7, markerscale=5, loc="best")
+        ax.set_title(f"{nm} — tissue", fontsize=10)
 
-    for a in axes:
-        a.set_xlabel(f"PC1 ({100*vr[0]:.1f}%)"); a.set_ylabel(f"PC2 ({100*vr[1]:.1f}%)")
-        a.set_xticks([]); a.set_yticks([])
+        for ax in axes[row]:
+            ax.set_xlabel(xl); ax.set_ylabel(yl)
+            ax.set_xticks([]); ax.set_yticks([])
+
     fig.suptitle(f"Cells inside detected regions  ·  {A.n_obs:,} cells  ·  "
                  f"{A.n_vars:,} shared genes  ·  "
                  f"{'exact membership' if args.exact else 'bounding-box membership'}",
                  fontsize=12)
     fig.text(0.5, 0.005,
-             "If the two panels show the same structure, PC1/PC2 are separating TISSUE, not "
-             "cell type, and the broad-type clustering should be done per tissue or on "
+             "If the two columns show the same structure, the embedding is separating TISSUE, "
+             "not cell type, and broad-type clustering should be done per tissue or on "
              "integrated data.",
              ha="center", fontsize=8.5, style="italic", color="#6E6478")
     fig.tight_layout(rect=[0, 0.03, 1, 0.96])
