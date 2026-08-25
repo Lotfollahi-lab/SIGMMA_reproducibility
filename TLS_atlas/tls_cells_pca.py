@@ -79,6 +79,11 @@ def main():
     p.add_argument("--min-area-um2", type=float, default=10000.0)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-cells-per-section", type=int, default=40000)
+    p.add_argument("--max-cells", type=int, default=300000,
+                   help="global cap AFTER concatenation. sc.pp.scale densifies the "
+                        "matrix and PCA then copies it, so peak memory is roughly "
+                        "2 x cells x genes x 4 bytes. 800k cells x 3.3k genes needs "
+                        "~21 GB and gets killed; 300k needs ~8 GB. 0 disables the cap.")
     p.add_argument("--min-panel", type=int, default=1000,
                    help="drop sections whose panel is smaller than this. The corpus mixes "
                         "a ~5K panel with 253-470 gene sections; keeping both leaves ~14 "
@@ -224,6 +229,15 @@ def main():
           f"({100 * A.obs.annotated.mean():.1f}%)")
     print(A.obs.groupby("tissue", observed=True).annotated.mean().mul(100).round(1)
           .to_string())
+
+    # ---- global cap before scaling. This is the step that killed earlier runs: scale()
+    # densifies and pca() then copies, so peak memory is ~2 x cells x genes x 4 bytes.
+    if args.max_cells and A.n_obs > args.max_cells:
+        keep = np.sort(rng.choice(A.n_obs, args.max_cells, replace=False))
+        A = A[keep].copy()
+        print(f"subsampled to {A.n_obs:,} cells for the PCA (--max-cells)")
+    gb = 2 * A.n_obs * A.n_vars * 4 / 1e9
+    print(f"dense peak for scale+PCA: ~{gb:.1f} GB. Request at least {int(gb * 1.6) + 4} GB.")
 
     # ---- PCA. X is already log1p; scale then PCA, no second log.
     sc.pp.scale(A, max_value=10)
