@@ -1443,3 +1443,74 @@ chance.
   and an r=2 collar resemble each other by construction, so finding 3 does not prove the ring is
   a good reference — only that more of the same reference does not help. Settled only by
   re-detection.
+
+---
+
+## D28 — Define aggregates by cell composition, not by fixing the detector
+
+**Status:** decided 2026-08-25 (meeting with Carlo) · **Supersedes** the detector-first ordering
+in [PLAN.md](PLAN.md) · **Amends** D4, D27 · **Makes D8 blocking.**
+
+### The change
+
+Stop trying to make the detector correct. Take its regions as **candidate locations only**, and
+define what an aggregate *is* from the cells inside it.
+
+New order:
+
+1. **Cell level.** PCA over cells → cluster → annotate **broad types** (T, B, plasma, myeloid,
+   stromal, epithelial/tumour) from markers.
+2. **States.** Subset each broad type, PCA *within* that subset, cluster again → states
+   (CD4 / CD8 / Treg / Tfh; naive / GC / memory / plasmablast).
+3. **Iterate back.** Re-check the broad calls with the states in hand. Cells that move between
+   broad types on the second pass are the ones to inspect. Manual and curated, not automated.
+4. **Then tile level.** Only once types and states exist: micro / meso / macro, and the **360°
+   surroundings** of an aggregate, to ask what is specific about them.
+5. **In parallel, composition vectors.** Represent each aggregate tile by its cell makeup
+   (`[frac_T, frac_B, frac_plasma, ...]`) and analyse that directly.
+
+### Why
+
+D27 measured the detector calling ~42% of a slide, with regions to 257 tiles. Fixing that means
+a mask, `--score mean`, a per-region p-value and an absolute floor, then re-running detect →
+subtype → grade → assemble → the notebook — a large effort with an uncertain payoff, since even
+a corrected relative threshold does not define the object.
+
+Composition *is* the definition the paper needs. It is also what D4 asked for: aggregate as the
+primary object, TLS as its organised subtype, distinguishable only by what cells are present and
+how they are arranged.
+
+### The corpus consequence, which is the expensive part
+
+Cell-level work needs **cell-resolved** data. That changes which tissues can take part:
+
+| tissue | under D28 |
+|---|---|
+| renal_cell_carcinoma, skin | usable now, annotation in hand |
+| CTCL | already annotated by cs59; object requested 2026-08-25 |
+| liver | requested from Zichen 2026-08-25 |
+| glioblastoma, pancreas | requested; pancreas is fetal and embargoed to 12 samples, so a calibration control rather than a cohort |
+| **hest_IDC / LUAD / PAAD / SKCM** | **probably excluded.** If HEST is Visium, a row is a ~55 µm spot of 1–10 cells and cell typing has no meaning there |
+
+**This is why D8 stops being an open question and becomes blocking.** The four `hest_*` tissues
+are 225 of the 347 aggregates (65%) in the stage 5c subset, and may be 0% of the D28 corpus.
+Verify the platform before scoping anything around them: Xenium gives ~10^5 irregularly spaced
+cells and a ~5,000 gene panel; Visium gives ~10^3 points on a ~100 µm lattice and whole
+transcriptome.
+
+Annotation requests are therefore now the **critical path**, ahead of any analysis.
+
+### Panel limits that shape the state vocabulary (decide before, not after)
+
+From the runbook: **no `CCL21`, no `JCHAIN`, no immunoglobulin genes at all, no `PTPRC`**. So
+plasma cells run on `MZB1`/`XBP1`/`SDC1`; class switching is not measurable and `AICDA` is the
+closest proxy; T-zone chemokine logic runs on `CCL19` + `CXCL12` + `CXCL13` only.
+
+### Parked, not deleted
+
+Re-detection (mask + `--score mean` + p-value + B/T floor), stage 5d's purity sweep and
+`contrast_vs_raw.py` are the fallback if the annotation does not arrive. Keep them runnable.
+
+**D27 and its addendum stand.** "The detector calls 42% of a slide" is the justification for
+D28, and the contrast result (half the organ specificity is local tissue context, and a wider
+collar adds nothing) remains a methods finding independent of which route is taken.

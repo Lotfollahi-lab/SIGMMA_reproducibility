@@ -1,147 +1,128 @@
-# Plan — the detect → pool → compare pipeline
+# Plan — composition first
 
-**Written 2026-08-21**, from the SIGMMA group meeting of the same day
-([notes/meetings/2026-08-21-sigmma-group.md](../notes/meetings/2026-08-21-sigmma-group.md)).
+**Rewritten 2026-08-25** after the meeting with Carlo. The previous version of this file planned
+the detect → pool → compare pipeline and treated a correct detector as the prerequisite for
+everything. **That ordering is superseded — see [D28](DECISIONS.md).**
 
-This is the concrete build plan for one arm of the project: Mo's pipeline shape, agreed in the
-meeting. [PROJECT_PLAN.md](PROJECT_PLAN.md) remains the plan for the whole paper; this covers
-WP4→WP5 only. Decisions here are provisional until promoted into
-[DECISIONS.md](DECISIONS.md).
+[PROJECT_PLAN.md](PROJECT_PLAN.md) remains the plan for the whole paper; this covers WP1→WP5.
 
-The shape, as agreed:
+## The change in one line
 
-> detect aggregate-enriched tiles → subset to those regions → pull micro/meso/macro
-> embeddings → aggregate → compare across tissues
+> Stop fixing the detector. Take its regions as candidate locations, and define what an
+> aggregate **is** from the cells inside it.
 
-Three of the four stages already exist in this repo. What is missing is one scoring pass, one
-pooling variant, and one metric.
-
----
-
-## Background in one paragraph
-
-Slides are cut into a grid of tiles, each 128 µm across. A lymphoid aggregate is 100–500 µm, so
-it covers roughly 1–4 tiles. "Detecting" means scoring every tile, then gluing neighbouring
-high-scoring tiles into blobs and calling each blob one aggregate. The scoring is the only part
-that varies; the smoothing, thresholding and gluing are the same either way.
+D27 measured the detector calling ~42% of a slide, with regions up to 257 tiles. Correcting that
+is a large piece of engineering that still would not define the object. Composition does define
+it, and it is what D4 asked for: aggregate as the primary object, TLS as its organised subtype.
 
 ---
 
-## Stage 1 · Detect
+## The route
 
-Two detectors, and their disagreement is itself the result.
+### 1 · Broad cell types
+PCA over cells → neighbours → cluster → annotate from markers into T, B, plasma, myeloid,
+stromal, epithelial/tumour. Manual and curated.
 
-**A — the gene detector. Exists, already run corpus-wide.**
-`detect_tls_section.py`: score each cell on the lymphoid marker list → average onto a 16 µm grid
-→ smooth → KMeans → keep the top cluster → connected components → drop blobs under 10,000 µm².
-Output: the ~3,432 regions in `detections/*.parquet`. Accurate, because it reads the thing that
-defines an aggregate. **Cannot run without spatial transcriptomics.**
+### 2 · States, within each type
+Subset one broad type, PCA **within that subset**, cluster again. CD4 / CD8 / Treg / Tfh;
+naive / GC / memory / plasmablast.
 
-**B — the image detector. Does not exist yet.**
-Train the Q1 boosting model on `image_emb_*` using A's calls as labels, then apply it to every
-tile of a section to get a per-tile probability, and push that through the same post-processing.
-Less accurate (~0.76 vs ~0.94) but needs **only the H&E image**.
+Doing PCA on the subset matters: components fitted on all cells are dominated by the differences
+*between* broad types, so the variation that separates states is not in them.
 
-**Why B, given A is better.** The Science-paper cohort has hand-marked TLSs in patients we have
-never seen — the strongest evidence available — but we have their images, not their expression.
-Only B can run there. A teaches B; B travels.
+### 3 · Iterate back
+Re-check the broad calls with the states in hand. Cells that move between broad types on the
+second pass are the ones to inspect. This loop is the step people skip and it is where the
+annotation actually becomes trustworthy.
 
-**The one real code change.** Everything downstream is region-driven: `assemble_tls_anndata.py`
-fetches only tiles inside a known box. Detection needs the opposite — score *every* tile of a
-section. `Bank.__init__` already indexes `(section, x, y)`, so add `Bank.fetch_section()`
-alongside `fetch()`.
+### 4 · Back up to tiles
+Only once types and states exist. Micro / meso / macro, and the **360° surroundings** of each
+aggregate: what is specific about the tissue that rings one.
 
-## Stage 2 · Subset
-
-Nothing to build. `tc.snap_tiles()` already turns a region's box into tile coordinates.
-
-## Stage 3 · Pull micro / meso / macro
-
-Nothing to build. **These are not three tile sizes** — the grid is always 256 px = 128 µm; they
-are three outputs of one multi-scale encoder over the same pixels. `assemble_tls_anndata.py`
-already fetches all six `{st,image}_emb_{micro,meso,macro}` in one pass into `.obsm`. The open
-question is which scale resolves an aggregate, not how to get them.
-
-## Stage 4 · Summarise each aggregate as one thing
-
-Currently a plain element-wise mean over the region's tiles. Two problems with that, both
-bigger than the choice of averaging function.
-
-**Problem 1 — it averages in background.** The parquet stores only each blob's *bounding box*.
-For an L-shaped or diagonal aggregate the box covers tiles the detector never called, and they
-are pooled in as if they were aggregate. The more irregular the shape, the more the vector is
-diluted toward generic tissue. Fix in the *detector*: write the blob mask, or a per-tile overlap
-fraction, and pool only tiles whose centre is inside.
-
-**Problem 2 — one tile and forty tiles are not the same object.** The size floor is 10,000 µm²,
-which is *smaller than a single 16,400 µm² tile*, while large aggregates span dozens. Do not fix
-this by pooling differently — keep the size (`n_tiles`, `area_px` are already in `obs`) and check
-that any cross-tissue result is not just small-vs-large sorting itself.
-
-**A useful accident.** Bank vectors are L2-normalised. Averaging unit vectors that agree gives a
-result of length ≈1; vectors that disagree partly cancel and give a short one. **So the pooled
-vector's length is a free heterogeneity score** — tidy follicle vs diffuse infiltrate. Store it,
-then **re-normalise before any kNN or UMAP**, or neighbours get chosen by internal messiness
-rather than identity. The code currently does neither.
-
-**What to store per aggregate:** `core` (mean over interior tiles, re-normalised) · `border`
-(mean over rim tiles) · `spread` (the pre-normalisation norm) · plus `n_tiles`, `area_px`.
-
-`border` is the interesting one and is D15's Q3 — it is the niche, and it is exactly what a mean
-over the whole blob destroys. Its follow-up: a tile that looks like a border but has no aggregate
-beside it is a candidate site where one is **forming**.
-
-Skip max-pooling (throws away shape, one odd tile dominates) and learned/attention pooling (a
-second model trained on a few thousand aggregates, for a small gain and another thing to defend).
-
-## Stage 5 · Compare across tissues
-
-`TLS_umap_analysis_all_tissues.ipynb` currently runs harmony over `disease`, and `disease` ==
-`tissue` (D10). **Correcting out organ and then reporting that organs mix is circular** — the D15
-trap, and what the meeting's "no correction at detection" decision is about.
-
-- **Correction:** run uncorrected as the honest test (batch works *against* a conservation claim,
-  so surviving uncorrected is the strong result), or correct on patient/section **within** tissue.
-  Never on disease or tissue.
-- **Metric:** "the UMAP looks mixed" is not a result. Use D15's Q2 — for each aggregate, kNN
-  **excluding its own section and its own patient**, report the fraction of neighbours from a
-  different tissue against a label-shuffled null.
+### 5 · Composition vectors, in parallel
+Represent each aggregate tile by its cell makeup, `[frac_T, frac_B, frac_plasma, ...]`, and
+analyse that directly. Independent of steps 1–3 and can start immediately on ccRCC.
 
 ---
 
-## Problems to fix, in one list
+## What already exists and serves this
 
-1. **Patient leakage in Q1.** `q1_separability.py:211` groups folds by *section*. A patient with
-   two sections is trained on and tested on. Carlo asked for section *and patient*; patient is
-   the missing one. `patient_id` is already carried through. Fold count may collapse enough that
-   pooled AUROC is the only defensible statistic — which D24 addendum 3 concluded anyway.
-2. **Bounding box, not mask** (stage 4, problem 1). Border tiles are ill-defined from a box, so
-   this must be fixed before border/core pooling is worth writing.
-3. **No norm recorded, no re-normalisation** after pooling (stage 4).
-4. **Harmony over `disease`** in the all-tissues notebook (stage 5).
-5. **Carlo's step 5 still open** from 2026-08-19: the tile clusters have never been examined
-   *unsupervised*. Q1 answers it supervised. Offered repeatedly, never picked up.
+**The 360° surroundings are built.** Stage 2b of `pipeline_A_all_stages.ipynb` labels every tile
+of a section as **core / rim / ring / background**, where `ring` is exactly the collar around an
+aggregate. It currently carries embedding vectors; swapping in composition vectors is a small
+change, not new machinery.
 
-## Decisions carried in from the meeting
+**Composition per tile is built.** `plot_section.py` and `validate_detections.py` both compute
+per-tile fractions of lymphoid, B, T and plasma cells from a donated annotation.
 
-| | |
+**Cell-level inspection is built.** `inspect_annotations.py` reads an h5ad backed, so listing
+candidate label columns and their vocabularies on a 5M-cell object costs almost nothing.
+
+So step 5 and the tile half of step 4 are close. The genuinely new work is steps 1–3.
+
+---
+
+## What gates it: the corpus
+
+Cell-level work needs **cell-resolved** data.
+
+| tissue | state |
 |---|---|
-| **A** | No batch correction during detection. |
-| **B** | Stratify every metric by section **and patient**. |
-| **C** | Correction is deferred to the cross-tissue stage, not dropped. |
-| **E** | External validation on the Science cohort, scored against a null, is the headline. |
-| **F** | Cell-type definitions first, then TLS-callable tiles, then tissue selection. One manual curation step is accepted. |
-| **H** | This figure is pipeline and proof of concept; the discovery lives in Adam and Carlo's. |
+| renal_cell_carcinoma, skin | usable now |
+| CTCL | annotated by cs59, object requested 2026-08-25 |
+| liver | requested from Zichen 2026-08-25 |
+| glioblastoma | requested from Marta 2026-08-24 |
+| pancreas | granted, but **fetal** and embargoed to 12 samples → calibration control, not a cohort |
+| `hest_IDC / LUAD / PAAD / SKCM` | **probably out** — if Visium, a row is a ~55 µm spot of 1–10 cells |
+
+**The `hest_*` question is now blocking (D8).** Those four are 225 of the 347 aggregates in the
+stage 5c subset — 65% — and may be 0% of the corpus under this plan. Verify the platform first:
+Xenium gives ~10⁵ irregular cells and a ~5,000 gene panel; Visium gives ~10³ points on a ~100 µm
+lattice and whole transcriptome.
+
+**Annotation requests are the critical path**, ahead of any analysis.
+
+---
+
+## Panel limits — settle the vocabulary before designing it
+
+Missing from the Xenium 5K panel: **`CCL21`, `JCHAIN`, every immunoglobulin gene, `PTPRC`**.
+
+- Plasma cells run on `MZB1` / `XBP1` / `SDC1`.
+- Class switching is **not measurable**; `AICDA` is the closest proxy.
+- T-zone chemokine logic runs on `CCL19` + `CXCL12` + `CXCL13` only.
+- ccRCC carries only 11 of the 17 lymphoid signature genes, so scores are not strictly
+  comparable across tissues.
+
+---
+
+## Carried over
+
+1. **`patient_id` is 0% under cancer scope.** Only liver has IDs and cancer scope drops it, so
+   nothing can be stratified by patient (decision B of D25 is unmet, blocked on dj17).
+2. **The 3,432 regions used `--score score_genes`** (AUROC 0.565), not the `mean` D19 resolved to
+   (0.771). Under D28 they are candidate locations only, so this matters less, but they are still
+   not final.
+3. **Footprints are bounding boxes, not blob masks**, so `area_px` overstates and the ring is
+   blurred at the boundary.
+
+## Parked, not deleted
+
+Re-detection (mask + `--score mean` + p-value against a rotation null + an absolute B/T floor),
+stage 5d's purity sweep, and `contrast_vs_raw.py`. These are the fallback if annotation does not
+arrive. Keep them runnable.
+
+**D27 and its addendum stand** either way: the detector calls 42% of a slide, and about half the
+apparent organ specificity of aggregates is the tissue around them rather than the aggregates,
+with a wider collar adding nothing.
+
+---
 
 ## Order of work
 
-1. **Re-run Q1 grouped by patient.** Cheap, and it either holds or everything below needs
-   rethinking first.
-2. **Write the blob mask** into the detector output (unblocks 3 and 5).
-3. **Add `Bank.fetch_section` and detector B**; measure A-vs-B agreement on ccRCC, where both run.
-4. **Apply B to the Science cohort's H&E** → agreement vs their annotation vs null. *This is the
-   figure.*
-5. **Border/core pooling and the cross-tissue kNN metric** — and Carlo's unsupervised clustering,
-   which belongs here.
-
-Steps 1–4 are decisions B and E. Nothing in step 5 is worth building before step 1 holds.
+1. **Run the D8 platform check.** Decides whether four of eight tissues are in or out. Cheap.
+2. **Chase CTCL and liver** after 2026-09-01; glioblastoma after 08-31. Critical path.
+3. **Start step 1 on ccRCC now.** Annotation is in hand. Building the workflow and settling the
+   marker vocabulary on one tissue means the others are an application, not a design exercise.
+4. **Step 5 on ccRCC in parallel** — composition vectors need no new annotation.
+5. Steps 2 and 3 as the corpus fills, then step 4.
