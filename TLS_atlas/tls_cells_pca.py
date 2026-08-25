@@ -300,6 +300,14 @@ def main():
         U = A.obsm["X_umap"]
         embs.append(("umap", U[idx, 0], U[idx, 1], "UMAP1", "UMAP2"))
 
+    def nonzero(series, drop=()):
+        """value_counts() on a pandas categorical keeps categories with ZERO rows, which is
+        how NO_ANNOT ended up in the legend twice: once as its own grey scatter and once as
+        an empty coloured one. Drop empties, and anything named explicitly."""
+        c = series.value_counts()
+        c = c[c > 0]
+        return c.drop(labels=[d for d in drop if d in c.index])
+
     def palette(n):
         """n visually distinct colours with NO repeats. tab20 alone wraps after 20, which
         is why two different cell types were getting the same colour."""
@@ -319,7 +327,7 @@ def main():
             ax.scatter(a1[grey], a2[grey], s=args.point_size, c="#D8D3D6",
                        alpha=args.alpha * 0.6, linewidths=0, rasterized=True,
                        label=f"{NO_ANNOT} ({grey.sum():,})")
-            cats = o.cell_type[~grey].value_counts()
+            cats = nonzero(o.cell_type[~grey], drop=(NO_ANNOT,))
             cols = palette(len(cats))
             for c, (t, n) in zip(cols, cats.items()):
                 m = (o.cell_type == t).values
@@ -328,7 +336,7 @@ def main():
                            label=f"{t} ({n:,})")
             title = "expert cell type"
         else:
-            cats = o[colour_by].value_counts()
+            cats = nonzero(o[colour_by])
             cols = palette(len(cats))
             for c, (t, n) in zip(cols, cats.items()):
                 m = (o[colour_by] == t).values
