@@ -319,47 +319,60 @@ def main():
                  for i in range(n - len(base))]
         return base + extra
 
-    def panel(emb, colour_by):
+    def panel(emb, colour_by, only_annotated=False):
+        """One panel, one file. only_annotated hides the unannotated cells but keeps the
+        coordinates from the full embedding -- the layout is not recomputed, so the
+        annotated cells sit exactly where they do in the full plot."""
         nm, a1, a2, xl, yl = emb
+        keep = o.annotated.values if only_annotated else np.ones(len(o), bool)
+        oo, b1, b2 = o[keep], a1[keep], a2[keep]
+        if len(oo) == 0:
+            print(f"  skip {nm}/{colour_by}: no annotated cells")
+            return
+
         fig, ax = plt.subplots(figsize=(9, 9))
         if colour_by == "cell_type":
-            grey = (o.cell_type == NO_ANNOT).values
-            ax.scatter(a1[grey], a2[grey], s=args.point_size, c="#D8D3D6",
-                       alpha=args.alpha * 0.6, linewidths=0, rasterized=True,
-                       label=f"{NO_ANNOT} ({grey.sum():,})")
-            cats = nonzero(o.cell_type[~grey], drop=(NO_ANNOT,))
-            cols = palette(len(cats))
-            for c, (t, n) in zip(cols, cats.items()):
-                m = (o.cell_type == t).values
-                ax.scatter(a1[m], a2[m], s=args.point_size * 1.6, c=[c],
-                           alpha=args.alpha, linewidths=0, rasterized=True,
-                           label=f"{t} ({n:,})")
+            grey = (oo.cell_type == NO_ANNOT).values
+            if grey.any():
+                ax.scatter(b1[grey], b2[grey], s=args.point_size, c="#D8D3D6",
+                           alpha=args.alpha * 0.6, linewidths=0, rasterized=True,
+                           label=f"{NO_ANNOT} ({grey.sum():,})")
+            cats = nonzero(oo.cell_type[~grey], drop=(NO_ANNOT,))
+            size = args.point_size * 1.6
             title = "expert cell type"
         else:
-            cats = nonzero(o[colour_by])
-            cols = palette(len(cats))
-            for c, (t, n) in zip(cols, cats.items()):
-                m = (o[colour_by] == t).values
-                ax.scatter(a1[m], a2[m], s=args.point_size * 1.3, c=[c],
-                           alpha=args.alpha, linewidths=0, rasterized=True,
-                           label=f"{t} ({n:,})")
+            grey = np.zeros(len(oo), bool)
+            cats = nonzero(oo[colour_by])
+            size = args.point_size * 1.3
             title = colour_by
+        for c, (t, n) in zip(palette(len(cats)), cats.items()):
+            m = (oo["cell_type" if colour_by == "cell_type" else colour_by] == t).values
+            ax.scatter(b1[m], b2[m], s=size, c=[c], alpha=args.alpha, linewidths=0,
+                       rasterized=True, label=f"{t} ({n:,})")
+
         leg = ax.legend(frameon=False, fontsize=6.5, markerscale=5, loc="center left",
                         bbox_to_anchor=(1.01, 0.5), ncol=1 if len(cats) < 30 else 2)
         for h in leg.legend_handles:
             h.set_alpha(1.0)
         ax.set_xlabel(xl); ax.set_ylabel(yl)
         ax.set_xticks([]); ax.set_yticks([])
-        ax.set_title(f"{nm.upper()} — {title}   ({len(idx):,} cells)", fontsize=11)
-        f = out.with_name(f"{out.name}_{nm}_{colour_by}")
+        suffix = "_annotated_only" if only_annotated else ""
+        ax.set_title(f"{nm.upper()} — {title}   ({len(oo):,} cells"
+                     f"{', annotated only' if only_annotated else ''})", fontsize=11)
+        f = out.with_name(f"{out.name}_{nm}_{colour_by}{suffix}")
         fig.savefig(f.with_suffix(".png"), dpi=args.dpi, bbox_inches="tight")
         fig.savefig(f.with_suffix(".pdf"), bbox_inches="tight")
         plt.close(fig)
-        print(f"  wrote {f.name}.png")
+        print(f"  wrote {f.name}.png  ({len(oo):,} cells)")
 
     for e in embs:
         for cb in ("cell_type", "tissue"):
             panel(e, cb)
+    # and the annotated-only pair, on the UMAP if there is one, else the PCA
+    for e in [x for x in embs if x[0] == "umap"] or embs[:1]:
+        for cb in ("cell_type", "tissue"):
+            panel(e, cb, only_annotated=True)
+
     print("\nIf the tissue panel and the cell-type panel show the same structure, the "
           "embedding is separating TISSUE, not cell type.")
 
