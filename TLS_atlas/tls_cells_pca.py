@@ -79,6 +79,11 @@ def main():
     p.add_argument("--min-area-um2", type=float, default=10000.0)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-cells-per-section", type=int, default=40000)
+    p.add_argument("--min-panel", type=int, default=1000,
+                   help="drop sections whose panel is smaller than this. The corpus mixes "
+                        "a ~5K panel with 253-470 gene sections; keeping both leaves ~14 "
+                        "shared genes, so the small ones must go or the analysis cannot "
+                        "happen. 0 keeps everything.")
     p.add_argument("--min-shared-genes", type=int, default=100)
     p.add_argument("--n-pcs", type=int, default=50)
     p.add_argument("--plot-cells", type=int, default=250000)
@@ -107,21 +112,36 @@ def main():
         raise SystemExit("nothing to do")
 
     # ---- pass 1: the shared gene space (D7). Cheap: var only, no X.
-    shared = None
-    per_section_genes = {}
-    for r, _ in todo:
-        g = var_names(r.spatial_h5)
-        per_section_genes[r.sample_name] = len(g)
-        shared = set(g) if shared is None else (shared & set(g))
-    shared = sorted(shared)
-    print(f"\npanel sizes: min {min(per_section_genes.values()):,}  "
-          f"max {max(per_section_genes.values()):,}")
-    print(f"shared across every section: {len(shared):,} genes")
+    panels = {r.sample_name: (r.tissue, var_names(r.spatial_h5)) for r, _ in todo}
+    sizes = pd.DataFrame([{"section": s, "tissue": t, "n_genes": len(g)}
+                          for s, (t, g) in panels.items()])
+    print("\npanel size per tissue (min / median / max, n sections):")
+    print(sizes.groupby("tissue").n_genes.agg(["min", "median", "max", "size"]).to_string())
+
+    # The corpus mixes a ~5K panel with 253-470 gene sections. Keeping both collapses the
+    # shared space to ~14 genes, so a cross-tissue analysis is impossible until the small
+    # ones are dropped. Dropping is reported per tissue, never silent.
+    small = sizes[sizes.n_genes < args.min_panel]
+    if len(small):
+        print(f"\ndropping {len(small)} sections with a panel below {args.min_panel:,} genes:")
+        print(small.groupby("tissue").agg(sections=("section", "size"),
+                                          max_genes=("n_genes", "max")).to_string())
+        drop = set(small.section)
+        todo = [(r, pq) for r, pq in todo if r.sample_name not in drop]
+        panels = {k: v for k, v in panels.items() if k not in drop}
+        if not todo:
+            raise SystemExit("every section was dropped -- lower --min-panel")
+        gone = set(small.tissue) - {t for t, _ in panels.values()}
+        if gone:
+            print(f"TISSUES LOST ENTIRELY: {', '.join(sorted(gone))}")
+
+    shared = sorted(set.intersection(*[set(g) for _, g in panels.values()]))
+    print(f"\n{len(todo)} sections kept, {len(shared):,} genes shared across all of them")
     if len(shared) < args.min_shared_genes:
         raise SystemExit(
             f"only {len(shared)} genes are shared -- a cross-tissue PCA on that is not "
-            f"meaningful. Restrict --tissues (the small-panel sections are the usual cause) "
-            f"or lower --min-shared-genes deliberately.")
+            f"meaningful. Raise --min-panel (the small-panel sections are the usual cause), "
+            f"restrict --tissues, or lower --min-shared-genes deliberately.")
 
     # ---- pass 2: cells inside regions
     Xs, obs_rows = [], []
