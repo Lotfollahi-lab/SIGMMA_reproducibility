@@ -44,7 +44,7 @@ import scipy.sparse as sp
 import tls_common as tc
 from q1_separability import corpus_cell_ids, h5_obs
 
-NO_ANNOT = "no annotation"
+NO_ANNOT = "not annotated (no reference for this tissue)"
 
 
 def var_names(spatial_h5):
@@ -96,6 +96,10 @@ def main():
                         "PC1/PC2. t-SNE is deliberately not offered: UMAP "
                         "answers the same question and scales better.")
     p.add_argument("--plot-cells", type=int, default=250000)
+    p.add_argument("--alpha", type=float, default=0.35,
+                   help="point transparency; cells overplot heavily")
+    p.add_argument("--point-size", type=float, default=2.0)
+    p.add_argument("--dpi", type=int, default=300)
     p.add_argument("--out", default="results/tls_cells")
     args = p.parse_args()
 
@@ -234,6 +238,18 @@ def main():
     print(A.obs.groupby("tissue", observed=True).annotated.mean().mul(100).round(1)
           .to_string())
 
+    # ---- what we are actually using, before and after the cap. Written out, not just
+    # printed, because "which cells went in" is the first question anyone asks of a PCA.
+    def counts(obj, label):
+        t = (obj.obs.groupby("tissue", observed=True)
+             .agg(cells=("cell_id", "size"), annotated=("annotated", "sum"),
+                  sections=("section", "nunique")))
+        t["pct_annotated"] = (100 * t.annotated / t.cells).round(1)
+        t.insert(0, "stage", label)
+        return t.reset_index()
+
+    found = counts(A, "found in regions")
+
     # ---- global cap before scaling. This is the step that killed earlier runs: scale()
     # densifies and pca() then copies, so peak memory is ~2 x cells x genes x 4 bytes.
     if args.max_cells and A.n_obs > args.max_cells:
@@ -242,6 +258,18 @@ def main():
         print(f"subsampled to {A.n_obs:,} cells for the PCA (--max-cells)")
     gb = 2 * A.n_obs * A.n_vars * 4 / 1e9
     print(f"dense peak for scale+PCA: ~{gb:.1f} GB. Request at least {int(gb * 1.6) + 4} GB.")
+
+    used = counts(A, "used in PCA")
+    tbl = pd.concat([found, used], ignore_index=True)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tbl.to_csv(out.with_name(out.name + "_cells_used.tsv"), sep="\t", index=False)
+    print("\ncells used:")
+    print(tbl.to_string(index=False))
+    ct = (A.obs.groupby(["tissue", "cell_type"], observed=True).size()
+          .rename("cells").reset_index().sort_values(["tissue", "cells"], ascending=[True, False]))
+    ct.to_csv(out.with_name(out.name + "_celltype_counts.tsv"), sep="\t", index=False)
+    print(f"wrote {out.name}_cells_used.tsv and {out.name}_celltype_counts.tsv")
 
     # ---- PCA. X is already log1p; scale then PCA, no second log.
     sc.pp.scale(A, max_value=10)
@@ -256,69 +284,76 @@ def main():
         sc.tl.umap(A, random_state=args.seed)
         print("UMAP done")
 
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
     A.write_h5ad(out.with_suffix(".h5ad"))
     print(f"wrote {out.with_suffix('.h5ad')}")
 
-    # ---- plot: grey underneath, annotated on top
+    # ---- plots: one panel per file, high resolution, semi-transparent points.
     P = A.obsm["X_pca"]
     idx = np.arange(A.n_obs)
     if A.n_obs > args.plot_cells:
         idx = np.sort(rng.choice(idx, args.plot_cells, replace=False))
         print(f"plotting {len(idx):,} of {A.n_obs:,} cells")
     o = A.obs.iloc[idx]
-    p1, p2 = P[idx, 0], P[idx, 1]
 
-    embs = [("PCA", P[idx, 0], P[idx, 1], f"PC1 ({100*vr[0]:.1f}%)", f"PC2 ({100*vr[1]:.1f}%)")]
+    embs = [("pca", P[idx, 0], P[idx, 1], f"PC1 ({100*vr[0]:.1f}%)", f"PC2 ({100*vr[1]:.1f}%)")]
     if "X_umap" in A.obsm:
         U = A.obsm["X_umap"]
-        embs.append(("UMAP", U[idx, 0], U[idx, 1], "UMAP1", "UMAP2"))
+        embs.append(("umap", U[idx, 0], U[idx, 1], "UMAP1", "UMAP2"))
 
-    fig, axes = plt.subplots(len(embs), 2, figsize=(17, 7.4 * len(embs)), squeeze=False)
+    def palette(n):
+        """n visually distinct colours with NO repeats. tab20 alone wraps after 20, which
+        is why two different cell types were getting the same colour."""
+        base = [c for nm in ("tab20", "tab20b", "tab20c")
+                for c in [plt.get_cmap(nm)(i) for i in range(20)]]
+        if n <= len(base):
+            return base[:n]
+        extra = [plt.get_cmap("gist_ncar")(0.05 + 0.9 * i / max(1, n - len(base)))
+                 for i in range(n - len(base))]
+        return base + extra
 
-    grey = (o.cell_type == NO_ANNOT).values
-    cmap = plt.get_cmap("tab20")
-    types = o.cell_type[~grey].value_counts()
-    for row, (nm, a1, a2, xl, yl) in enumerate(embs):
-        ax = axes[row][0]
-        ax.scatter(a1[grey], a2[grey], s=1.2, c="#D8D3D6", linewidths=0,
-                   label=f"{NO_ANNOT} ({grey.sum():,})", rasterized=True)
-        for i, (t, n) in enumerate(types.items()):
-            m = (o.cell_type == t).values
-            ax.scatter(a1[m], a2[m], s=2.2, c=[cmap(i % 20)], linewidths=0,
-                       label=f"{t} ({n:,})", rasterized=True)
-        if row == 0:
-            ax.legend(frameon=False, fontsize=6, markerscale=4, loc="best", ncol=2)
-        ax.set_title(f"{nm} — expert cell type (grey = no annotation)", fontsize=10)
+    def panel(emb, colour_by):
+        nm, a1, a2, xl, yl = emb
+        fig, ax = plt.subplots(figsize=(9, 9))
+        if colour_by == "cell_type":
+            grey = (o.cell_type == NO_ANNOT).values
+            ax.scatter(a1[grey], a2[grey], s=args.point_size, c="#D8D3D6",
+                       alpha=args.alpha * 0.6, linewidths=0, rasterized=True,
+                       label=f"{NO_ANNOT} ({grey.sum():,})")
+            cats = o.cell_type[~grey].value_counts()
+            cols = palette(len(cats))
+            for c, (t, n) in zip(cols, cats.items()):
+                m = (o.cell_type == t).values
+                ax.scatter(a1[m], a2[m], s=args.point_size * 1.6, c=[c],
+                           alpha=args.alpha, linewidths=0, rasterized=True,
+                           label=f"{t} ({n:,})")
+            title = "expert cell type"
+        else:
+            cats = o[colour_by].value_counts()
+            cols = palette(len(cats))
+            for c, (t, n) in zip(cols, cats.items()):
+                m = (o[colour_by] == t).values
+                ax.scatter(a1[m], a2[m], s=args.point_size * 1.3, c=[c],
+                           alpha=args.alpha, linewidths=0, rasterized=True,
+                           label=f"{t} ({n:,})")
+            title = colour_by
+        leg = ax.legend(frameon=False, fontsize=6.5, markerscale=5, loc="center left",
+                        bbox_to_anchor=(1.01, 0.5), ncol=1 if len(cats) < 30 else 2)
+        for h in leg.legend_handles:
+            h.set_alpha(1.0)
+        ax.set_xlabel(xl); ax.set_ylabel(yl)
+        ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f"{nm.upper()} — {title}   ({len(idx):,} cells)", fontsize=11)
+        f = out.with_name(f"{out.name}_{nm}_{colour_by}")
+        fig.savefig(f.with_suffix(".png"), dpi=args.dpi, bbox_inches="tight")
+        fig.savefig(f.with_suffix(".pdf"), bbox_inches="tight")
+        plt.close(fig)
+        print(f"  wrote {f.name}.png")
 
-        ax = axes[row][1]
-        for i, (t, g) in enumerate(o.groupby("tissue", observed=True)):
-            m = (o.tissue == t).values
-            ax.scatter(a1[m], a2[m], s=1.6, c=[cmap(i % 20)], linewidths=0,
-                       label=f"{t} ({m.sum():,})", rasterized=True)
-        if row == 0:
-            ax.legend(frameon=False, fontsize=7, markerscale=5, loc="best")
-        ax.set_title(f"{nm} — tissue", fontsize=10)
-
-        for ax in axes[row]:
-            ax.set_xlabel(xl); ax.set_ylabel(yl)
-            ax.set_xticks([]); ax.set_yticks([])
-
-    fig.suptitle(f"Cells inside detected regions  ·  {A.n_obs:,} cells  ·  "
-                 f"{A.n_vars:,} shared genes  ·  "
-                 f"{'exact membership' if args.exact else 'bounding-box membership'}",
-                 fontsize=12)
-    fig.text(0.5, 0.005,
-             "If the two columns show the same structure, the embedding is separating TISSUE, "
-             "not cell type, and broad-type clustering should be done per tissue or on "
-             "integrated data.",
-             ha="center", fontsize=8.5, style="italic", color="#6E6478")
-    fig.tight_layout(rect=[0, 0.03, 1, 0.96])
-    for ext in (".png", ".svg"):
-        fig.savefig(out.with_name(out.name + "_pca").with_suffix(ext),
-                    dpi=150, bbox_inches="tight")
-    print(f"wrote {out.with_name(out.name + '_pca')}.png / .svg")
+    for e in embs:
+        for cb in ("cell_type", "tissue"):
+            panel(e, cb)
+    print("\nIf the tissue panel and the cell-type panel show the same structure, the "
+          "embedding is separating TISSUE, not cell type.")
 
 
 if __name__ == "__main__":
