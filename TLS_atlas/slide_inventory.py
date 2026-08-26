@@ -197,29 +197,38 @@ def main():
 
     # ---- annotated cell counts, per section, for the tissues we have access to
     S["annot_cells"] = 0
+    S["annot_matched"] = "-"
     S["annot_source"] = "not annotated"
     for tissue, cfg in annots.items():
         d_sec = h5_obs(cfg["path"], cfg["section_col"])
         d_lab = h5_obs(cfg["path"], cfg["label_col"])
         d_cid = h5_obs(cfg["path"], cfg["cell_id_col"])
         if d_sec is None or d_lab is None or d_cid is None:
-            print(f"  !! {tissue}: annot columns missing, skipped")
+            print(f"  !! {tissue}: one of {cfg['section_col']}/{cfg['label_col']}/"
+                  f"{cfg['cell_id_col']} is not in that object's obs -- skipped")
             continue
         src = Path(cfg["path"]).name
+        # Count from the DONATED object directly. The earlier version mapped cell ids onto
+        # our own section file, which needs spatial_h5 -- and skin, liver and the rest are
+        # not in corpus_sections.csv at all, so they scored 0 however good the annotation.
+        lab_ok = pd.notna(pd.Series(d_lab))
+        per_sec = pd.Series(d_sec)[lab_ok.values].value_counts()
+        hit = 0
         for i, r in S[S.tissue == tissue].iterrows():
-            crow = corpus[corpus["sample_name"] == r.section]
-            if crow.empty or not isinstance(crow.iloc[0].get("spatial_h5"), str):
-                continue
-            m = d_sec == r.section
             S.at[i, "annot_source"] = src
-            if not m.sum():
-                continue
-            lab = pd.Series(d_lab[m], index=d_cid[m])
-            lab = lab[~lab.index.duplicated()]
-            got = lab.reindex(corpus_cell_ids(crow.iloc[0]["spatial_h5"]))
-            S.at[i, "annot_cells"] = int(got.notna().sum())
-        print(f"  {tissue}: {int(S.loc[S.tissue == tissue, 'annot_cells'].sum()):,} "
-              f"annotated cells")
+            n = int(per_sec.get(r.section, 0))
+            S.at[i, "annot_cells"] = n
+            hit += n > 0
+            if n and isinstance(corpus.loc[corpus.sample_name == r.section, "spatial_h5"]
+                                .iloc[0] if (corpus.sample_name == r.section).any()
+                                else None, str):
+                S.at[i, "annot_matched"] = "y"
+        print(f"  {tissue}: {int(S.loc[S.tissue == tissue, 'annot_cells'].sum()):,} annotated "
+              f"cells over {hit} of {(S.tissue == tissue).sum()} sections  [{src}]")
+        if hit == 0:
+            print(f"     !! NO section name matched. Our names look like "
+                  f"{list(S.loc[S.tissue == tissue, 'section'][:2])}, theirs like "
+                  f"{list(per_sec.index[:2])} -- wrong --annot section column?")
 
     S["pct_annot"] = np.where(S.cells.fillna(0) > 0,
                               (100 * S.annot_cells / S.cells.replace(0, np.nan)).round(1), 0)
