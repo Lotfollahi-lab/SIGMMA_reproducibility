@@ -179,6 +179,27 @@ def main():
         print(f"{no_path} sections have NO spatial_h5 path, so their cell and gene counts "
               f"cannot be read at all -- reported as '-', never as 0. Affected tissues: "
               f"{', '.join(sorted(corpus.loc[corpus.spatial_h5.isna(), 'tissue'].unique()))}")
+    # Section names encode the tissue in their second token (AU14-OVR-0-FO-1-s14-i).
+    # A detections parquet written without a tissue column can be attributed from that
+    # rather than dumped into "unknown". Only unambiguous tokens; SKI is deliberately
+    # absent because both skin and CTCL sections carry it.
+    TOKEN = {"OVR": "pediatric_ovary", "KID": "renal_cell_carcinoma",
+             "BRA": "glioblastoma", "LIV": "liver", "PNC": "pancreas", "LUN": "lung"}
+    m = corpus.tissue == "unknown"
+    if m.any():
+        tok = corpus.loc[m, "sample_name"].str.split("-").str[1].str.upper()
+        got = tok.map(TOKEN)
+        n_fixed = int(got.notna().sum())
+        if n_fixed:
+            print(f"attributed {n_fixed} 'unknown' sections from their name token: "
+                  f"{got.dropna().value_counts().to_dict()}")
+            corpus.loc[m & got.notna().reindex(corpus.index, fill_value=False),
+                       "tissue"] = got.dropna()
+        left = tok[got.isna()]
+        if len(left):
+            print(f"{len(left)} still unattributed; tokens seen: "
+                  f"{sorted(set(left))[:8]}")
+
     unk = (corpus.tissue == "unknown").sum()
     if unk:
         print(f"!! {unk} sections have tissue='unknown': their detections parquet carried no "
