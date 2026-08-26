@@ -18,6 +18,7 @@ not about the data.
 """
 import argparse
 import hashlib
+import textwrap
 from pathlib import Path
 
 import h5py
@@ -91,6 +92,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--annot", action="append", default=[])
     p.add_argument("--rows-per-page", type=int, default=26)
+    p.add_argument("--background", default="docs/cohort_background.tsv",
+                   help="curated per-tissue context: cohorts, disease, whether "
+                        "TLS are even possible there, annotation source, paper. "
+                        "Hand-written, not derived; keep it next to the data it "
+                        "describes.")
     p.add_argument("--out", default="results/slide_inventory")
     args = p.parse_args()
 
@@ -191,6 +197,22 @@ def main():
     D = D[["section", "tissue", "disease", "patient", "cells", "genes", "panel", "H&E",
            "regions", "annot_cells", "pct_annot"]].sort_values(["tissue", "section"])
 
+    # ---- curated background, wrapped so it stays readable in a table cell
+    bg = None
+    bgp = Path(args.background)
+    if bgp.exists():
+        bg = pd.read_csv(bgp, sep="\t")
+        seen = set(S.tissue)
+        bg["in_corpus"] = np.where(bg.tissue.isin(seen), "yes", "not in corpus")
+        for c in ("cohorts", "context", "tls_expectation", "annotation", "reference"):
+            bg[c] = bg[c].fillna("-").map(
+                lambda v: "\n".join(textwrap.wrap(str(v), 58)))
+        missing = sorted(seen - set(bg.tissue))
+        if missing:
+            print(f"!! no background written for: {', '.join(missing)}")
+    else:
+        print(f"!! {bgp} not found -- background page skipped")
+
     with PdfPages(out.with_suffix(".pdf")) as pdf:
         page(pdf, C[["tissue", "slides", "patients", "diseases", "cells", "panel_min",
                      "panel_max", "with_HE", "with_regions", "annot_cells", "pct_annot"]],
@@ -201,6 +223,19 @@ def main():
                    "about the data. Panel size matters: sections below ~4,000 genes cannot "
                    "join a shared-gene analysis."),
              col_w=[.17, .06, .07, .18, .10, .07, .07, .06, .08, .08, .06], fontsize=7.4)
+        if bg is not None:
+            for i in range(0, len(bg), 4):
+                chunk = bg.iloc[i:i + 4]
+                page(pdf, chunk[["tissue", "cohorts", "context", "tls_expectation",
+                                 "annotation", "reference"]],
+                     f"Cohort background {i + 1}-{min(i + 4, len(bg))} of {len(bg)}",
+                     note=("Hand-written context, not derived from the data. "
+                           "'tls_expectation' is the prior: whether a tertiary lymphoid "
+                           "structure could exist in that tissue at all. A detector firing "
+                           "where the answer is IMPOSSIBLE is a specificity failure, not a "
+                           "finding."),
+                     col_w=[.11, .11, .27, .21, .21, .09], fontsize=6.0)
+
         P = (S.dropna(subset=["panel"])
              .groupby("panel", observed=True)
              .agg(genes=("genes", "max"), sections=("section", "nunique"),
