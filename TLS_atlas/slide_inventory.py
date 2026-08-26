@@ -62,6 +62,40 @@ def parse_annot(spec):
     return tissue, dict(zip(["path", "section_col", "label_col", "cell_id_col"], parts))
 
 
+def bg_page(pdf, chunk, title):
+    """Background as text blocks. A matplotlib table cannot grow a cell to fit wrapped
+    text, so multi-line context ran over its neighbours; this lays it out by hand."""
+    fig = plt.figure(figsize=(11.69, 8.27))
+    fig.text(0.06, 0.955, title, fontsize=13, weight="bold", color=INK)
+    fig.text(0.06, 0.925, "Hand-written context, not derived from the data. "
+             "'TLS possible?' is the prior: a detector firing where the answer is no is a "
+             "specificity failure, not a finding.",
+             fontsize=7.4, color="#6E6478", style="italic")
+    y = 0.875
+    for _, r in chunk.iterrows():
+        fig.text(0.06, y, str(r["tissue"]), fontsize=11.5, weight="bold", color=RULE)
+        fig.text(0.30, y, str(r.get("disease_1line", "")), fontsize=8.6, color=INK,
+                 va="baseline", wrap=True)
+        y -= 0.030
+        for lab, key in (("cohorts", "cohorts"), ("context", "context"),
+                         ("TLS possible?", "tls_expectation"),
+                         ("annotation", "annotation"), ("reference", "reference")):
+            val = str(r.get(key, "-")).replace("\n", " ").strip()
+            if not val or val == "-":
+                continue
+            wrapped = textwrap.wrap(val, 96) or ["-"]
+            fig.text(0.075, y, lab, fontsize=7.2, color="#6E6478", weight="bold")
+            for j, line in enumerate(wrapped):
+                fig.text(0.20, y - j * 0.0185, line, fontsize=7.6, color=INK)
+            y -= 0.0185 * len(wrapped) + 0.006
+        y -= 0.022
+        fig.add_artist(plt.Line2D([0.06, 0.94], [y + 0.010, y + 0.010],
+                                  color="#E0D8DE", lw=0.8))
+        y -= 0.012
+    pdf.savefig(fig, bbox_inches="tight")
+    plt.close(fig)
+
+
 def page(pdf, df, title, note="", col_w=None, fontsize=6.6):
     fig, ax = plt.subplots(figsize=(11.69, 8.27))       # A4 landscape
     ax.axis("off")
@@ -102,7 +136,35 @@ def main():
 
     annots = dict(parse_annot(a) for a in args.annot)
     corpus = tc.load_corpus()
-    print(f"corpus: {len(corpus)} sections")
+    print(f"corpus_sections.csv: {len(corpus)} sections, "
+          f"{corpus.tissue.nunique()} tissues")
+
+    # corpus_sections.csv is CANCER-ONLY (184 rows, 8 tissues), but detections exist for
+    # far more sections from an earlier, wider corpus. Reporting only the manifest hides
+    # liver, lung, skin, pancreas, pediatric_ovary and whole_embryo entirely. So take the
+    # union: manifest rows plus any section with a detections file, reading tissue and
+    # disease straight out of the parquet for the ones the manifest never had.
+    known = set(corpus["sample_name"])
+    extra = []
+    for f in tc.resolve_glob("detections", "*.parquet"):
+        sec = f.stem
+        if sec in known:
+            continue
+        try:
+            d = pd.read_parquet(f)
+        except Exception:
+            continue
+        extra.append({"sample_name": sec,
+                      "tissue": d.tissue.iloc[0] if len(d) and "tissue" in d else "unknown",
+                      "disease": d.disease.iloc[0] if len(d) and "disease" in d else None,
+                      "patient_id": (d.patient_id.iloc[0]
+                                     if len(d) and "patient_id" in d else None),
+                      "spatial_h5": None, "he_zarr": None})
+    if extra:
+        print(f"{len(extra)} sections have detections but NO row in corpus_sections.csv "
+              f"-- included, with cells/genes unavailable")
+        corpus = pd.concat([corpus, pd.DataFrame(extra)], ignore_index=True)
+    print(f"reporting {len(corpus)} sections, {corpus.tissue.nunique()} tissues")
 
     # ---- per-section facts
     rows = []
@@ -118,6 +180,7 @@ def main():
             except Exception:
                 n_reg = 0
         rows.append({
+            "in_manifest": "y" if isinstance(sp, str) else "-",
             "section": r.sample_name,
             "tissue": r.tissue,
             "disease": getattr(r, "disease", None),
@@ -161,6 +224,9 @@ def main():
     S["pct_annot"] = np.where(S.cells.fillna(0) > 0,
                               (100 * S.annot_cells / S.cells.replace(0, np.nan)).round(1), 0)
 
+    bgp = Path(args.background)
+    bg_raw = pd.read_csv(bgp, sep="\t") if bgp.exists() else None
+
     # ---- cohort summary
     def joined(x):
         v = sorted({str(i) for i in x.dropna().unique()})
@@ -169,13 +235,18 @@ def main():
     C = (S.groupby("tissue", observed=True)
          .agg(slides=("section", "nunique"),
               patients=("patient", lambda x: x.dropna().nunique()),
-              diseases=("disease", joined),
+              disease_label=("disease", joined),
               cells=("cells", "sum"),
               panel_min=("genes", "min"), panel_max=("genes", "max"),
               with_HE=("H&E", lambda x: int((x == "y").sum())),
               with_regions=("regions", lambda x: int(x.notna().sum())),
               annot_cells=("annot_cells", "sum"))
          .reset_index())
+    if bg_raw is not None:
+        C = C.merge(bg_raw[["tissue", "disease_1line"]], on="tissue", how="left")
+        C["disease"] = C.disease_1line.fillna(C.disease_label)
+    else:
+        C["disease"] = C.disease_label
     C["pct_annot"] = (100 * C.annot_cells / C.cells.replace(0, np.nan)).round(1).fillna(0)
     C["cells"] = C.cells.map(lambda v: f"{int(v):,}" if pd.notna(v) else "-")
     C["annot_cells"] = C.annot_cells.map(lambda v: f"{int(v):,}")
@@ -199,22 +270,20 @@ def main():
 
     # ---- curated background, wrapped so it stays readable in a table cell
     bg = None
-    bgp = Path(args.background)
-    if bgp.exists():
-        bg = pd.read_csv(bgp, sep="\t")
+    if bg_raw is not None:
+        bg = bg_raw.copy()
         seen = set(S.tissue)
         bg["in_corpus"] = np.where(bg.tissue.isin(seen), "yes", "not in corpus")
         for c in ("cohorts", "context", "tls_expectation", "annotation", "reference"):
-            bg[c] = bg[c].fillna("-").map(
-                lambda v: "\n".join(textwrap.wrap(str(v), 58)))
+            bg[c] = bg[c].fillna("-")
         missing = sorted(seen - set(bg.tissue))
         if missing:
             print(f"!! no background written for: {', '.join(missing)}")
     else:
-        print(f"!! {bgp} not found -- background page skipped")
+        print(f"!! {args.background} not found -- background page skipped")
 
     with PdfPages(out.with_suffix(".pdf")) as pdf:
-        page(pdf, C[["tissue", "slides", "patients", "diseases", "cells", "panel_min",
+        page(pdf, C[["tissue", "slides", "patients", "disease", "cells", "panel_min",
                      "panel_max", "with_HE", "with_regions", "annot_cells", "pct_annot"]],
              "Xenium cohorts — what we have",
              note=(f"{len(S)} sections, {int(S.cells.sum()):,} cells. "
@@ -222,19 +291,11 @@ def main():
                    "object we have access to; 'not annotated' is a fact about access, not "
                    "about the data. Panel size matters: sections below ~4,000 genes cannot "
                    "join a shared-gene analysis."),
-             col_w=[.17, .06, .07, .18, .10, .07, .07, .06, .08, .08, .06], fontsize=7.4)
+             col_w=[.13, .05, .06, .32, .08, .06, .06, .05, .06, .07, .06], fontsize=6.8)
         if bg is not None:
-            for i in range(0, len(bg), 4):
-                chunk = bg.iloc[i:i + 4]
-                page(pdf, chunk[["tissue", "cohorts", "context", "tls_expectation",
-                                 "annotation", "reference"]],
-                     f"Cohort background {i + 1}-{min(i + 4, len(bg))} of {len(bg)}",
-                     note=("Hand-written context, not derived from the data. "
-                           "'tls_expectation' is the prior: whether a tertiary lymphoid "
-                           "structure could exist in that tissue at all. A detector firing "
-                           "where the answer is IMPOSSIBLE is a specificity failure, not a "
-                           "finding."),
-                     col_w=[.11, .11, .27, .21, .21, .09], fontsize=6.0)
+            for i in range(0, len(bg), 3):
+                bg_page(pdf, bg.iloc[i:i + 3],
+                        f"Cohort background {i + 1}-{min(i + 3, len(bg))} of {len(bg)}")
 
         P = (S.dropna(subset=["panel"])
              .groupby("panel", observed=True)
