@@ -28,8 +28,8 @@ CANCER = [
      "yes", "0%", "USABLE — the only one"),
     ("hest_IDC", "—", "180", "?", "none, public HEST", "—", "0%",
      "platform unverified (D8)"),
-    ("glioblastoma", "—", "96", "253–470 in 10 sec.", "requested from Marta 08-24",
-     "?", "0%", "blocked: no reply, small panel"),
+    ("glioblastoma", "—", "96", "253–470 in 10 sec.",
+     "exists, held by Omer's group", "?", "0%", "need the contact; small panel drops it anyway"),
     ("hest_LUAD", "—", "46", "?", "none, public HEST", "—", "0%", "platform unverified (D8)"),
     ("adrenocortical_carcinoma", "—", "28", "4,949", "none — Shadi to annotate", "—", "0%",
      "no annotation"),
@@ -43,8 +43,10 @@ OUT_OF_SCOPE = [
      "?", "<b>89%</b>", "the only patient IDs, right disease context"),
     ("skin", "45", "~2.2 / section", "5,000", "<code>lvl5_annotation_new13</code>, 92 levels",
      "<b>80</b> / 910,640", "0%", "T-cell disease — negative control, not a cohort"),
-    ("pancreas", "12 allowed", "—", "?", "cell type + niche, embargoed to 12 samples",
-     "?", "0%", "FETAL — calibration control"),
+    ("pancreas — fetal (Sam)", "12 allowed", "—", "?",
+     "cell type + niche, embargoed to 12 samples", "?", "0%", "FETAL — calibration control"),
+    ("pancreas — T1D (Marta)", "—", "—", "?", "preliminary cell types",
+     "&ldquo;extremely low&rdquo;", "0%", "UNUSABLE — unpublished, cannot be used for SIGMMA"),
     ("lung", "—", "58 / section", "?", "none, no owner", "—", "0%",
      "with liver, 1,748 of 3,432 regions"),
     ("whole_embryo", "10", "14 total", "?", "none, owner unknown", "—", "0%",
@@ -100,25 +102,25 @@ def rows(data):
 
 HTML = """<!doctype html><meta charset="utf-8"><title>State of the data</title>
 <style>
-@page {{ size: A4 landscape; margin: 8mm 9mm; }}
+@page {{ size: A4 landscape; margin: 6mm 8mm; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0 }}
-body {{ font: 8.6pt/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #241B2E;
+body {{ font: 8.2pt/1.24 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #241B2E;
        -webkit-print-color-adjust: exact; print-color-adjust: exact }}
-h1 {{ font: bold 17pt Georgia, serif; color: #6D2E46; letter-spacing: -.2px }}
+h1 {{ font: bold 15.5pt Georgia, serif; color: #6D2E46; letter-spacing: -.2px }}
 .sub {{ font-size: 8.4pt; color: #6E6478; margin-top: 3px }}
-.rule {{ height: 1.6px; background: #6D2E46; margin: 5px 0 8px }}
-.facts {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 9px }}
-.fact {{ border: .8px solid #E0D8DE; border-radius: 4px; padding: 6px 9px }}
-.fact .n {{ font: 600 15pt "SF Mono", Menlo, monospace; color: #B5476A;
+.rule {{ height: 1.4px; background: #6D2E46; margin: 4px 0 6px }}
+.facts {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 7px }}
+.fact {{ border: .8px solid #E0D8DE; border-radius: 4px; padding: 5px 8px }}
+.fact .n {{ font: 600 13.5pt "SF Mono", Menlo, monospace; color: #B5476A;
             font-variant-numeric: tabular-nums }}
 .fact .u {{ font-size: 7.4pt; color: #6E6478; margin-left: 3px }}
 .fact .d {{ font-size: 7.6pt; margin-top: 2px; line-height: 1.32 }}
-h2 {{ font: 600 8pt Georgia, serif; text-transform: uppercase; letter-spacing: .09em;
-      color: #6E6478; margin: 9px 0 3px }}
+h2 {{ font: 600 7.6pt Georgia, serif; text-transform: uppercase; letter-spacing: .09em;
+      color: #6E6478; margin: 7px 0 2px }}
 table {{ border-collapse: collapse; width: 100% }}
 th {{ font-size: 7.1pt; text-transform: uppercase; letter-spacing: .05em; color: #6E6478;
       font-weight: 600; text-align: left; padding: 0 6px 3px; border-bottom: 1.1px solid #A26769 }}
-td {{ padding: 3.1px 6px; border-bottom: .5px solid #EDE7EA; font-variant-numeric: tabular-nums }}
+td {{ padding: 2.3px 6px; border-bottom: .5px solid #EDE7EA; font-variant-numeric: tabular-nums }}
 td.t {{ font-family: "SF Mono", Menlo, monospace; font-size: 7.8pt }}
 td.v {{ font-size: 7.8pt }}
 tr.ok td.v {{ color: #1E6B52; font-weight: 600 }}
@@ -126,14 +128,14 @@ tr.no td.v {{ color: #A82F2F }}
 tr.mid td.v {{ color: #A8621B }}
 code {{ font-family: "SF Mono", Menlo, monospace; font-size: 7.3pt; background: #F4F0F2;
         padding: 0 2px; border-radius: 2px }}
-.cols {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: 9px }}
+.cols {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin-top: 7px }}
 .box {{ border: .8px solid #E0D8DE; border-radius: 4px; padding: 7px 10px }}
 .box.warn {{ border-color: #D9A7A7; background: #FDF6F6 }}
 .box h3 {{ font: bold 8.3pt Georgia, serif; color: #6D2E46; margin-bottom: 3px }}
 .box.warn h3 {{ color: #A82F2F }}
-.box p {{ font-size: 7.7pt; margin-bottom: 2.6px; line-height: 1.36 }}
+.box p {{ font-size: 7.4pt; margin-bottom: 2.2px; line-height: 1.32 }}
 .box p:last-child {{ margin-bottom: 0 }}
-.src {{ font-size: 6.8pt; color: #9B96A0; line-height: 1.34; margin-top: 7px;
+.src {{ font-size: 6.4pt; color: #9B96A0; line-height: 1.34; margin-top: 7px;
         border-top: .8px solid #E0D8DE; padding-top: 4px }}
 .src b {{ color: #6E6478 }}
 </style>
@@ -159,8 +161,9 @@ code {{ font-family: "SF Mono", Menlo, monospace; font-size: 7.3pt; background: 
     <p><b>Label transfer cannot rescue it as things stand.</b> Transfer needs a shared gene
     space; the corpus shares 14 genes until the 37 small-panel sections are dropped, and
     dropping them removes most of CTCL and glioblastoma.</p>
-    <p><b>Skin is a negative control, not a cohort.</b> Atopic dermatitis and psoriasis:
-    ~40,000 T cells, 80 B cells.</p>
+    <p><b>The non-cancer autoimmune tissues cannot carry the B side.</b> Skin (atopic
+    dermatitis, psoriasis): ~40,000 T cells and 80 B cells. T1D pancreas, independently, from
+    its owner: TLS very rare, B cell detection extremely low. Two tissues, same finding.</p>
   </div>
   <div class="box">
     <h3>What it leaves</h3>
