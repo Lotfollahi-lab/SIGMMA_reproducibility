@@ -1,0 +1,235 @@
+"""What slides do we actually have? One table, one PDF.
+
+Answers, per Xenium section and per cohort: which disease, which patient, how many cells,
+how many genes on the panel, whether an H&E and detections exist, and how many of its cells
+carry an expert cell-type label.
+
+Everything is read from metadata only -- obs/var shapes and single obs columns -- so a
+1.8M-cell object costs a few hundred MB, not tens of GB. Safe to run in minutes.
+
+Annotation counts need the donated objects, passed the same way as tls_cells_pca.py:
+  --annot tissue=path:section_col:label_col:cell_id_col        (repeatable)
+A tissue with no --annot is reported as "not annotated", which is a fact about our access,
+not about the data.
+
+  python slide_inventory.py \
+      --annot renal_cell_carcinoma=/nfs/team361/cl35/Mintflow/adata_st.h5ad:batch_renamed:level_3_cell_type:cell_id \
+      --out results/slide_inventory
+"""
+import argparse
+import hashlib
+from pathlib import Path
+
+import h5py
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.backends.backend_pdf import PdfPages
+
+import tls_common as tc
+from q1_separability import corpus_cell_ids, h5_obs
+
+INK, RULE, HEAD, BAND = "#241B2E", "#A26769", "#F2EEF1", "#FAF8F9"
+
+
+def shape_of(spatial_h5):
+    """(n_cells, n_genes, panel_id) without touching X.
+
+    panel_id is a short hash of the sorted gene list, so sections that share an identical
+    panel share an id. Two sections can both have 4,949 genes and still be different
+    panels; the size alone does not tell you whether they are comparable.
+    """
+    try:
+        with h5py.File(spatial_h5, "r") as h:
+            k = h["obs"].attrs.get("_index", "_index")
+            k = k.decode() if isinstance(k, bytes) else k
+            genes = [g.decode() if isinstance(g, bytes) else str(g)
+                     for g in h["var/gene_name"][:]]
+            pid = hashlib.md5("\n".join(sorted(genes)).encode()).hexdigest()[:8]
+            return int(h["obs"][k].shape[0]), len(genes), pid
+    except Exception:
+        return None, None, None
+
+
+def parse_annot(spec):
+    tissue, rest = spec.split("=", 1)
+    parts = rest.split(":")
+    if len(parts) != 4:
+        raise SystemExit(f"--annot needs path:section_col:label_col:cell_id_col, got {rest!r}")
+    return tissue, dict(zip(["path", "section_col", "label_col", "cell_id_col"], parts))
+
+
+def page(pdf, df, title, note="", col_w=None, fontsize=6.6):
+    fig, ax = plt.subplots(figsize=(11.69, 8.27))       # A4 landscape
+    ax.axis("off")
+    ax.text(0, 1.045, title, transform=ax.transAxes, fontsize=13, weight="bold", color=INK)
+    if note:
+        ax.text(0, 1.005, note, transform=ax.transAxes, fontsize=7.4, color="#6E6478",
+                style="italic")
+    t = ax.table(cellText=df.astype(str).values, colLabels=df.columns,
+                 loc="upper center", cellLoc="left",
+                 colWidths=col_w or [1 / len(df.columns)] * len(df.columns))
+    t.auto_set_font_size(False)
+    t.set_fontsize(fontsize)
+    t.scale(1, 1.28)
+    for (r, c), cell in t.get_celld().items():
+        cell.set_edgecolor("#E0D8DE")
+        cell.set_linewidth(0.4)
+        if r == 0:
+            cell.set_facecolor(HEAD)
+            cell.set_text_props(weight="bold", color=INK)
+            cell.set_height(cell.get_height() * 1.25)
+        elif r % 2 == 0:
+            cell.set_facecolor(BAND)
+    pdf.savefig(fig, bbox_inches="tight")
+    plt.close(fig)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--annot", action="append", default=[])
+    p.add_argument("--rows-per-page", type=int, default=26)
+    p.add_argument("--out", default="results/slide_inventory")
+    args = p.parse_args()
+
+    annots = dict(parse_annot(a) for a in args.annot)
+    corpus = tc.load_corpus()
+    print(f"corpus: {len(corpus)} sections")
+
+    # ---- per-section facts
+    rows = []
+    for r in corpus.itertuples():
+        sp = getattr(r, "spatial_h5", None)
+        n_cells, n_genes, pid = (shape_of(sp) if isinstance(sp, str)
+                                 else (None, None, None))
+        pq = tc.resolve("detections", f"{r.sample_name}.parquet")
+        n_reg = None
+        if pq.exists():
+            try:
+                n_reg = len(pd.read_parquet(pq, columns=["tls_id"]))
+            except Exception:
+                n_reg = 0
+        rows.append({
+            "section": r.sample_name,
+            "tissue": r.tissue,
+            "disease": getattr(r, "disease", None),
+            "patient": getattr(r, "patient_id", None),
+            "cells": n_cells,
+            "genes": n_genes,
+            "panel": pid,
+            "H&E": "y" if isinstance(getattr(r, "he_zarr", None), str) else "-",
+            "regions": n_reg,
+        })
+        print(f"  {r.sample_name:32s} {str(n_cells):>9s} cells  {str(n_genes):>6s} genes",
+              flush=True)
+    S = pd.DataFrame(rows)
+
+    # ---- annotated cell counts, per section, for the tissues we have access to
+    S["annot_cells"] = 0
+    S["annot_source"] = "not annotated"
+    for tissue, cfg in annots.items():
+        d_sec = h5_obs(cfg["path"], cfg["section_col"])
+        d_lab = h5_obs(cfg["path"], cfg["label_col"])
+        d_cid = h5_obs(cfg["path"], cfg["cell_id_col"])
+        if d_sec is None or d_lab is None or d_cid is None:
+            print(f"  !! {tissue}: annot columns missing, skipped")
+            continue
+        src = Path(cfg["path"]).name
+        for i, r in S[S.tissue == tissue].iterrows():
+            crow = corpus[corpus["sample_name"] == r.section]
+            if crow.empty or not isinstance(crow.iloc[0].get("spatial_h5"), str):
+                continue
+            m = d_sec == r.section
+            S.at[i, "annot_source"] = src
+            if not m.sum():
+                continue
+            lab = pd.Series(d_lab[m], index=d_cid[m])
+            lab = lab[~lab.index.duplicated()]
+            got = lab.reindex(corpus_cell_ids(crow.iloc[0]["spatial_h5"]))
+            S.at[i, "annot_cells"] = int(got.notna().sum())
+        print(f"  {tissue}: {int(S.loc[S.tissue == tissue, 'annot_cells'].sum()):,} "
+              f"annotated cells")
+
+    S["pct_annot"] = np.where(S.cells.fillna(0) > 0,
+                              (100 * S.annot_cells / S.cells.replace(0, np.nan)).round(1), 0)
+
+    # ---- cohort summary
+    def joined(x):
+        v = sorted({str(i) for i in x.dropna().unique()})
+        return ", ".join(v) if len(v) <= 3 else f"{len(v)} values"
+
+    C = (S.groupby("tissue", observed=True)
+         .agg(slides=("section", "nunique"),
+              patients=("patient", lambda x: x.dropna().nunique()),
+              diseases=("disease", joined),
+              cells=("cells", "sum"),
+              panel_min=("genes", "min"), panel_max=("genes", "max"),
+              with_HE=("H&E", lambda x: int((x == "y").sum())),
+              with_regions=("regions", lambda x: int(x.notna().sum())),
+              annot_cells=("annot_cells", "sum"))
+         .reset_index())
+    C["pct_annot"] = (100 * C.annot_cells / C.cells.replace(0, np.nan)).round(1).fillna(0)
+    C["cells"] = C.cells.map(lambda v: f"{int(v):,}" if pd.notna(v) else "-")
+    C["annot_cells"] = C.annot_cells.map(lambda v: f"{int(v):,}")
+    C = C.sort_values("tissue")
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    S.to_csv(out.with_name(out.name + "_sections.tsv"), sep="\t", index=False)
+    C.to_csv(out.with_name(out.name + "_cohorts.tsv"), sep="\t", index=False)
+
+    # ---- PDF
+    D = S.copy()
+    D["cells"] = D.cells.map(lambda v: f"{int(v):,}" if pd.notna(v) else "-")
+    D["annot_cells"] = D.annot_cells.map(lambda v: f"{int(v):,}")
+    D["regions"] = D.regions.map(lambda v: "-" if pd.isna(v) else str(int(v)))
+    D["patient"] = D.patient.fillna("-")
+    D["disease"] = D.disease.fillna("-")
+    D["panel"] = D.panel.fillna("-")
+    D = D[["section", "tissue", "disease", "patient", "cells", "genes", "panel", "H&E",
+           "regions", "annot_cells", "pct_annot"]].sort_values(["tissue", "section"])
+
+    with PdfPages(out.with_suffix(".pdf")) as pdf:
+        page(pdf, C[["tissue", "slides", "patients", "diseases", "cells", "panel_min",
+                     "panel_max", "with_HE", "with_regions", "annot_cells", "pct_annot"]],
+             "Xenium cohorts — what we have",
+             note=(f"{len(S)} sections, {int(S.cells.sum()):,} cells. "
+                   "'annot_cells' counts cells carrying an expert cell-type label from an "
+                   "object we have access to; 'not annotated' is a fact about access, not "
+                   "about the data. Panel size matters: sections below ~4,000 genes cannot "
+                   "join a shared-gene analysis."),
+             col_w=[.17, .06, .07, .18, .10, .07, .07, .06, .08, .08, .06], fontsize=7.4)
+        P = (S.dropna(subset=["panel"])
+             .groupby("panel", observed=True)
+             .agg(genes=("genes", "max"), sections=("section", "nunique"),
+                  tissues=("tissue", lambda x: ", ".join(sorted(set(x)))),
+                  cells=("cells", "sum"))
+             .reset_index().sort_values("sections", ascending=False))
+        P["cells"] = P.cells.map(lambda v: f"{int(v):,}" if pd.notna(v) else "-")
+        P["usable"] = np.where(P.genes >= 4000, "yes", "NO - too small")
+        page(pdf, P[["panel", "genes", "sections", "cells", "usable", "tissues"]],
+             "Gene panels in the corpus",
+             note=("Sections sharing an identical gene list share a panel id. Size alone is "
+                   "not enough: two sections can both have ~4,900 genes and still be "
+                   "different panels, so only sections with the SAME id are directly "
+                   "comparable gene by gene. 'usable' marks panels large enough to join a "
+                   "shared-gene analysis."),
+             col_w=[.10, .07, .09, .12, .12, .50], fontsize=7.2)
+
+        n = args.rows_per_page
+        for i in range(0, len(D), n):
+            chunk = D.iloc[i:i + n]
+            page(pdf, chunk,
+                 f"Sections {i + 1}–{min(i + n, len(D))} of {len(D)}",
+                 note="cells = all cells on the section · regions = detected by "
+                      "detect_tls_section.py · annot_cells = cells with an expert label",
+                 col_w=[.21, .12, .12, .08, .08, .05, .07, .04, .06, .08, .06])
+    print(f"\nwrote {out.with_suffix('.pdf')}")
+    print(f"wrote {out.name}_sections.tsv and {out.name}_cohorts.tsv")
+    print("\n" + C.to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
