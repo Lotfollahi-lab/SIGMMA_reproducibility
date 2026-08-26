@@ -34,6 +34,13 @@ import pandas as pd
 import scanpy as sc
 
 # Broad types only. States (CD4 vs CD8 vs Treg) are step 2, inside each type.
+#
+# PROVENANCE, stated plainly. These are canonical markers, curated here, consistent with the
+# immune taxonomy of Dominguez Conde et al., Science 2022 (CellTypist; 16 tissues, ~360k
+# cells, 45 immune types). They are NOT transcribed from that paper's supplementary tables.
+# To actually use CellTypist, run the package with its pretrained model -- a separate and
+# better step than a hand-curated list. Workflow follows Heumos et al., Nat Rev Genet 2023.
+#
 # Panel gaps that matter here: no PTPRC, no JCHAIN, no immunoglobulin genes at all.
 MARKERS = {
     "T cell":        ["CD3D", "CD3E", "CD2", "TRBC2", "IL7R", "CD8A", "CD4"],
@@ -89,16 +96,33 @@ def embed(A, harmony, res, seed, n_pcs):
 
 
 def score_markers(A):
-    present, missing = {}, {}
+    """Plain mean over each set's genes, per cell. NOT sc.tl.score_genes.
+
+    score_genes subtracts a control set sampled from the same abundance bins. That is wrong
+    twice over here. First, on a targeted panel the control is other cell-type markers, so
+    the subtraction removes real signal -- measured on this corpus at 0.771 AUROC for plain
+    mean against 0.565 for score_genes (D19). Second, X in tls_cells.h5ad is already z-scored
+    per gene, so the background it tries to remove is gone already.
+
+    Sets with no genes on the panel are kept as NaN and announced, never dropped: a set that
+    silently disappears takes its cells with it, and they are absorbed into whichever other
+    set happens to score highest. NK cells landing in the T-cell clusters is exactly that.
+    """
+    present = {}
     for name, genes in MARKERS.items():
         have = [g for g in genes if g in A.var_names]
+        present[name] = have
+        miss = [g for g in genes if g not in A.var_names]
         if have:
-            sc.tl.score_genes(A, have, score_name=f"score_{name}", random_state=0)
-            present[name] = have
-        missing[name] = [g for g in genes if g not in A.var_names]
-    for name, miss in missing.items():
-        if miss:
-            print(f"  {name}: missing from panel -> {', '.join(miss)}")
+            A.obs[f"score_{name}"] = np.asarray(A[:, have].X.mean(axis=1)).ravel()
+            if miss:
+                print(f"  {name:14s} {len(have)}/{len(genes)} genes"
+                      f"   missing: {', '.join(miss)}")
+        else:
+            A.obs[f"score_{name}"] = np.nan
+            print(f"  !! {name}: NO genes of this set are on the panel. Cells of this type "
+                  f"will be absorbed into whichever set scores highest. Missing: "
+                  f"{', '.join(miss)}")
     return present
 
 
@@ -142,12 +166,17 @@ def main():
     present = score_markers(A)
 
     # cluster x marker-score table: this is what you read to name the clusters
-    cols = [f"score_{k}" for k in present]
+    cols = [f"score_{k}" for k in MARKERS]      # ALL sets, empty ones included as NaN
     mean = A.obs.groupby("cluster", observed=True)[cols].mean()
     mean.columns = [c.replace("score_", "") for c in mean.columns]
     size = A.obs.cluster.value_counts().rename("cells")
     tbl = mean.join(size)
     tbl["best_marker_set"] = mean.idxmax(axis=1)
+    dead = [k for k, v in present.items() if not v]
+    if dead:
+        print(f"\nSETS WITH NO GENES ON THIS PANEL: {', '.join(dead)} -- shown as NaN above. "
+              f"Those cell types cannot be called, and their cells are somewhere in the other "
+              f"clusters.")
     tbl.to_csv(out.with_name(out.name + "_marker_scores.tsv"), sep="\t")
     print("\ncluster x marker score (higher = more like that type):")
     print(tbl.round(2).to_string())
