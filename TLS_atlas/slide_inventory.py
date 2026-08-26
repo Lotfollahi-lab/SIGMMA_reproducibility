@@ -54,6 +54,15 @@ def shape_of(spatial_h5):
         return None, None, None
 
 
+def labelled_in_file(path, label_col):
+    """How many cells in one h5ad carry a non-null label. Reads that column only."""
+    v = h5_obs(path, label_col)
+    if v is None:
+        return None
+    return int(pd.notna(pd.Series(v)).sum() -
+               pd.Series(v).isin(["", "nan", "NaN", "None"]).sum())
+
+
 def parse_annot(spec):
     tissue, rest = spec.split("=", 1)
     parts = rest.split(":")
@@ -200,6 +209,32 @@ def main():
     S["annot_matched"] = "-"
     S["annot_source"] = "not annotated"
     for tissue, cfg in annots.items():
+        # Some groups ship ONE FILE PER SECTION rather than one combined object (GBM does).
+        # Then the section name is the file stem and section_col is irrelevant.
+        ap = Path(cfg["path"])
+        if ap.is_dir():
+            files = [f for f in sorted(ap.glob("*.h5ad"))
+                     if "_with_visium_niches" not in f.name]
+            print(f"  {tissue}: directory with {len(files)} h5ad "
+                  f"(excluding _with_visium_niches)")
+            hit = 0
+            for f in files:
+                n = labelled_in_file(f, cfg["label_col"])
+                if n is None:
+                    print(f"     !! {f.name}: no `{cfg['label_col']}` in obs")
+                    continue
+                m = S.section == f.stem
+                if not m.any():
+                    print(f"     !! {f.stem} has no matching section in our corpus")
+                    continue
+                S.loc[m, "annot_cells"] = n
+                S.loc[m, "annot_source"] = ap.name + "/*.h5ad"
+                S.loc[m, "annot_matched"] = "y"
+                hit += 1
+            print(f"  {tissue}: {int(S.loc[S.tissue == tissue, 'annot_cells'].sum()):,} "
+                  f"annotated cells over {hit} of {(S.tissue == tissue).sum()} sections")
+            continue
+
         d_sec = h5_obs(cfg["path"], cfg["section_col"])
         d_lab = h5_obs(cfg["path"], cfg["label_col"])
         d_cid = h5_obs(cfg["path"], cfg["cell_id_col"])
