@@ -1,0 +1,196 @@
+"""Broad cell types, one tissue at a time. Machine proposes clusters, you name them.
+
+D28 step 1. Clustering is done PER TISSUE on purpose: in the joint space the biggest
+differences are between organs, so joint clusters come out as "kidney cells" vs "CTCL cells"
+rather than "T cells" vs "B cells". Sections within a tissue ARE batches and are corrected;
+tissue is never corrected, because that is the variable the project is about (D15).
+
+Two modes, and the manual step sits between them.
+
+  propose:  cluster, plot, score markers, and write a cluster -> name TEMPLATE you fill in
+  apply:    read the filled template back and write the labels into the h5ad
+
+  python annotate_broad.py propose --tissue renal_cell_carcinoma \
+      --h5ad results/tls_cells.h5ad --out results/broad_rcc
+  # edit results/broad_rcc_names.tsv, then
+  python annotate_broad.py apply --tissue renal_cell_carcinoma \
+      --h5ad results/tls_cells.h5ad --names results/broad_rcc_names.tsv \
+      --out results/broad_rcc
+
+Where a tissue already has expert labels (ccRCC), `propose` prints a cluster x expert-label
+crosstab so you can check your naming against theirs instead of guessing. Do that tissue
+first: it is the only way to know the recipe works before applying it where nothing can be
+checked.
+"""
+import argparse
+from pathlib import Path
+
+import anndata as ad
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import scanpy as sc
+
+# Broad types only. States (CD4 vs CD8 vs Treg) are step 2, inside each type.
+# Panel gaps that matter here: no PTPRC, no JCHAIN, no immunoglobulin genes at all.
+MARKERS = {
+    "T cell":        ["CD3D", "CD3E", "CD2", "TRBC2", "IL7R", "CD8A", "CD4"],
+    "B cell":        ["MS4A1", "CD79A", "CD79B", "CD19", "BANK1", "CR2"],
+    "Plasma cell":   ["MZB1", "XBP1", "SDC1", "DERL3"],
+    "NK":            ["NKG7", "GNLY", "KLRD1", "KLRF1"],
+    "Myeloid":       ["CD68", "CD14", "LYZ", "C1QA", "C1QB", "ITGAX", "CSF1R"],
+    "DC":            ["CLEC9A", "CD1C", "LAMP3", "CCR7"],
+    "Mast":          ["TPSAB1", "CPA3", "KIT"],
+    "Endothelial":   ["PECAM1", "VWF", "CDH5", "CLDN5"],
+    "Fibroblast":    ["COL1A1", "COL1A2", "DCN", "LUM", "PDGFRB"],
+    "Smooth muscle": ["ACTA2", "MYH11", "RGS5", "TAGLN"],
+    "Epithelial":    ["EPCAM", "KRT8", "KRT18", "KRT19", "CDH1"],
+    "Proliferating": ["MKI67", "TOP2A", "PCNA"],
+}
+
+
+def load(h5ad, tissue):
+    A = ad.read_h5ad(h5ad)
+    A = A[A.obs.tissue == tissue].copy()
+    if A.n_obs == 0:
+        raise SystemExit(f"no cells for tissue {tissue!r} in {h5ad}")
+    print(f"{A.n_obs:,} cells x {A.n_vars:,} genes, "
+          f"{A.obs.section.nunique()} sections")
+    return A
+
+
+def embed(A, harmony, res, seed, n_pcs):
+    # X in tls_cells.h5ad has already been scaled; scaling twice would be wrong.
+    sc.tl.pca(A, n_comps=min(n_pcs, A.n_vars - 1, A.n_obs - 1), random_state=seed)
+    rep = "X_pca"
+    if harmony and A.obs.section.nunique() > 1:
+        # sections within a tissue are batches. tissue itself is NEVER corrected (D15).
+        sc.external.pp.harmony_integrate(A, "section", basis="X_pca",
+                                         adjusted_basis="X_pca_harmony")
+        rep = "X_pca_harmony"
+        print("harmony over section (within tissue only)")
+    sc.pp.neighbors(A, use_rep=rep, n_neighbors=15, random_state=seed)
+    sc.tl.leiden(A, resolution=res, key_added="cluster", random_state=seed)
+    sc.tl.umap(A, random_state=seed)
+    print(f"{A.obs.cluster.nunique()} clusters at resolution {res}")
+    return A
+
+
+def score_markers(A):
+    present, missing = {}, {}
+    for name, genes in MARKERS.items():
+        have = [g for g in genes if g in A.var_names]
+        if have:
+            sc.tl.score_genes(A, have, score_name=f"score_{name}", random_state=0)
+            present[name] = have
+        missing[name] = [g for g in genes if g not in A.var_names]
+    for name, miss in missing.items():
+        if miss:
+            print(f"  {name}: missing from panel -> {', '.join(miss)}")
+    return present
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("mode", choices=["propose", "apply"])
+    p.add_argument("--h5ad", required=True)
+    p.add_argument("--tissue", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--names", help="filled template, for apply")
+    p.add_argument("--resolution", type=float, default=0.5,
+                   help="leiden resolution. Broad types want it LOW; 0.5 is a start. "
+                        "Too high and you split T cells into six clusters you then have to "
+                        "merge by hand.")
+    p.add_argument("--n-pcs", type=int, default=30)
+    p.add_argument("--no-harmony", action="store_true")
+    p.add_argument("--seed", type=int, default=0)
+    args = p.parse_args()
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    A = load(args.h5ad, args.tissue)
+
+    if args.mode == "apply":
+        names = pd.read_csv(args.names, sep="\t", dtype=str).set_index("cluster")["name"]
+        blank = names[names.isna() | (names.str.strip() == "")]
+        if len(blank):
+            raise SystemExit(f"{len(blank)} clusters still unnamed in {args.names}: "
+                             f"{', '.join(blank.index)}")
+        clus = pd.read_csv(out.with_name(out.name + "_clusters.tsv"), sep="\t",
+                           dtype=str).set_index("cell")["cluster"]
+        A.obs["broad_type"] = clus.reindex(A.obs_names).map(names).values
+        n = A.obs.broad_type.notna().sum()
+        print(f"labelled {n:,} of {A.n_obs:,} cells")
+        print(A.obs.broad_type.value_counts().to_string())
+        A.write_h5ad(out.with_name(out.name + "_labelled.h5ad"))
+        print(f"wrote {out.name}_labelled.h5ad")
+        return
+
+    A = embed(A, not args.no_harmony, args.resolution, args.seed, args.n_pcs)
+    present = score_markers(A)
+
+    # cluster x marker-score table: this is what you read to name the clusters
+    cols = [f"score_{k}" for k in present]
+    mean = A.obs.groupby("cluster", observed=True)[cols].mean()
+    mean.columns = [c.replace("score_", "") for c in mean.columns]
+    size = A.obs.cluster.value_counts().rename("cells")
+    tbl = mean.join(size)
+    tbl["best_marker_set"] = mean.idxmax(axis=1)
+    tbl.to_csv(out.with_name(out.name + "_marker_scores.tsv"), sep="\t")
+    print("\ncluster x marker score (higher = more like that type):")
+    print(tbl.round(2).to_string())
+
+    # the template you fill in. best_marker_set is a SUGGESTION, not an answer.
+    tmpl = pd.DataFrame({"cluster": tbl.index, "cells": tbl["cells"].values,
+                         "suggested": tbl["best_marker_set"].values, "name": ""})
+    tmpl.to_csv(out.with_name(out.name + "_names.tsv"), sep="\t", index=False)
+    A.obs[["cluster"]].rename_axis("cell").to_csv(
+        out.with_name(out.name + "_clusters.tsv"), sep="\t")
+
+    # against expert labels where they exist -- the only real check
+    if (A.obs.cell_type != "not annotated (no reference for this tissue)").any():
+        ct = pd.crosstab(A.obs.cluster, A.obs.cell_type)
+        ct = ct.loc[:, ct.sum() > 0]
+        ct.to_csv(out.with_name(out.name + "_vs_expert.tsv"), sep="\t")
+        frac = ct.div(ct.sum(1), axis=0)
+        print("\ncluster vs EXPERT label (top match per cluster):")
+        print(pd.DataFrame({"top_expert": frac.idxmax(1),
+                            "fraction": frac.max(1).round(2),
+                            "cells": ct.sum(1)}).to_string())
+
+    # top differential genes per cluster, for the clusters markers cannot settle
+    sc.tl.rank_genes_groups(A, "cluster", method="wilcoxon")
+    top = pd.DataFrame({c: [g for g in A.uns["rank_genes_groups"]["names"][c][:15]]
+                        for c in A.obs.cluster.cat.categories})
+    top.to_csv(out.with_name(out.name + "_top_genes.tsv"), sep="\t", index=False)
+
+    for colour in ["cluster"] + ([ "cell_type"] if "cell_type" in A.obs else []):
+        fig, ax = plt.subplots(figsize=(8.5, 8.5))
+        U = A.obsm["X_umap"]
+        cats = A.obs[colour].value_counts()
+        cats = cats[cats > 0]
+        cmap = [c for nm in ("tab20", "tab20b", "tab20c")
+                for c in [plt.get_cmap(nm)(i) for i in range(20)]]
+        for c, (t, n) in zip(cmap, cats.items()):
+            m = (A.obs[colour] == t).values
+            ax.scatter(U[m, 0], U[m, 1], s=2, c=[c], alpha=0.4, linewidths=0,
+                       rasterized=True, label=f"{t} ({n:,})")
+        leg = ax.legend(frameon=False, fontsize=6.5, markerscale=5, loc="center left",
+                        bbox_to_anchor=(1.01, 0.5), ncol=1 if len(cats) < 30 else 2)
+        for h in leg.legend_handles:
+            h.set_alpha(1.0)
+        ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f"{args.tissue} — {colour}", fontsize=11)
+        fig.savefig(out.with_name(f"{out.name}_umap_{colour}.png"), dpi=200,
+                    bbox_inches="tight")
+        plt.close(fig)
+
+    print(f"\nwrote {out.name}_names.tsv  <- FILL IN THE `name` COLUMN, then run apply")
+    print(f"also: _marker_scores.tsv, _top_genes.tsv, _clusters.tsv, _umap_*.png"
+          + (", _vs_expert.tsv" if (A.obs.cell_type != 'not annotated (no reference for this tissue)').any() else ""))
+
+
+if __name__ == "__main__":
+    main()
