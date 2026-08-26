@@ -67,10 +67,20 @@ def embed(A, harmony, res, seed, n_pcs):
     rep = "X_pca"
     if harmony and A.obs.section.nunique() > 1:
         # sections within a tissue are batches. tissue itself is NEVER corrected (D15).
-        sc.external.pp.harmony_integrate(A, "section", basis="X_pca",
-                                         adjusted_basis="X_pca_harmony")
+        # harmonypy is called directly: scanpy's harmony_integrate wrapper writes the
+        # result back with the wrong orientation against the installed harmonypy, and
+        # fails with "Value had shape (30,)" (measured 2026-08-26). The correction itself
+        # is fine, only the hand-off is broken.
+        import harmonypy
+        ho = harmonypy.run_harmony(A.obsm["X_pca"], A.obs, ["section"])
+        Z = np.asarray(ho.Z_corr)
+        if Z.shape[0] != A.n_obs:
+            Z = Z.T
+        if Z.shape[0] != A.n_obs:
+            raise SystemExit(f"harmony returned {Z.shape}, expected {A.n_obs} rows")
+        A.obsm["X_pca_harmony"] = np.ascontiguousarray(Z, dtype=np.float32)
         rep = "X_pca_harmony"
-        print("harmony over section (within tissue only)")
+        print(f"harmony over section (within tissue only): {Z.shape}")
     sc.pp.neighbors(A, use_rep=rep, n_neighbors=15, random_state=seed)
     sc.tl.leiden(A, resolution=res, key_added="cluster", random_state=seed)
     sc.tl.umap(A, random_state=seed)
