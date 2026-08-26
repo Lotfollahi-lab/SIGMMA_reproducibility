@@ -174,6 +174,16 @@ def main():
               f"-- included, with cells/genes unavailable")
         corpus = pd.concat([corpus, pd.DataFrame(extra)], ignore_index=True)
     print(f"reporting {len(corpus)} sections, {corpus.tissue.nunique()} tissues")
+    no_path = corpus.spatial_h5.isna().sum()
+    if no_path:
+        print(f"{no_path} sections have NO spatial_h5 path, so their cell and gene counts "
+              f"cannot be read at all -- reported as '-', never as 0. Affected tissues: "
+              f"{', '.join(sorted(corpus.loc[corpus.spatial_h5.isna(), 'tissue'].unique()))}")
+    unk = (corpus.tissue == "unknown").sum()
+    if unk:
+        print(f"!! {unk} sections have tissue='unknown': their detections parquet carried no "
+              f"tissue column. Example: "
+              f"{list(corpus.loc[corpus.tissue == 'unknown', 'sample_name'][:3])}")
 
     # ---- per-section facts
     rows = []
@@ -292,8 +302,13 @@ def main():
     else:
         C["disease"] = C.disease_label
     C["pct_annot"] = (100 * C.annot_cells / C.cells.replace(0, np.nan)).round(1).fillna(0)
-    C["cells"] = C.cells.map(lambda v: f"{int(v):,}" if pd.notna(v) else "-")
-    C["annot_cells"] = C.annot_cells.map(lambda v: f"{int(v):,}")
+    C["cells"] = C.cells.map(lambda v: f"{int(v):,}" if pd.notna(v) and v > 0 else "-")
+    for c in ("panel_min", "panel_max"):
+        C[c] = C[c].map(lambda v: "-" if pd.isna(v) or v == 0 else str(int(v)))
+    C["patients"] = C.patients.map(lambda v: "-" if not v else str(int(v)))
+    C = C.drop(columns=[c for c in ("disease_label", "disease_1line") if c in C])
+    C["annot_cells"] = C.annot_cells.map(lambda v: f"{int(v):,}" if v else "-")
+    C["pct_annot"] = C.pct_annot.map(lambda v: f"{v:.1f}" if v else "-")
     C = C.sort_values("tissue")
 
     out = Path(args.out)
