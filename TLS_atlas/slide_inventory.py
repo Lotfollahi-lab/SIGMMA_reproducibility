@@ -279,6 +279,15 @@ def main():
         # not in corpus_sections.csv at all, so they scored 0 however good the annotation.
         lab_ok = pd.notna(pd.Series(d_lab))
         per_sec = pd.Series(d_sec)[lab_ok.values].value_counts()
+        # Some ids are two sections scanned together, joined by "_"
+        # (BK22-...-A2_BK22-...-B2). Their cells cannot be split between the two, so they
+        # are reported separately rather than credited to either.
+        merged = {k: v for k, v in per_sec.items() if "_" in str(k)}
+        if merged:
+            print(f"  {tissue}: {len(merged)} merged ids hold "
+                  f"{sum(merged.values()):,} labelled cells and are NOT attributed to a "
+                  f"section - e.g. {list(merged)[0]}")
+            per_sec = per_sec[[k for k in per_sec.index if "_" not in str(k)]]
         hit = 0
         for i, r in S[S.tissue == tissue].iterrows():
             S.at[i, "annot_source"] = src
