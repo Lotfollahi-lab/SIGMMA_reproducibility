@@ -244,6 +244,37 @@ def main():
                             "fraction": frac.max(1).round(2),
                             "cells": ct.sum(1)}).to_string())
 
+    # ---- how far does the expert check actually reach?
+    # The annotation covers only some SECTIONS, so the cells it can check are not a random
+    # sample. A cluster whose cells sit mostly in unannotated sections was never validated,
+    # however convincing its marker score looks.
+    if (A.obs.cell_type != NO_ANNOT).any():
+        by_sec = A.obs.groupby("section", observed=True)["cell_type"].apply(
+            lambda v: (v != NO_ANNOT).any())
+        A.obs["in_annot_section"] = A.obs.section.map(by_sec).values
+        reach = A.obs.groupby("cluster", observed=True).agg(
+            cells=("cluster", "size"),
+            pct_in_annot_sections=("in_annot_section", lambda v: round(100 * v.mean(), 1)),
+            pct_cells_labelled=("cell_type", lambda v: round(100 * (v != NO_ANNOT).mean(), 1)))
+        a = A.obs[A.obs.in_annot_section].cluster.value_counts(normalize=True).mul(100)
+        u = A.obs[~A.obs.in_annot_section].cluster.value_counts(normalize=True).mul(100)
+        reach["share_annot_sections"] = a.reindex(reach.index).round(1)
+        reach["share_unannot_sections"] = u.reindex(reach.index).round(1)
+        reach["drift"] = (reach.share_unannot_sections - reach.share_annot_sections).round(1)
+        reach.to_csv(out.with_name(out.name + "_validation_reach.tsv"), sep="\t")
+        print(f"\nEXPERT CHECK REACHES {int(by_sec.sum())} of {A.obs.section.nunique()} "
+              f"sections, {100*(A.obs.cell_type != NO_ANNOT).mean():.1f}% of cells")
+        print(reach.to_string())
+        thin = reach[reach.pct_cells_labelled < 15]
+        if len(thin):
+            print(f"!! cluster(s) {', '.join(map(str, thin.index))} have under 15% of their "
+                  f"cells labelled -- their names rest on the markers alone")
+        drift = reach[reach.drift.abs() > 5]
+        if len(drift):
+            print(f"!! cluster(s) {', '.join(map(str, drift.index))} take a very different "
+                  f"share of the annotated vs unannotated sections -- the check does not "
+                  f"transfer to those slides")
+
     # top differential genes per cluster, for the clusters markers cannot settle
     sc.tl.rank_genes_groups(A, "cluster", method="wilcoxon")
     top = pd.DataFrame({c: [g for g in A.uns["rank_genes_groups"]["names"][c][:15]]
