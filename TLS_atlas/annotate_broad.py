@@ -154,12 +154,53 @@ def main():
                              f"{', '.join(blank.index)}")
         clus = pd.read_csv(out.with_name(out.name + "_clusters.tsv"), sep="\t",
                            dtype=str).set_index("cell")["cluster"]
-        A.obs["broad_type"] = clus.reindex(A.obs_names).map(names).values
+        tab = pd.read_csv(out.with_name(out.name + "_clusters.tsv"), sep="\t",
+                          dtype={"cell": str, "cluster": str}).set_index("cell")
+        A.obs["cluster"] = tab["cluster"].reindex(A.obs_names).values
+        A.obs["broad_type"] = A.obs["cluster"].map(names).values
         n = A.obs.broad_type.notna().sum()
-        print(f"labelled {n:,} of {A.n_obs:,} cells")
+        print(f"labelled {n:,} of {A.n_obs:,} cells\n")
         print(A.obs.broad_type.value_counts().to_string())
+        lym = ["B cell", "Plasma cell", "T cell", "T cell proliferating"]
+        got = A.obs.broad_type.isin(lym)
+        print(f"\nlymphoid: {got.sum():,} cells, {100*got.mean():.1f}% of the tissue")
         A.write_h5ad(out.with_name(out.name + "_labelled.h5ad"))
         print(f"wrote {out.name}_labelled.h5ad")
+
+        # the plots coloured by OUR names, which nothing produced until now
+        cmapl = [c for nm in ("tab20", "tab20b", "tab20c")
+                 for c in [plt.get_cmap(nm)(i) for i in range(20)]]
+        order = A.obs.broad_type.value_counts()
+        order = order[order > 0]
+
+        def draw(xs, ys, fname, title, invert=False, mask=None):
+            fig, ax = plt.subplots(figsize=(8.5, 8.5))
+            for c, (t, cnt) in zip(cmapl, order.items()):
+                k = (A.obs.broad_type == t).values
+                if mask is not None:
+                    k &= mask
+                if k.sum():
+                    ax.scatter(xs[k], ys[k], s=3, c=[c], alpha=.45, linewidths=0,
+                               rasterized=True, label=f"{t} ({k.sum():,})")
+            leg = ax.legend(frameon=False, fontsize=8, markerscale=4, loc="center left",
+                            bbox_to_anchor=(1.01, 0.5))
+            for h in leg.legend_handles:
+                h.set_alpha(1.0)
+            if invert:
+                ax.invert_yaxis(); ax.set_aspect("equal")
+            ax.set_xticks([]); ax.set_yticks([]); ax.set_title(title, fontsize=11)
+            fig.savefig(out.with_name(out.name + fname), dpi=200, bbox_inches="tight")
+            plt.close(fig)
+            print(f"wrote {out.name}{fname}")
+
+        u1 = tab["umap1"].reindex(A.obs_names).to_numpy()
+        u2 = tab["umap2"].reindex(A.obs_names).to_numpy()
+        draw(u1, u2, "_labelled_umap.png", f"{args.tissue} — our broad types")
+        if {"x", "y"}.issubset(A.obs.columns):
+            sec = A.obs.section.value_counts().index[0]
+            m = (A.obs.section == sec).values
+            draw(A.obs.x.to_numpy(), A.obs.y.to_numpy(), "_labelled_spatial.png",
+                 f"{sec} — our broad types, in real space", invert=True, mask=m)
         return
 
     A = embed(A, not args.no_harmony, args.resolution, args.seed, args.n_pcs)
@@ -185,8 +226,12 @@ def main():
     tmpl = pd.DataFrame({"cluster": tbl.index, "cells": tbl["cells"].values,
                          "suggested": tbl["best_marker_set"].values, "name": ""})
     tmpl.to_csv(out.with_name(out.name + "_names.tsv"), sep="\t", index=False)
-    A.obs[["cluster"]].rename_axis("cell").to_csv(
-        out.with_name(out.name + "_clusters.tsv"), sep="\t")
+    keep = A.obs[["cluster", "section"]].copy()
+    keep["umap1"], keep["umap2"] = A.obsm["X_umap"][:, 0], A.obsm["X_umap"][:, 1]
+    for c in ("x", "y"):
+        if c in A.obs:
+            keep[c] = A.obs[c].values
+    keep.rename_axis("cell").to_csv(out.with_name(out.name + "_clusters.tsv"), sep="\t")
 
     # against expert labels where they exist -- the only real check
     if (A.obs.cell_type != "not annotated (no reference for this tissue)").any():
