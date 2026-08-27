@@ -216,7 +216,12 @@ def main():
         n_reg = None
         if pq.exists():
             try:
-                n_reg = len(pd.read_parquet(pq, columns=["tls_id"]))
+                d = pd.read_parquet(pq)
+                # An empty detections parquet has NO columns at all, because
+                # detect_tls_section.py builds it from an empty row list. That is a
+                # RESULT - the detector found no region above the 10,000 um^2 floor -
+                # not a broken or missing file.
+                n_reg = 0 if len(d) == 0 else len(d)
             except Exception:
                 n_reg = 0
         rows.append({
@@ -323,7 +328,8 @@ def main():
               cells=("cells", "sum"),
               panel_min=("genes", "min"), panel_max=("genes", "max"),
               with_HE=("H&E", lambda x: int((x == "y").sum())),
-              with_regions=("regions", lambda x: int(x.notna().sum())),
+              with_regions=("regions", lambda x: int((x.fillna(-1) > 0).sum())),
+              zero_regions=("regions", lambda x: int((x == 0).sum())),
               annot_cells=("annot_cells", "sum"))
          .reset_index())
     if bg_raw is not None:
@@ -373,7 +379,8 @@ def main():
 
     with PdfPages(out.with_suffix(".pdf")) as pdf:
         page(pdf, C[["tissue", "slides", "patients", "disease", "cells", "panel_min",
-                     "panel_max", "with_HE", "with_regions", "annot_cells", "pct_annot"]],
+                     "panel_max", "with_regions", "zero_regions", "annot_cells",
+                     "pct_annot"]],
              "Xenium cohorts — what we have",
              note=(f"{len(S)} sections, {int(S.cells.sum()):,} cells. "
                    "'annot_cells' counts cells carrying an expert cell-type label from an "
