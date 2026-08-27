@@ -25,6 +25,24 @@ and it looks resolved. (Confirm the actual gene overlap, not just the count.)
 - **B compartment is essentially absent:** `Bcell` **80 cells**, `Plasma cell` 851 — 0.1% of
   the object. Skin cannot contribute to B cell states, and becomes a negative control for
   the WP4 caller alongside whole_embryo. This is Carlo's biological point, measured.
+- **The 80 is column-dependent — quote it with the column** (checked 2026-08-27 across all
+  147 obs columns in `results/inspect_skin.md`):
+
+  | columns | B count |
+  |---|---|
+  | 14 cols — `lvl5_annotation` + family, `Annotation`, `lvl2/3/4_annotation` | **80** |
+  | `lvl1_annotation` (61 levels) | 74 |
+  | 10 cols — `broad_celltypes_new`, `veryfine_celltypes*`, `mod_`, `fine_` | **no B category**; merged `Plasma cell/Bcell` = **568** |
+
+  The two families do not reconcile: lvl5 gives B 80 + Plasma 851 = **931** (0.102%), the
+  merged column gives **568** (0.062%) — a 363-cell gap, 64% of the smaller. So the columns
+  disagree about the size of the whole B/plasma compartment, not just its labelling. Which
+  column is final is still open with Lloyd Steele (asked 2026-08-25).
+
+  **The conclusion is robust to that ambiguity, which is why it was safe to build on:** the
+  most generous column still gives 568 in 910,640 = **0.06%**. Skin is a negative control
+  under every available column. Say "80 under `lvl5_annotation`; at most 568 under any
+  column; ~0.1% either way" rather than a bare "80".
 - T compartment is rich: T 35,067 · Th 9,606 · Treg 9,440 · TRM_IL13+ 2,773 · T_Prolif 1,485 ·
   Tc 1,018 · Tnaive2 754 · TRM_IL17+ 512 · Treg_LRRC32+ 433 · Tnaive1 245 · T_γδ 129 ·
   ILC1/2/3 · NK 42.
