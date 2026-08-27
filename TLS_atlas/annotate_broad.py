@@ -226,6 +226,67 @@ def main():
                     bbox_inches="tight")
         plt.close(fig)
 
+    # ---- marker score heatmap: the naming table as a picture
+    import matplotlib.colors as mcolors
+    M = mean.reindex(sorted(mean.index, key=int))
+    fig, ax = plt.subplots(figsize=(0.62 * M.shape[1] + 3.2, 0.34 * M.shape[0] + 1.8))
+    lim = float(np.nanmax(np.abs(M.to_numpy())))
+    im = ax.imshow(M.to_numpy(), cmap="RdBu_r",
+                   norm=mcolors.TwoSlopeNorm(0, -lim, lim), aspect="auto")
+    ax.set_xticks(range(M.shape[1])); ax.set_xticklabels(M.columns, rotation=40, ha="right",
+                                                        fontsize=8)
+    ax.set_yticks(range(M.shape[0]))
+    ax.set_yticklabels([f"{c}  (n={size[c]:,})" for c in M.index], fontsize=8)
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            v = M.iat[i, j]
+            if not np.isnan(v) and abs(v) > lim * 0.28:
+                ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=6.5,
+                        color="white" if abs(v) > lim * 0.6 else "black")
+    fig.colorbar(im, ax=ax, shrink=.6, label="mean marker score")
+    ax.set_title(f"{args.tissue} — cluster x marker set  (grey = no genes on panel)",
+                 fontsize=10)
+    fig.tight_layout()
+    fig.savefig(out.with_name(out.name + "_markers.png"), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+    # ---- is any cluster just one slide? per-section share, the check that replaces
+    # clustering section by section. A cluster concentrated in one section is a batch
+    # artefact, not a cell type.
+    ct = pd.crosstab(A.obs.cluster, A.obs.section)
+    share = ct.div(ct.sum(1), axis=0)
+    top = pd.DataFrame({"cells": ct.sum(1), "n_sections": (ct > 0).sum(1),
+                        "top_section": share.idxmax(1),
+                        "top_share": share.max(1).round(2)})
+    top.to_csv(out.with_name(out.name + "_by_section.tsv"), sep="\t")
+    print("\ncluster spread across sections (top_share near 1.0 = one slide only):")
+    print(top.to_string())
+    single = top[top.top_share > 0.5]
+    if len(single):
+        print(f"!! {len(single)} cluster(s) are >50% one section -- treat as batch, not biology")
+
+    # ---- cells in real space, largest section, coloured by cluster
+    if {"x", "y"}.issubset(A.obs.columns):
+        sec = A.obs.section.value_counts().index[0]
+        m = (A.obs.section == sec).values
+        fig, ax = plt.subplots(figsize=(8, 8))
+        cmapl = [c for nm in ("tab20", "tab20b", "tab20c")
+                 for c in [plt.get_cmap(nm)(i) for i in range(20)]]
+        for c, cl in zip(cmapl, sorted(A.obs.cluster.cat.categories, key=int)):
+            k = m & (A.obs.cluster == cl).values
+            if k.sum():
+                ax.scatter(A.obs.x[k], A.obs.y[k], s=3, c=[c], alpha=.6, linewidths=0,
+                           rasterized=True, label=f"{cl} ({k.sum():,})")
+        leg = ax.legend(frameon=False, fontsize=7, markerscale=4, loc="center left",
+                        bbox_to_anchor=(1.01, 0.5))
+        for h in leg.legend_handles:
+            h.set_alpha(1.0)
+        ax.invert_yaxis(); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f"{sec} — cells in the detected regions, by cluster", fontsize=10)
+        fig.savefig(out.with_name(out.name + "_spatial.png"), dpi=200, bbox_inches="tight")
+        plt.close(fig)
+        print(f"spatial map drawn for {sec}")
+
     print(f"\nwrote {out.name}_names.tsv  <- FILL IN THE `name` COLUMN, then run apply")
     print(f"also: _marker_scores.tsv, _top_genes.tsv, _clusters.tsv, _umap_*.png"
           + (", _vs_expert.tsv" if (A.obs.cell_type != 'not annotated (no reference for this tissue)').any() else ""))
