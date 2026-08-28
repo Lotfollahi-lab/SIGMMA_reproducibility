@@ -71,10 +71,18 @@ Scripts run from the farm-side copy, **not** this laptop repo:
 | ccRCC (MintFlow) | `/nfs/team361/cl35/Mintflow/adata_st.h5ad` | 3,092,679 × 5,001 |
 | Skin (Steele) | `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad` | 910,640 × 5,000 |
 
+| ACC broad (Rahbari) | `/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/annotations/xenium_5k_broad_cell_annotations.csv` | 76,161 cells x 6 samples, broad classes only |
+| ACC sample sheet | same dir, `xenium_sample_metadata_27Aug.xlsx` | 28 samples; `hm14_Included_In_Study` marks the 9 kept |
+| GBM (Grant, via Marta) | `/lustre/scratch126/cellgen/lotfollahi/ms83/gbm/xenium/*.h5ad` | one file per section; label col `predictions`; IGNORE `*_with_visium_niches.h5ad` |
+| Liver (Zichen) | `/lustre/scratch126/cellgen/lotfollahi/zh4/Liver_analysis/Data/Raw_data_split_QC_scVIfinal_broadscores_overcluster_fixed_L1L2labels_L3final_lowqual.h5ad` | 1,809,727 x 5,101; **L2_annot / L3_annot are empty** |
+| CTCL (Ciro) | `/nfs/team298/cs59/eCTCL/.../...3d675be33d.zarr` | ZARR, not h5ad; filter on `disease`; **permission denied at /nfs/team298/cs59** |
+
 Join route: **on `cell_id` against the corpus's own `spatial_h5`**, whose `obsm/spatial` is
 already in bank pixel coordinates — no micron-to-pixel registration needed. ccRCC overlap
 98.2%. Read single obs columns with `check_join.obs_col()` (h5py categorical-aware) so an
 82 GB object costs a few hundred MB, not 68.
+
+Skin joins on **`xenium_id`**, not `Sample ID` (which carries batch values and drops our slide suffix); cell types in `lvl5_annotation_new13`.
 
 Open annotation questions live in `notes/STATUS.md` (which skin label column is final; where
 ccRCC patient IDs live).
