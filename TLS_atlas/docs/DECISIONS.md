@@ -1514,3 +1514,65 @@ Re-detection (mask + `--score mean` + p-value + B/T floor), stage 5d's purity sw
 **D27 and its addendum stand.** "The detector calls 42% of a slide" is the justification for
 D28, and the contrast result (half the organ specificity is local tissue context, and a wider
 collar adds nothing) remains a methods finding independent of which route is taken.
+
+---
+
+## D29 — The corpus was never the constraint: 450 sections across 14 tissues, all resolvable
+
+**Status:** measured 2026-08-28 · **Answers the data half of D1** · **Blocks nothing further.**
+
+`build_corpus_sections.py` skipped every bank not in `tc.cancer_tissues`. That single filter,
+not any property of the data, is why liver, lung, pancreas, pediatric_ovary, skin and
+whole_embryo had no manifest row — and therefore no `spatial_h5`, no countable cells, and no
+way into the ~23 scripts that begin with `tc.load_corpus()`.
+
+Removing it (`--all-tissues`, written to `<out_root>/corpus_sections_all.csv`):
+
+| | before | after |
+|---|---|---|
+| sections | 184 | **450** |
+| tissues | 8 | **14** |
+| sections with no H&E path | — | **0** |
+| sections with no spatial_h5 | — | **0** |
+
+Per tissue: CTCL 78, skin 84, pediatric_ovary 55, renal_cell_carcinoma 54, pancreas 51,
+liver 40, adrenocortical_carcinoma 22, whole_embryo 20, glioblastoma 19, lung 16, hest_* 11.
+
+### Why this matters more than the count
+
+**Lung and liver are the two tissues most likely to carry lymphoid aggregates**, and both were
+invisible. Lung is 30.5% lymphoid with 1.5M B cells (D-lung note, 2026-08-28); liver is
+autoimmune and cholestatic disease and the only tissue with `patient_id` — 32 of its 40
+sections carry real clinical labels, against 0 elsewhere. Meanwhile two of the four cancer
+tissues that survived the panel cut have since been ruled out on composition: skin (~80 B
+cells) and adrenocortical (0.94% lymphoid).
+
+So the corpus that could actually support the paper's claim was excluded by a scoping decision
+made when the project followed the atlas's malignant-only restriction.
+
+### How to use it
+
+`tls_common.corpus_csv` now honours a `TLS_CORPUS` environment variable, so any script can read
+the wider index for one run without editing it:
+
+    TLS_CORPUS=/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/corpus_sections_all.csv \
+        python slide_inventory.py ...
+
+The default is unchanged, so nothing switches over implicitly. **Filter at the point of use**,
+not in the index: `df[df.tissue.isin(tc.cancer_tissues)]`, or the `--scope` / `--tissues` flags
+several scripts already carry. An index should describe what exists; what to analyse is a
+choice that belongs where it is visible.
+
+### Two defects found on the way
+
+- **451 rows for 450 sections.** One pancreas `sample_name` matches two manifest rows, so the
+  merge duplicates it. `load_corpus()` now warns rather than double-counting silently.
+- **The old script wrote to `zh4`'s directory**, against the rule in `tls_common` that this
+  project writes only under `ss69`. It now refuses any path containing `zh4`.
+
+### What is still not fixed
+
+`disease` still falls back to `tissue` wherever the liver merge gives nothing (D10). The new
+`disease_is_real` column marks which labels are genuine: 32 rows, all liver. And `patient_id`
+still exists only because someone wrote a liver-specific merge — nothing about the other
+tissues prevents the same three lines, which is what decision B of D25 needs.

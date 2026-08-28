@@ -37,7 +37,13 @@ in_root = Path(os.environ.get(
 # merged local bank: symlinks to dj16's 12 tissue banks + locally built CTCL.h5
 # and adrenocortical_carcinoma.h5 (same checkpoint/forward, one embedding space)
 bank_dir = in_root / "bank"
-corpus_csv = in_root / "corpus_sections.csv"
+# Which section index to use. The default is the cancer-only file (184 sections, 8
+# tissues) that everything has always read. `corpus_sections_all.csv` covers all 14 banks
+# (450 sections) and is built by build_corpus_sections.py --all-tissues.
+#
+# Override per run without touching any script:
+#     TLS_CORPUS=/lustre/.../ss69/TLS/corpus_sections_all.csv python whatever.py
+corpus_csv = Path(os.environ.get("TLS_CORPUS", "")) or (in_root / "corpus_sections.csv")
 
 
 def resolve(*parts):
@@ -80,8 +86,20 @@ cancer_tissues = [
 ]
 
 
-def load_corpus():
-    return pd.read_csv(corpus_csv)
+def load_corpus(verbose=True):
+    """The section index. Set TLS_CORPUS to point at a different one for a single run.
+
+    Warns on duplicated sample_name: the manifest merge can emit two rows for one section
+    (one pancreas section does), and a duplicate silently double-counts everything
+    downstream.
+    """
+    df = pd.read_csv(corpus_csv)
+    dups = df["sample_name"].duplicated(keep=False)
+    if verbose and dups.any():
+        print(f"!! {int(dups.sum())} duplicated rows in {corpus_csv.name}: "
+              f"{sorted(df.loc[dups, 'sample_name'].unique())[:4]} - "
+              f"a duplicate double-counts that section in everything downstream")
+    return df
 
 
 # H&E zarr access (C, H, W) uint8 at 0.5 um/px
