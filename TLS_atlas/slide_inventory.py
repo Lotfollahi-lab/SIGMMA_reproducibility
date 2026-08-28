@@ -63,6 +63,48 @@ def labelled_in_file(path, label_col):
                pd.Series(v).isin(["", "nan", "NaN", "None"]).sum())
 
 
+def match_sections(theirs, ours):
+    """Map their section names onto ours, reporting which rule did it.
+
+    Four ways a donated file names a section differently from our bank, all seen in this
+    project:
+      exact          identical
+      run-suffix     ours + "__<date>__<time>"        (adrenocortical)
+      theirs-prefix  theirs is the sample, ours the section beneath it  (lung)
+      ours-prefix    the reverse
+    Ambiguity is refused, not guessed: if one of their names could map to two of ours, it
+    maps to neither, and the count is reported as unmatched.
+    """
+    ours = list(ours)
+    exact = {o: o for o in ours if o in theirs}
+    mapping, rule = dict(exact), {o: "exact" for o in exact}
+
+    def claim(t, o, how):
+        if o in mapping:
+            return
+        mapping[o] = t
+        rule[o] = how
+
+    for t in theirs:
+        if t in exact:
+            continue
+        base = t.split("__")[0]
+        hits = [o for o in ours if o == base]
+        if len(hits) == 1:
+            claim(t, hits[0], "run-suffix")
+            continue
+        hits = [o for o in ours if o.startswith(t + "_") or o.startswith(t + "-")]
+        if len(hits) == 1:
+            claim(t, hits[0], "theirs-prefix")
+        elif len(hits) > 1:
+            continue                      # ambiguous: one sample, several sections
+        else:
+            hits = [o for o in ours if t.startswith(o + "_") or t.startswith(o + "-")]
+            if len(hits) == 1:
+                claim(t, hits[0], "ours-prefix")
+    return mapping, rule
+
+
 def parse_annot(spec):
     tissue, rest = spec.split("=", 1)
     parts = rest.split(":")
@@ -295,10 +337,17 @@ def main():
                     if row[li].strip() and row[li].strip().lower() not in ("nan", "none"):
                         per_sec[row[si]] = per_sec.get(row[si], 0) + 1
                         n_lab += 1
+            ours = list(S.loc[S.tissue == tissue, "section"])
+            mapping, rule = match_sections(list(per_sec), ours)
+            if mapping:
+                by = {}
+                for o, t in mapping.items():
+                    by[rule[o]] = by.get(rule[o], 0) + 1
+                print(f"     matched by: {by}")
             hit = 0
             for i, r in S[S.tissue == tissue].iterrows():
                 S.at[i, "annot_source"] = ap.name
-                n = per_sec.get(r.section, 0)
+                n = per_sec.get(mapping.get(r.section, r.section), 0)
                 S.at[i, "annot_cells"] = n
                 hit += n > 0
             print(f"  {tissue}: {n_lab:,} labelled cells in the csv over "
@@ -332,10 +381,12 @@ def main():
                   f"{sum(merged.values()):,} labelled cells and are NOT attributed to a "
                   f"section - e.g. {list(merged)[0]}")
             per_sec = per_sec[[k for k in per_sec.index if "_" not in str(k)]]
+        ours = list(S.loc[S.tissue == tissue, "section"])
+        mapping, rule = match_sections(list(per_sec.index), ours)
         hit = 0
         for i, r in S[S.tissue == tissue].iterrows():
             S.at[i, "annot_source"] = src
-            n = int(per_sec.get(r.section, 0))
+            n = int(per_sec.get(mapping.get(r.section, r.section), 0))
             S.at[i, "annot_cells"] = n
             hit += n > 0
             if n and isinstance(corpus.loc[corpus.sample_name == r.section, "spatial_h5"]
