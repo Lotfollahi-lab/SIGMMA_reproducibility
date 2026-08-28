@@ -271,6 +271,45 @@ def main():
                   f"annotated cells over {hit} of {(S.tissue == tissue).sum()} sections")
             continue
 
+        # Some annotations ship as a CSV rather than an h5ad (ACC, lung). Stream it: the
+        # lung one is 4.4 GB.
+        if ap.suffix.lower() in (".csv", ".tsv"):
+            import csv as _csv
+            _csv.field_size_limit(1 << 24)
+            delim = "\t" if ap.suffix.lower() == ".tsv" else ","
+            per_sec, n_lab = {}, 0
+            with open(ap, newline="") as fh:
+                rdr = _csv.reader(fh, delimiter=delim)
+                hdr = next(rdr)
+                low = [c.strip().lower() for c in hdr]
+                try:
+                    si = low.index(cfg["section_col"].strip().lower())
+                    li = low.index(cfg["label_col"].strip().lower())
+                except ValueError:
+                    print(f"  !! {tissue}: {cfg['section_col']!r} or {cfg['label_col']!r} "
+                          f"not among {hdr[:8]} -- skipped")
+                    continue
+                for row in rdr:
+                    if si >= len(row) or li >= len(row):
+                        continue
+                    if row[li].strip() and row[li].strip().lower() not in ("nan", "none"):
+                        per_sec[row[si]] = per_sec.get(row[si], 0) + 1
+                        n_lab += 1
+            hit = 0
+            for i, r in S[S.tissue == tissue].iterrows():
+                S.at[i, "annot_source"] = ap.name
+                n = per_sec.get(r.section, 0)
+                S.at[i, "annot_cells"] = n
+                hit += n > 0
+            print(f"  {tissue}: {n_lab:,} labelled cells in the csv over "
+                  f"{len(per_sec)} of its own sections; matched {hit} of "
+                  f"{(S.tissue == tissue).sum()} of ours  [{ap.name}]")
+            if hit == 0 and per_sec:
+                print(f"     !! NO section name matched. Ours look like "
+                      f"{list(S.loc[S.tissue == tissue, 'section'][:2])}, theirs like "
+                      f"{list(per_sec)[:2]}")
+            continue
+
         d_sec = h5_obs(cfg["path"], cfg["section_col"])
         d_lab = h5_obs(cfg["path"], cfg["label_col"])
         d_cid = h5_obs(cfg["path"], cfg["cell_id_col"])
