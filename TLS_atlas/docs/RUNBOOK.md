@@ -70,7 +70,6 @@ Scripts run from the farm-side copy, **not** this laptop repo:
 |--------|------|-------|
 | ccRCC (MintFlow) | `/nfs/team361/cl35/Mintflow/adata_st.h5ad` | 3,092,679 × 5,001 |
 | Skin (Steele) | `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad` | 910,640 × 5,000 |
-
 | ACC broad (Rahbari) | `/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/annotations/xenium_5k_broad_cell_annotations.csv` | 76,161 cells x 6 samples, broad classes only |
 | ACC sample sheet | same dir, `xenium_sample_metadata_27Aug.xlsx` | 28 samples; `hm14_Included_In_Study` marks the 9 kept |
 | GBM (Grant, via Marta) | `/lustre/scratch126/cellgen/lotfollahi/ms83/gbm/xenium/*.h5ad` | one file per section; label col `predictions`; IGNORE `*_with_visium_niches.h5ad` |
