@@ -75,6 +75,7 @@ Scripts run from the farm-side copy, **not** this laptop repo:
 | GBM (Grant, via Marta) | `/lustre/scratch126/cellgen/lotfollahi/ms83/gbm/xenium/*.h5ad` | one file per section; label col `predictions`; IGNORE `*_with_visium_niches.h5ad` |
 | Liver (Zichen) | `/lustre/scratch126/cellgen/lotfollahi/zh4/Liver_analysis/Data/Raw_data_split_QC_scVIfinal_broadscores_overcluster_fixed_L1L2labels_L3final_lowqual.h5ad` | 1,809,727 x 5,101; **L2_annot / L3_annot are empty** |
 | Lung PA (Duy Pham) | `/nfs/pam_01/team348/dp26/Xenium_Lung_PA/cellassign_result/cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv` | cellassign calls, column `cellassign_pred_max`; raw data at `/nfs/t348_imaging/Mo_Josie_collab/Xenium_PA_dataset` (no morphology_focus - read with `morphology_focus=False`); **farm22 head nodes only, not tiger22** |
+| ALL TISSUES, cross-ref (am74) | `/lustre/scratch126/cellgen/lotfollahi/am74/merged_expression_from_corpus110m_commongenes/` | CellTypist over all organ atlases, 40M cells; chunked h5ad + `*_labels.csv` keyed on cell_id |
 | CTCL (Ciro) | `/nfs/team298/cs59/eCTCL/.../...3d675be33d.zarr` | ZARR, not h5ad; filter on `disease`; **permission denied at /nfs/team298/cs59** |
 
 Join route: **on `cell_id` against the corpus's own `spatial_h5`**, whose `obsm/spatial` is
