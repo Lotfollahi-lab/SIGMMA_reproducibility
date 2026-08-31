@@ -22,23 +22,47 @@ LYMPH = ("b cell", "b-cell", "plasma", "t cell", "t-cell", "cd4", "cd8", "treg",
 
 
 def obs_col(g, name):
-    """One obs column, categorical-aware, as strings."""
+    """One obs column as strings, whichever way anndata stored the categorical.
+
+    Two layouts exist and this file uses BOTH: `tissue` is a plain string array, while
+    `celltypist_label` is old-style - integer codes in obs/<name> with the strings in
+    obs/__categories/<name>. Reading the codes and stopping gives you 406 and 188 instead
+    of cell type names, which is exactly the bug this replaces.
+    """
     if name not in g:
         return None
     n = g[name]
-    if isinstance(n, h5py.Group):
+
+    if isinstance(n, h5py.Group):                      # new style: categories + codes
         if "categories" in n and "codes" in n:
             cats = np.array([c.decode() if isinstance(c, bytes) else str(c)
                              for c in n["categories"][:]])
-            codes = n["codes"][:]
-            out = np.where((codes >= 0) & (codes < len(cats)),
-                           cats[np.clip(codes, 0, len(cats) - 1)], "")
-            return out
+            codes = np.asarray(n["codes"][:])
+            return np.where((codes >= 0) & (codes < len(cats)),
+                            cats[np.clip(codes, 0, len(cats) - 1)], "")
         return None
-    v = n[:]
-    if v.dtype.kind in "SO":
-        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in v])
-    return v
+
+    arr = np.asarray(n[:])
+
+    # old style: codes here, strings in a sibling __categories group
+    cats = None
+    if "__categories" in g and name in g["__categories"]:
+        cats = np.array([c.decode() if isinstance(c, bytes) else str(c)
+                         for c in g["__categories"][name][:]])
+    elif "categories" in n.attrs:                      # or an object reference in attrs
+        try:
+            ref = n.attrs["categories"]
+            cats = np.array([c.decode() if isinstance(c, bytes) else str(c)
+                             for c in g.file[ref][:]])
+        except Exception:
+            cats = None
+    if cats is not None and np.issubdtype(arr.dtype, np.integer):
+        return np.where((arr >= 0) & (arr < len(cats)),
+                        cats[np.clip(arr, 0, len(cats) - 1)], "")
+
+    if arr.dtype.kind in "SO":
+        return np.array([x.decode() if isinstance(x, bytes) else str(x) for x in arr])
+    return arr
 
 
 def main():
@@ -66,6 +90,15 @@ def main():
                 print(f"obs columns: {', '.join(sorted(g.keys()))}\n")
             tis = obs_col(g, args.tissue_col)
             lab = obs_col(g, args.label_col)
+            if f is files[0] and lab is not None:
+                ex = [str(x) for x in pd.unique(pd.Series(lab))[:6]]
+                print(f"  `{args.label_col}` example values: {ex}")
+                if all(e.strip().lstrip("-").isdigit() for e in ex if e.strip()):
+                    raise SystemExit(
+                        f"`{args.label_col}` is coming back as INTEGERS ({ex}). Those are "
+                        f"category codes, not labels - the strings live elsewhere in the "
+                        f"file. Fix the reader rather than reporting cluster ids as cell "
+                        f"types.")
             if tis is None or lab is None:
                 print(f"  {f.name}: missing {args.tissue_col} or {args.label_col} -- skipped")
                 continue
