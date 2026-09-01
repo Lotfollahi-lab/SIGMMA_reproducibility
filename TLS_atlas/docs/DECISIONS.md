@@ -1626,3 +1626,24 @@ blocked on permissions. If liver comes good the corpus is three; if not, the cro
 framing may have to narrow to a lung-versus-kidney comparison, which is a different and much
 smaller paper. Worth raising with Mo and Carlo before more analysis is built on the assumption
 of breadth.
+
+### D30 correction (2026-09-01) — the adrenocortical numbers were from a truncated file
+
+The csv had not finished downloading when it was counted, twice. Complete file:
+
+| | as reported in D30 | actual |
+|---|---|---|
+| cells | 76,160 | **472,111** |
+| samples | 6 | **9** |
+| lymphoid | 714 (0.94%) | **14,297 (3.03%)** |
+
+Labels: Tumour C1A 35.4%, Tumour C1B 30.9%, Myeloid 17.5%, Fibroblast/Endothelial 13.2%,
+Lymphoid 3.0%. The 9 samples now match the 9 marked `Included_In_Study` in the sample sheet.
+
+**And "0 B cells" was the wrong claim regardless.** The annotation has a single
+undifferentiated `Lymphoid` class, so B cells are **unresolved**, not absent. That is a
+different statement: skin looked for B cells across 92 labels and found 80; adrenocortical
+never looked. Whether it could support aggregate work is unknown, not settled.
+
+**Lesson worth keeping:** check a downloaded file's size and checksum before counting
+anything from it. Both ACC counts in this project came from partial files.
