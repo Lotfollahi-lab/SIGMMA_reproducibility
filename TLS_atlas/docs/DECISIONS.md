@@ -1576,3 +1576,53 @@ choice that belongs where it is visible.
 `disease_is_real` column marks which labels are genuine: 32 rows, all liver. And `patient_id`
 still exists only because someone wrote a liver-specific merge — nothing about the other
 tissues prevents the same three lines, which is what decision B of D25 needs.
+
+---
+
+## D30 — Only two annotated tissues have a B compartment: lung and ccRCC
+
+**Status:** measured 2026-08-30 (`manual_labels_by_tissue.py`) · **Narrows D28's corpus** ·
+**Blocks:** WP1–WP3 scope.
+
+Every manual annotation we hold, counted over its full label vocabulary:
+
+| tissue | labelled cells | labels | lymphoid | **B cells** | plasma |
+|---|---|---|---|---|---|
+| **lung** (cellassign) | 28,335,185 | 38 | 29.4% | **1,548,252** | 2,310,087 |
+| **renal cell carcinoma** (manual) | 3,092,679 | 24 | 15.0% | **24,542** | 27,419 |
+| glioblastoma (label transfer) | 3,059,529 | 24 | 0.27% | **0** | **0** |
+| skin (manual) | 910,640 | 92 | 2.6% | **80** | 851 |
+| adrenocortical (broad) | 76,160 | 5 | 0.94% | **0** | **0** |
+
+**A lymphoid aggregate requires a B compartment.** Three of the five have none, across four
+million annotated cells between them. They cannot support the aggregate analysis, whatever
+else they offer, and should be treated as controls or dropped rather than carried as cohorts.
+
+### The glioblastoma zero is not the same kind of zero
+
+Its labels are glioma cell states — `AC-progenitor-like`, `OPC-like`, `Hypoxic`,
+`NPC-neuronal-like` — with `Myeloid` and `Endothelial` the only non-tumour categories. That
+annotation was built to resolve tumour states, not immune cells, so the zero reflects what was
+asked of it. Skin and adrenocortical had the chance to call B cells and found 80 and 0
+respectively; those are statements about the tissue.
+
+### What this leaves
+
+**Lung and ccRCC.** Lung by a wide margin: 1.55M B cells and 2.31M plasma cells, and the only
+tissue where every section carries detected regions (`zero_regions` = 0 of 16). ccRCC has a
+real but modest compartment at 24,542 B cells, and it is the tissue with by-eye TLS
+confirmation and the MintFlow characterisation.
+
+**Liver remains the outstanding question.** It is the third tissue where aggregates are
+expected on disease grounds, it has 40 full-panel sections, 10.1M cells and the only
+patient_id in the corpus — but its annotation object has `L2_annot` and `L3_annot` empty, so
+its B compartment is unmeasured. Getting a usable liver annotation is now worth more than any
+other outstanding request.
+
+### Consequence for the cross-tissue claim
+
+A conservation claim needs several tissues. Two confirmed, one unmeasured, and CTCL still
+blocked on permissions. If liver comes good the corpus is three; if not, the cross-organ
+framing may have to narrow to a lung-versus-kidney comparison, which is a different and much
+smaller paper. Worth raising with Mo and Carlo before more analysis is built on the assumption
+of breadth.
