@@ -1,4 +1,4 @@
-# What data we actually have — measured, 2026-09-01
+# What data we actually have — measured, 2026-09-02
 
 Supersedes the 2026-08-14 version. Built from `count_cells.py`, `slide_inventory.py`,
 `manual_labels_by_tissue.py` and `celltypist_by_tissue.py` over the 14-tissue index

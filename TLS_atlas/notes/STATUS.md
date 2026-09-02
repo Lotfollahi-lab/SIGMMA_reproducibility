@@ -1,4 +1,4 @@
-# Status — updated 2026-09-01
+# Status — updated 2026-09-02
 
 ## Where I am
 The corpus question is settled and the annotation question is now the constraint.
