@@ -46,6 +46,44 @@ bank_dir = in_root / "bank"
 corpus_csv = Path(os.environ.get("TLS_CORPUS", "")) or (in_root / "corpus_sections.csv")
 
 
+# Other people's areas are READ-ONLY to this project. in_root points at zh4 and several
+# hardcoded paths read from dj16, cl35, mm58, ms83, am74 and dp26 - none of them may ever be
+# written to. out_path() makes that a check instead of a convention: pass any destination
+# through it and a path outside out_root raises rather than silently landing in someone
+# else's directory. build_corpus_sections.py originally wrote to zh4, which is what this
+# prevents recurring.
+FOREIGN = ("zh4", "dj16", "cl35", "mm58", "ms83", "am74", "dp26", "cs59", "team298",
+           "team348", "t348_imaging", "pam_01")
+
+
+def out_path(*parts, mkdir=True):
+    """A destination under out_root. Refuses anything that is not.
+
+        f = tc.out_path("plots", "pipeline", "fig.png")
+        tc.out_path("/lustre/.../zh4/SIGMMA/TLS/x.csv")     # raises
+
+    Accepts either path fragments to join onto out_root, or a full path to validate.
+    """
+    if len(parts) == 1 and str(parts[0]).startswith("/"):
+        cand = Path(str(parts[0]))
+    else:
+        cand = out_root.joinpath(*[str(x) for x in parts])
+    cand = cand.expanduser()
+    resolved = str(cand)
+
+    if not str(out_root) in resolved:
+        bad = [f for f in FOREIGN if f"/{f}/" in resolved or resolved.endswith(f"/{f}")]
+        raise ValueError(
+            f"refusing to write to {cand}: it is outside out_root ({out_root})"
+            + (f" and is under {bad[0]}'s area" if bad else "")
+            + ". This project writes only under ss69; other areas are read-only. "
+              "Use tc.out_path(...) to build the destination, or tc.resolve(...) to READ "
+              "an inherited artefact.")
+    if mkdir:
+        cand.parent.mkdir(parents=True, exist_ok=True)
+    return cand
+
+
 def resolve(*parts):
     """Path to an existing artefact: ours if present, else the inherited read-only copy.
 

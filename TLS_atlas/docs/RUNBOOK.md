@@ -48,6 +48,23 @@ Scripts run from the farm-side copy, **not** this laptop repo:
 /nfs/users/nfs_z/zh4/Important/Zichen_codebase/SIGMMA/TLS_Integrated/scripts
 ```
 
+## Writing: only ever under ss69
+
+Other people's areas are **read-only** to this project. `tls_common.in_root` points at zh4,
+and hardcoded paths read from dj16, cl35, mm58, ms83, am74, dp26 and cs59. None may be
+written to.
+
+Build every destination through the guard, which raises rather than letting a write land in
+someone else's directory:
+
+```python
+f = tc.out_path("plots", "pipeline", "fig.png")     # under out_root, parent created
+tc.out_path("/lustre/.../zh4/SIGMMA/TLS/x.csv")     # ValueError
+```
+
+Use `tc.resolve(...)` to READ an inherited artefact; never write through it.
+`build_corpus_sections.py` originally wrote to zh4 — that is what this prevents recurring.
+
 ## Paths
 
 | What | Path |
