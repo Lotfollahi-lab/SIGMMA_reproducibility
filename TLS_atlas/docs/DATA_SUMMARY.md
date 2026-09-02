@@ -1,4 +1,4 @@
-# What data we actually have — measured, 2026-09-02
+# What data we actually have, measured 2026-09-02
 
 Supersedes the 2026-08-14 version. Built from `count_cells.py`, `slide_inventory.py`,
 `manual_labels_by_tissue.py` and `celltypist_by_tissue.py` over the 14-tissue index
@@ -13,7 +13,7 @@ expression path.
 |---|---|---|---|---|---|---|---|
 | pancreas | 51 | 20,056,774 | — | — | 4,550,363 | 23% | fetal, 12-sample embargo |
 | lung | 16 | 12,392,549 | 28,335,185 | 229%! | 1,951,596 | 16% | cellassign, 38 labels |
-| liver | 40 | 10,077,413 | — | — | 9,727,756 | 97% | L2/L3 empty; scores only |
+| liver | 40 | 10,077,413 | 462,048 | 5% | 9,727,756 | 97% | L1_annot only, Immune vs nothing |
 | whole_embryo | 20 | 7,682,438 | — | — | 7,720,260 | 100%! | none |
 | pediatric_ovary | 55 | 6,378,731 | — | — | 1,553,979 | 24% | none, owner unknown |
 | glioblastoma | 19 | 6,375,063 | 1,749,542 | 27% | 3,443,886 | 54% | label transfer, 24 labels |
@@ -50,8 +50,7 @@ the honest statement is 'an annotation exists for this tissue', not a percentage
 |---|---|
 | annotation in hand and usable | ccRCC, lung |
 | annotation in hand, no B compartment | skin (80 B cells in 910,640) |
-| annotation in hand, B unresolved | adrenocortical (single `Lymphoid` class), glioblastoma (tumour-state labels) |
-| annotation exists but unusable | liver (L2/L3 all 'Low quality'; scores are the fallback) |
+| annotation in hand, B unresolved | adrenocortical (single `Lymphoid` class), glioblastoma (tumour-state labels), liver (`L1_annot` Immune only) |
 | blocked on permissions | CTCL (zarr under /nfs/team298/cs59) |
 | no annotation at all | pancreas, pediatric_ovary, whole_embryo, four public HEST sets |
 
@@ -68,3 +67,25 @@ Two things, and both are needed before a single cell can be compared:
 
 Until both are settled, 'do manual and CellTypist agree' cannot be answered, and neither can
 'are they even the same cells'. Those are the two next steps, in that order.
+
+## Liver, settled 2026-09-02
+
+Checked through anndata, not our own reader. `L3_annot` and `L2_annot` each hold exactly one
+category, 'Low quality', across all 1,809,727 cells, and `uns['L3_annot_colors']` holds
+exactly one colour. The palette matching the column means the labels were never written into
+this file rather than lost on save.
+
+What is usable is one level up:
+
+| `L1_annot` | cells |
+|---|---|
+| Low quality | 1,347,679 |
+| Immune | 462,046 |
+| Lymphoid | 2 |
+
+So liver has a **coarse immune compartment and no B/T split**. That is enough to place immune
+cells inside detected aggregates, and not enough for the B-compartment claim in D30.
+
+`leiden_L3` survives with **66 clusters** and `leiden_sub` with 41, so the clustering the
+labels were attached to is intact. Asked Zichen for the 66-row cluster-to-label mapping,
+which is a far smaller favour than re-exporting the object.
