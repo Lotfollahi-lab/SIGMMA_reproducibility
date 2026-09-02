@@ -1,4 +1,14 @@
-"""Liver has no usable L2/L3 labels, but it does have per-cell-type SCORES. Use those.
+"""SUPERSEDED 2026-09-02 - do not use. Kept only so the reasoning is on the record.
+
+Zichen's guidance: the "<type> score (shared|full)" columns were "just rough scanpy
+score_genes gene programs that I used as a guide during cell type annotation". They are not
+a calibrated per-cell-type score and must not be turned into labels. Use `L3_annot` instead
+(see liver_l3_labels.py); ignore L1 and L2. And the "Low quality" cells genuinely are low
+quality - leave them out rather than forcing an annotation onto them.
+
+Original rationale below, which was wrong about the premise.
+
+Liver has no usable L2/L3 labels, but it does have per-cell-type SCORES. Use those.
 
 `L2_annot` and `L3_annot` read as "Low quality" for all 1.8M cells, so liver's B compartment
 - the number that decides whether it joins lung and ccRCC as a usable tissue (D30) - is
