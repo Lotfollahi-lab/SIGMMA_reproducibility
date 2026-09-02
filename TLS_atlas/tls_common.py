@@ -24,8 +24,12 @@ yolo_step1 = tls_repo / "data/TLS_classification_HE_YOLO_step1.pt"
 yolo_step2 = tls_repo / "data/TLS_classification_HE_YOLO_step2.pt"
 
 # Everything this project writes goes under ss69. Nothing is ever written to zh4.
+# Defaults to the RUNNING USER's area, not to ss69's. Hardcoding one person's path means a
+# collaborator who clones this repo writes into their directory instead of their own, which
+# is the same mistake as writing to zh4, pointed the other way.
 out_root = Path(os.environ.get(
-    "TLS_OUT_ROOT", "/lustre/scratch126/cellgen/lotfollahi/ss69/TLS"))
+    "TLS_OUT_ROOT",
+    f"/lustre/scratch126/cellgen/lotfollahi/{os.environ.get('USER', 'ss69')}/TLS"))
 
 # Read-only fallback for artefacts produced before 2026-08-18, which landed in Zichen's
 # area because out_root used to point there. resolve() prefers out_root and falls back
