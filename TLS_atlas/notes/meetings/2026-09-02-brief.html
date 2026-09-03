@@ -184,20 +184,20 @@
     </figure>
 
     <div class="detector">
-      <h3>And the detector that finds them is precise, but nearly blind</h3>
+      <h3>And the detector finds the large lymphoid patches, not the small ones</h3>
       <div class="scroll">
         <table>
-          <thead><tr><th>Scored against expert annotation</th><th class="n">kidney</th><th class="n">skin</th></tr></thead>
+          <thead><tr><th>Scored against expert cell labels</th><th class="n">kidney</th><th class="n">skin</th></tr></thead>
           <tbody>
             <tr><td>sections evaluated</td><td class="n">28</td><td class="n">25</td></tr>
-            <tr><td>expert lymphoid areas</td><td class="n">184</td><td class="n">0</td></tr>
+            <tr><td>reference lymphoid areas</td><td class="n">184</td><td class="n">0</td></tr>
             <tr><td>regions called</td><td class="n">137</td><td class="n">1&ndash;8 per section</td></tr>
             <tr class="keep"><td>areas recovered</td><td class="n">36 / 184 &nbsp;(19.6%)</td><td class="n">&mdash;</td></tr>
             <tr class="keep"><td>precision above null</td><td class="n">8 / 28</td><td class="n">0 / 25</td></tr>
           </tbody>
         </table>
       </div>
-      <figcaption>Every region it calls in kidney tends to be real &mdash; 11 sections score precision 1.000 &mdash; but it finds 6 of 57 aggregates in the richest section. In skin, where 92 labels found 80 B cells, it still returns regions in 25 sections and every one is a false positive. Both follow from keeping one top cluster per section on a within-section relative threshold.</figcaption>
+      <figcaption>Every region it calls in kidney tends to be real &mdash; 11 sections score precision 1.000 &mdash; but it finds 6 of 57 in the richest section. A reference area is any connected blob of tiles that is &ge;50% lymphoid, so a single tile counts the same as a large follicle &mdash; recall holds at 0.75&ndash;0.80 in sections with 4&ndash;5 areas and collapses in those with 38&ndash;57. In skin, where 92 labels found 80 B cells, it still returns regions in 25 sections and every one is a false positive. Both follow from keeping one top cluster per section on a within-section relative threshold.</figcaption>
     </div>
   </section>
 
@@ -232,7 +232,7 @@
   <section>
     <h2><em>05</em> Agenda</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><div><b>The census and the evidence</b><span>Three tissues can't support this. The aggregate is resolvable in ccRCC, organs don't mix in the embedding, and the detector recovers under a fifth of real aggregates.</span></div></li>
+      <li><span class="no">01</span><div><b>The census and the evidence</b><span>Three tissues can't support this. The aggregate is resolvable in ccRCC, organs don't mix in the embedding, and the detector recovers under a fifth of lymphoid areas.</span></div></li>
       <li><span class="no">02</span><div><b>Scope: A or B</b><span>Decide in the room. Path A now carries an integration cost the 0.755 null makes explicit.</span></div></li>
       <li><span class="no">03</span><div><b>TERRA overlap — we raise it</b><span>Their archetype 2 is "Lymphoid aggregate". Our ground: aggregate-anchored, density kept where their normalisation deletes it, maturity graded, H&amp;E-only classifier.</span></div></li>
       <li><span class="no">04</span><div><b>Whose heatmap is this</b><span>Decision H gave the big heat map to Adam and Carlo. One minute now, or a month duplicated.</span></div></li>

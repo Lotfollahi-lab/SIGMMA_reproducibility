@@ -102,16 +102,16 @@
 
 <div class="slide">
 
-  <h1>The aggregate detector is precise, and nearly blind</h1>
-  <p class="sub">Detected regions scored against expert cell-type annotation, per section, each against a null of size-matched boxes placed at random on tissue.</p>
+  <h1>The detector finds the large lymphoid patches and misses the small ones</h1>
+  <p class="sub">Detected regions scored against expert cell-type annotation, per section, each against a null of size-matched boxes placed at random on tissue. A reference &ldquo;area&rdquo; is one connected blob of 128&nbsp;&micro;m tiles whose labelled cells are &ge;50% lymphoid &mdash; so a single tile counts the same as a large follicle.</p>
 
   <div class="cols">
 
     <div class="col">
-      <h2>Kidney — aggregates are real here</h2>
+      <h2>Kidney &mdash; lymphoid areas are real here</h2>
       <table>
         <thead>
-          <tr><th>Section</th><th class="n">Expert areas</th><th class="n">Found</th><th class="n">Recall</th></tr>
+          <tr><th>Section</th><th class="n">Ref. areas</th><th class="n">Found</th><th class="n">Recall</th></tr>
         </thead>
         <tbody>
           <tr><td>CV4-KID-0-FO-1</td><td class="n">57</td><td class="n">6</td><td class="n hit">0.053</td></tr>
@@ -122,19 +122,19 @@
       </table>
       <div class="big">
         <b>36 / 184</b>
-        <span>expert lymphoid areas recovered across 28 sections (19.6%). In 11 sections every region it called was genuinely lymphoid-rich.</span>
+        <span>reference lymphoid areas recovered across 28 sections (19.6%), unweighted by size. In 11 sections every region it called was genuinely lymphoid-rich &mdash; recall is 0.75&ndash;0.80 where a section has 4&ndash;5 areas and collapses where it has 38&ndash;57.</span>
       </div>
     </div>
 
     <div class="col">
-      <h2>Skin — aggregates cannot be here</h2>
+      <h2>Skin &mdash; none can be here</h2>
       <table>
         <thead>
           <tr><th>Measure</th><th class="n">Value</th></tr>
         </thead>
         <tbody>
           <tr><td>B cells in the annotation</td><td class="n">80 / 910,640</td></tr>
-          <tr><td>Expert lymphoid areas</td><td class="n">0</td></tr>
+          <tr><td>Reference lymphoid areas</td><td class="n">0</td></tr>
           <tr><td>Sections still returning regions</td><td class="n">25</td></tr>
           <tr><td>Regions per section</td><td class="n">1–8</td></tr>
           <tr><td>Precision above null</td><td class="n hit">0 / 25</td></tr>
@@ -147,7 +147,7 @@
 
   <div class="take">
     <p>One cause behind both: the caller keeps a single top cluster per section on a <em>within-section relative</em> threshold, so each section yields about one set of regions whether it holds 57 aggregates or none.</p>
-    <p class="src">ccRCC 28 sections, skin 25 sections; lymphoid signature, score_genes, 200 null placements per section. validate_detections.py, commit 8bf22e8.</p>
+    <p class="src">ccRCC 28 sections, skin 25 sections; lymphoid signature, score_genes, 200 null placements per section. Reference areas are derived from expert cell labels by a 50%-lymphoid tile threshold, not drawn by a pathologist. validate_detections.py, commit 8bf22e8.</p>
   </div>
 
 </div>
