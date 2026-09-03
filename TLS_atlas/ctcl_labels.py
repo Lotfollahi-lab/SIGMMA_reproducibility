@@ -16,15 +16,28 @@ Read through ANNDATA, never our own h5py categorical reader. That reader has now
 categoricals twice in this project (the CellTypist labels as integer codes, and a scare over
 liver's L3_annot), so anything that decides a cohort goes through the library.
 
-`backed='r'` keeps X on disk; only obs is materialised.
+Read `obs` and NOTHING ELSE. `read_h5ad(backed='r')` was tried first and died: backed mode
+keeps only X on disk, and this object has layers/obsm that anndata loads eagerly, so it hit
+`sparse_dataset(elem).to_memory()` and blew past 16G (job 9088). `read_elem` on the obs group
+uses anndata's own decoder, so categoricals still decode correctly, but nothing outside obs
+is touched.
 
   bsub < ctcl_labels.sh
 """
 import argparse
 import collections
 
-import anndata as ad
+import h5py
 import pandas as pd
+
+# anndata moved read_elem twice; accept whichever this env has.
+try:
+    from anndata.io import read_elem
+except ImportError:
+    try:
+        from anndata.experimental import read_elem
+    except ImportError:
+        from anndata._io.specs import read_elem
 
 # Same vocabulary as manual_labels_by_tissue.py, so CTCL is judged by the rule that ruled
 # skin and adrenocortical out rather than a friendlier one invented for it.
@@ -54,9 +67,12 @@ def main():
     p.add_argument("--top", type=int, default=40)
     a = p.parse_args()
 
-    d = ad.read_h5ad(a.path, backed="r")
-    obs = d.obs
-    print(f"{a.path}\n{d.shape[0]:,} cells x {d.shape[1]:,} genes\n")
+    with h5py.File(a.path, "r") as f:
+        obs = read_elem(f["obs"])
+        n_var = len(read_elem(f["var"]).index) if "var" in f else -1
+        top = sorted(f.keys())
+    print(f"{a.path}\n{len(obs):,} cells x {n_var:,} genes")
+    print(f"top-level groups: {top}\n")
 
     print("=== obs columns ===")
     for c in obs.columns:
