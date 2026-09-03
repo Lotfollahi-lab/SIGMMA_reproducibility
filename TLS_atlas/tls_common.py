@@ -47,7 +47,10 @@ bank_dir = in_root / "bank"
 #
 # Override per run without touching any script:
 #     TLS_CORPUS=/lustre/.../ss69/TLS/corpus_sections_all.csv python whatever.py
-corpus_csv = Path(os.environ.get("TLS_CORPUS", "")) or (in_root / "corpus_sections.csv")
+_corpus_env = os.environ.get("TLS_CORPUS", "").strip()
+# NOT `Path(env) or default` -- Path("") is PosixPath("."), which is truthy, so the
+# default never fired and every load_corpus() read the working directory instead.
+corpus_csv = Path(_corpus_env) if _corpus_env else (in_root / "corpus_sections.csv")
 
 
 # Other people's areas are READ-ONLY to this project. in_root points at zh4 and several

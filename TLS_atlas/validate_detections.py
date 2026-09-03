@@ -156,12 +156,20 @@ def main():
         f"{args.n_null} null placements")
     say()
 
+    n_empty = 0
     for r in rows.itertuples():
         section = r.sample_name
         det_p = tc.resolve("detections", f"{section}.parquet")
         if not det_p.exists():
             continue
         det = pd.read_parquet(det_p)
+        # A section with zero detections was written as an empty frame with NO columns at
+        # all, so `det["tls_id"]` raises KeyError rather than returning nothing. Those
+        # sections carry real information -- the detector found nothing -- so count them
+        # and move on instead of dying on the first one.
+        if det.empty or "tls_id" not in det.columns:
+            n_empty += 1
+            continue
         m = d_sec == section
         if not m.sum():
             print(f"  {section}: no cells in the donated object -- skipped")
@@ -281,6 +289,10 @@ def main():
             f"{s.null_recall:.3f} ± {s.null_recall_sd:.3f} |")
     say()
     z = (S.prec_bbox - S.null_prec) / S.null_prec_sd.replace(0, np.nan)
+    if n_empty:
+        say(f"{n_empty} sections had zero stored detections and are not in the table. "
+            "The detector finding nothing is a result, not a gap.")
+        say()
     say(f"**Precision above its null in {int((z > 2).sum())} of {len(S)} sections** "
         f"(z > 2). Sections where the expert annotation gives no lymphoid area at all "
         f"have `recall = nan` and carry no information either way.")
