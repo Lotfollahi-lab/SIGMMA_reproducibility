@@ -172,6 +172,21 @@ bsub -G team361 -q normal -n 2 -M 16000 -R "select[mem>16000] rusage[mem=16000] 
   "cd ~/SIGMMA_reproducibility/TLS_atlas && source /nfs/team361/zh4/Environments/sigmma2/bin/activate && python detect_tls_section.py --idx 1"
 ```
 
+### Three more, learned 2026-09-03
+
+5. **`TLS_CORPUS` must be set explicitly for anything outside the 8 cancer tissues.** skin,
+   lung, liver, pancreas, ovary and whole_embryo are not in zh4's 184-row
+   `corpus_sections.csv`. Use
+   `export TLS_CORPUS=/lustre/scratch126/cellgen/lotfollahi/$USER/TLS/corpus_sections_all.csv`
+   (450 sections). Before 8bf22e8 an unset `TLS_CORPUS` silently resolved to `.` and every
+   `load_corpus()` raised `IsADirectoryError`.
+6. **The skin object joins on `xenium_id`, not `batch_renamed`** — 33 exact matches of 84
+   sections, plus `--cell-id-col cell_id`. About 51 sections skip because some `xenium_id`
+   values are two sections concatenated with `_`. Re-derive with `skin_join_check.py`.
+7. **`bjobs` empty seconds after submitting means the job died, not finished.** A real
+   `validate_detections.py` run holds RUN for minutes. The Python traceback is in
+   `logs/*.err`; the `.out` file only carries LSF's summary and its exit code.
+
 ### Four things that cost a round trip every time
 
 1. **`python` does not exist until the env is activated.** A bare `python` on the farm returns
