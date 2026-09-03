@@ -3,8 +3,8 @@
 #BSUB -q normal
 #BSUB -G team361
 #BSUB -n 2
-#BSUB -M 64000
-#BSUB -R "select[mem>64000] rusage[mem=64000] span[hosts=1]"
+#BSUB -M 16000
+#BSUB -R "select[mem>16000] rusage[mem=16000] span[hosts=1]"
 #BSUB -o logs/ctcl_labels.%J.out
 #BSUB -e logs/ctcl_labels.%J.err
 
