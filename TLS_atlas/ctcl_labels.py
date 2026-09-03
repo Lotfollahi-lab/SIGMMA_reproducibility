@@ -83,6 +83,10 @@ def main():
     p.add_argument("--max-cats", type=int, default=250,
                    help="skip columns with more levels than this; they are ids, not labels")
     p.add_argument("--top", type=int, default=40)
+    p.add_argument("--col", default=None,
+                   help="name the cell type column instead of guessing. Use this. The guess "
+                        "picked segmentation_method in job 10775 because 'CD45' in a "
+                        "segmentation description contains 'cd4'.")
     a = p.parse_args()
 
     with h5py.File(a.path, "r") as f:
@@ -135,7 +139,15 @@ def main():
         raise SystemExit("no column with 2..max_cats levels; nothing here is a label column")
 
     # D30 test on the best candidate.
-    nlab, frac, ncat, best, vc = ranked[0]
+    if a.col:
+        if a.col not in obs.columns:
+            raise SystemExit(f"no obs column `{a.col}`")
+        vc = obs[a.col].astype(str).value_counts()
+        nlab = len([k for k in vc.index if is_lymphoid(k)])
+        ncat, best = len(vc), a.col
+        frac = sum(int(vc[k]) for k in vc.index if is_lymphoid(k)) / vc.sum()
+    else:
+        nlab, frac, ncat, best, vc = ranked[0]
     if nlab < 2:
         print("\n!! No column names two or more distinct lymphoid types. Nothing here is a "
               "cell type annotation - do not read a D30 verdict off this run.")
