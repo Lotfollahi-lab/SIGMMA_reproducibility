@@ -49,12 +49,30 @@ B_ONLY = ("b cell", "b-cell", "bcell", "b lymph", "germinal", "follicular b", "m
 PLASMA = ("plasma",)
 
 
+# Substring matching picked `segmentation_method` as the cell type column (job 10775): one of
+# its three values contains a short token like "tem" or "nk". Require word boundaries, and
+# rank by how many DISTINCT lymphoid labels a column has rather than what fraction of cells
+# they cover - a real cell type column names T cells, B cells and NK separately, while a
+# metadata column matches once by accident.
+def _rx(keys):
+    return re.compile(r"\b(" + "|".join(re.escape(k.strip()) for k in keys) + r")\b")
+
+
+RX_LYMPH, RX_B, RX_PLASMA = _rx(LYMPH), _rx(B_ONLY), _rx(PLASMA)
+
+# Column names that are never a cell type annotation.
+NOT_A_LABEL = re.compile(
+    r"segmentation|batch|sample|donor|patient|slide|section|run|version|method|"
+    r"_id$|^id$|file|path|qc|count|area|nucleus|transcript|volume|width|height|x_|y_")
+
+
 def is_lymphoid(s):
-    return any(k in s.lower() for k in LYMPH)
+    return bool(RX_LYMPH.search(s.lower()))
 
 
 def matches(s, keys):
-    return any(k in s.lower() for k in keys)
+    rx = {id(B_ONLY): RX_B, id(PLASMA): RX_PLASMA}.get(id(keys), _rx(keys))
+    return bool(rx.search(s.lower()))
 
 
 def main():
@@ -96,13 +114,17 @@ def main():
             continue
         if len(vc) < 2 or len(vc) > a.max_cats:
             continue
-        n_lymph = sum(v for k, v in vc.items() if is_lymphoid(k))
-        ranked.append((n_lymph / vc.sum(), len(vc), c, vc))
+        if NOT_A_LABEL.search(c.lower()):
+            print(f"  (skipped `{c}`, name says metadata not cell type)")
+            continue
+        lymph_labels = [k for k in vc.index if is_lymphoid(k)]
+        n_lymph = sum(int(vc[k]) for k in lymph_labels)
+        ranked.append((len(lymph_labels), n_lymph / vc.sum(), len(vc), c, vc))
 
     ranked.sort(reverse=True)
-    for frac, ncat, c, vc in ranked:
-        flag = "  <-- looks like the cell type column" if frac > 0.01 else ""
-        print(f"\n  {c}  ({ncat} levels, {frac:.1%} lymphoid){flag}")
+    for nlab, frac, ncat, c, vc in ranked:
+        flag = "  <-- looks like the cell type column" if nlab >= 2 else ""
+        print(f"\n  {c}  ({ncat} levels, {nlab} lymphoid labels, {frac:.1%} of cells){flag}")
         for k, v in vc.head(a.top).items():
             mark = " *" if is_lymphoid(k) else ""
             print(f"     {k:<50} {v:>10,}{mark}")
@@ -113,7 +135,10 @@ def main():
         raise SystemExit("no column with 2..max_cats levels; nothing here is a label column")
 
     # D30 test on the best candidate.
-    frac, ncat, best, vc = ranked[0]
+    nlab, frac, ncat, best, vc = ranked[0]
+    if nlab < 2:
+        print("\n!! No column names two or more distinct lymphoid types. Nothing here is a "
+              "cell type annotation - do not read a D30 verdict off this run.")
     print(f"\n=== D30 test on `{best}` ===")
     tot = int(vc.sum())
     nb = int(sum(v for k, v in vc.items() if matches(k, B_ONLY)))
