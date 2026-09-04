@@ -1,0 +1,264 @@
+tissue	source_label	n_cells	category	resolution	flag	note
+adrenocortical_carcinoma	Tumour C1A	167000	tumour	coarse		single undifferentiated class - cannot be split into cross-organ categories
+adrenocortical_carcinoma	Tumour C1B	145900	tumour	coarse		single undifferentiated class - cannot be split into cross-organ categories
+adrenocortical_carcinoma	Myeloid	82600	myeloid_unresolved	unresolved	BLOCK	single undifferentiated class - cannot be split into cross-organ categories
+adrenocortical_carcinoma	Fibroblast/Endothelial	62300	stromal_unresolved	unresolved	BLOCK	single undifferentiated class - cannot be split into cross-organ categories
+adrenocortical_carcinoma	Lymphoid	14297	lymphoid_unresolved	unresolved	BLOCK	D30 correction: B cells UNRESOLVED, not absent. Cannot enter state features
+glioblastoma	AC-progenitor-like		tumour	fine		glioma cell state
+glioblastoma	OPC-like		tumour	fine		glioma cell state
+glioblastoma	NPC-neuronal-like		tumour	fine		glioma cell state
+glioblastoma	Hypoxic		tumour	fine		glioma cell state
+glioblastoma	Myeloid		myeloid_unresolved	unresolved	BLOCK	only non-tumour immune class; 0.27% lymphoid, 0 B (D30)
+glioblastoma	Endothelial		endothelial	coarse		
+glioblastoma	TBC (24 labels total)		TBC	TBC	TODO	obs col is `predictions`; inspect_gbm.md found 0 candidate label cols - check the category-code bug (b82cae4)
+hest_IDC	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
+hest_LUAD	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
+hest_PAAD	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
+hest_SKCM	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
+liver	Low quality	1347679	unassigned	unresolved		L1_annot: 1,347,679 of 1,809,727 cells (74%)
+liver	Hepatocytes score (shared)		epithelial	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	Cholangiocytes score (shared)		epithelial	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	Hepatic stellate cells score (shared)		fibroblast	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	Macrophages score (shared)		macrophage	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	T cells score (shared)		T	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	B cells score (shared)		B	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	NK cells score (shared)		NK_ILC	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	LSECs score (shared)		endothelial	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+liver	Portal endothelial cells score (shared)		endothelial	coarse	DERIVED	argmax over score columns via liver_scores_to_labels.py - L1_annot is 74% Low quality, L2/L3 empty
+pancreas	TBC		TBC	TBC	TODO	so21 fetal atlas; obs carries cell type AND niche annotations. Fetal - negative control per meeting decision F
+pediatric_ovary	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
+rcc_TAMs	IL13RA2+	124505	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	FOLR2+	54608	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	MKI67+	42885	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	IL1B+FCGR2A+	41622	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	SPP1+GRN+	34233	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	SPP1+CCR1+	29020	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	IL1B+FCGBP+	24143	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_TAMs	IFN+	22783	macrophage	fine		TAM state; overlay onto ccRCC macrophages
+rcc_Tcells	CD4+ Tcm/Naive T cells	134578	T	fine		
+rcc_Tcells	CD8+ Tem/Trm cytotoxic	119401	T	fine		
+rcc_Tcells	CD4+ Treg	40693	T	fine		
+rcc_Tcells	CD8+ Tem/Temra cytotoxic	12272	T	fine		
+rcc_Tcells	CD4+ T helper	10177	T	fine		
+rcc_Tcells	gamma-delta T cells	7735	T	fine		
+rcc_Tcells	CD8+ T cells	7057	T	fine		
+rcc_Tcells	CD8+ Tcm/Naive cytotoxic	5691	T	fine		
+rcc_Tcells	CD4+ memory T cytotoxic cells	4536	T	fine		
+rcc_Tcells	CD8+ Trm cytotoxic	3262	T	fine		
+rcc_Tcells	MAIT	2926	T	fine		
+rcc_Tcells	CD4+ Follicular helper T cells	1495	T	fine	KEY	Tfh 1,495 cells - the follicle-arm marker for aggregate maturity
+rcc_Tcells	CD4+ Tem/Effector T cells	1325	T	fine		
+rcc_Tcells	ILC	385	ILC	fine		
+renal_cell_carcinoma	Tumour epithelium	914898	tumour	coarse		
+renal_cell_carcinoma	Tumour associated macrophage	373799	macrophage	coarse		state detail lives in rcc_TAMs
+renal_cell_carcinoma	CD8+ T lymphocyte	207620	T	coarse		
+renal_cell_carcinoma	Tumour capillary vasculature	194777	endothelial	fine		
+renal_cell_carcinoma	Unknown	179138	unassigned	unresolved		179,138 = 5.8%; D-inventory records 35% NaN overall
+renal_cell_carcinoma	Cancer associated fibroblast	149054	fibroblast	fine		
+renal_cell_carcinoma	Distal tubule	148400	epithelial	fine		
+renal_cell_carcinoma	CD4+ T lymphocyte	128104	T	coarse		
+renal_cell_carcinoma	Peritubular capillary	124415	endothelial	fine		
+renal_cell_carcinoma	Resident fibroblast	121176	fibroblast	fine		
+renal_cell_carcinoma	Proximal tubule	92634	epithelial	fine		
+renal_cell_carcinoma	DN T lymphocyte	77282	T	coarse	REVIEW	double-negative T; keep as T or split out?
+renal_cell_carcinoma	Activated endothelium	52617	endothelial	fine		
+renal_cell_carcinoma	Mixed tubular	44610	epithelial	coarse	REVIEW	Mixed = tubule segment not resolved
+renal_cell_carcinoma	Pericyte	43361	pericyte	coarse		
+renal_cell_carcinoma	Lymphatic vasculature	39352	endothelial	fine	REVIEW	same lymphatic call as skin LE - keep consistent
+renal_cell_carcinoma	Vascular smooth muscle	36263	SMC	coarse		
+renal_cell_carcinoma	Conventional dendritic cell	31323	DC	coarse		
+renal_cell_carcinoma	Kidney resident macrophage	28641	macrophage	fine		
+renal_cell_carcinoma	Plasma cell	27419	plasma	coarse		
+renal_cell_carcinoma	B lymphocyte	24542	B	coarse		24,542 - the corpus B compartment together with lung
+renal_cell_carcinoma	Podocyte	21536	epithelial	fine		
+renal_cell_carcinoma	Glomerular capillary	20181	endothelial	fine		
+renal_cell_carcinoma	Juxtaglomerular cell	11537	epithelial	fine		
+skin	KC3	100823	epithelial	fine		
+skin	Nonspecific	90506	unassigned	unresolved		90,506 cells = 9.9% junk drawer
+skin	KC1	87852	epithelial	fine		
+skin	F2: Universal	87569	fibroblast	fine		
+skin	Pericyte1	46283	pericyte	fine		
+skin	Mac	45200	macrophage	coarse		
+skin	VE3_Ven	44246	endothelial	fine		
+skin	T	35067	T	coarse		undifferentiated T; 35,067 cells - largest T label, no state
+skin	KC5	31352	epithelial	fine		
+skin	F1: Superficial	23446	fibroblast	fine		
+skin	KC2	18850	epithelial	fine		
+skin	Smooth muscle	17739	SMC	coarse		
+skin	KC1-2_cycling	17635	epithelial	fine		
+skin	F2/3: Perivascular	16962	fibroblast	fine		
+skin	Sweat gland	14653	epithelial	fine		
+skin	F3: FRC-like	13425	fibroblast	fine	KEY	Steele et al. T-zone fibroblast - the T-zone arm of the aggregate phenotype
+skin	VE1_Art	13177	endothelial	fine		
+skin	Sweat gland channel outer	13051	epithelial	fine		
+skin	cDC2	11755	DC	fine		
+skin	nmSchwann	11303	neural	fine		
+skin	VE	9715	endothelial	fine		
+skin	Th	9606	T	fine		
+skin	Mast cell	9470	mast	coarse		
+skin	Treg	9440	T	fine		
+skin	LE	8970	endothelial	fine	REVIEW	lymphatic endothelium - TERRA lumps into endothelial; relevant to aggregates
+skin	Melanocyte	8291	other	fine		
+skin	Sweat gland channel inner	7334	epithelial	fine		
+skin	KC_Sebocyte_DuctOuter	7235	epithelial	fine		
+skin	Pericyte2_VSMC	7184	pericyte	fine	REVIEW	pericyte/VSMC hybrid label - splits across two categories
+skin	KC_Sebocyte_DuctInner	6974	epithelial	fine		
+skin	VE4_Cap	6780	endothelial	fine		
+skin	cDC1	6494	DC	fine		
+skin	KCinflamm	6219	epithelial	fine		
+skin	F5: RAMP1+	4815	fibroblast	fine		
+skin	F4: TNN+COCH+	4312	fibroblast	fine		
+skin	MigDC (cDC2)	4281	DC	fine		
+skin	LC	4246	DC	fine	REVIEW	Langerhans cell - resident epidermal DC; DC or its own category?
+skin	KC_HF: ORS0	4141	epithelial	fine		
+skin	KC_Sebocyte_DuctInner_Junction	3986	epithelial	fine		
+skin	F5: NGFR+	3608	fibroblast	fine		
+skin	KC_Sebocyte_GlandBasal	3360	epithelial	fine		
+skin	Sweat gland Myoepithelial	3263	epithelial	fine		
+skin	KC_Sebocyte_GlandInner	2801	epithelial	fine		
+skin	TRM_IL13+	2773	T	fine		
+skin	KC_HF: ORS_junction	2393	epithelial	fine		
+skin	Adipocyte	2318	other	fine		
+skin	VE3_Ven_APLN+	2272	endothelial	fine		
+skin	F4: DS_DPEP1+	1729	fibroblast	fine		
+skin	cDC2: MMP12hi	1537	DC	fine		
+skin	T_Prolif	1485	T	fine		
+skin	KC_HF: ORS1	1381	epithelial	fine		
+skin	cDC2: EREG+CCR7+	1248	DC	fine		
+skin	mSchwann	1224	neural	fine		
+skin	Tc	1018	T	fine		
+skin	Plasma cell	851	plasma	coarse		
+skin	KC_HF: ORS2	780	epithelial	fine		
+skin	Tnaive2	754	T	fine		
+skin	KC_HF: HFSC	738	epithelial	fine		
+skin	KC4	526	epithelial	fine		
+skin	TRM_IL17+	512	T	fine		
+skin	Treg_LRRC32+	433	T	fine		
+skin	pDC	336	DC	fine		
+skin	KC_HF: ORS_cycling	275	epithelial	fine		
+skin	Tnaive1	245	T	fine		
+skin	KC_HF: IRS_cycling	225	epithelial	fine		
+skin	ILC3	218	NK_ILC	fine		
+skin	KC_HF: ORS-Bulb/infundibulum	204	epithelial	fine		
+skin	Th_PPARGhi	195	T	fine		
+skin	ILC1	181	NK_ILC	fine		
+skin	KC_HF: IRS1	150	epithelial	fine		
+skin	KC_HF: ORS2i	138	epithelial	fine		
+skin	Tc_ZNF683+	129	T	fine		
+skin	ILC1/NK	126	NK_ILC	coarse	REVIEW	ILC-vs-NK ambiguous in the label itself
+skin	ILC3_CCL1+PTGDS+	105	NK_ILC	fine		
+skin	ILC2	104	NK_ILC	fine		
+skin	KC_HF: IRS0	104	epithelial	fine		
+skin	F6: Inflammatory myofibroblast	98	fibroblast	fine		
+skin	Bcell	80	B	coarse		80 cells in 910,640 (D30). Skin is the B-negative control
+skin	KC_HF: IRS_Cuticle	75	epithelial	fine		
+skin	KC_HF: HS	69	epithelial	fine		
+skin	F4: DP_HHIP+	48	fibroblast	fine		
+skin	NK	42	NK_ILC	fine		
+skin	ILC_prolif	30	NK_ILC	fine		
+skin	Monocyte	16	macrophage	fine	REVIEW	TERRA lumps monocyte into macrophage; decide once, apply everywhere
+skin	cDC2_cycling	14	DC	fine		
+skin	Th_PPARGhi_IL17+	12	T	fine		
+skin	MigDC (cDC1)	9	DC	fine		
+skin	Merkel cell	8	other	fine		
+skin	Neutrophil	7	neutrophil	coarse		
+skin	Mac_CX3CR1+	4	macrophage	fine		
+skin	TransitionalDC	1	DC	fine		
+skin	KC_HF: IRS	1	epithelial	fine		
+whole_embryo	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
+lung	T cell	3276126	T	coarse		3.28M cells, no T subtype resolved at all
+lung	NKT cell	787	T	fine	REVIEW	NKT: T or NK_ILC? decide once, applies to skin ILC1/NK too
+lung	B cell	1546728	B	coarse		1,546,728 - the largest B compartment in the corpus
+lung	Plasma cell	2285544	plasma	coarse		2,285,544 - more plasma than B
+lung	NK cell	320056	NK_ILC	coarse		
+lung	Mast cell	354853	mast	coarse		
+lung	Neutrophil	1929043	neutrophil	coarse		1.93M, 6.8% - far above any other tissue
+lung	Macrophage	1811506	macrophage	coarse		
+lung	Classical monocyte	672594	macrophage	fine	REVIEW	monocyte->macrophage lumping, as TERRA did
+lung	Nonclassical monocyte	12254	macrophage	fine	REVIEW	same call as Classical monocyte
+lung	Monocyte	424	macrophage	coarse	REVIEW	same call again; 424 cells
+lung	Dendritic cell	385660	DC	coarse		
+lung	Myeloid dendritic cell	156986	DC	fine		
+lung	Plasmacytoid dendritic cell	24543	DC	fine		
+lung	Fibroblast	3381035	fibroblast	coarse		3.38M, the largest single label
+lung	Myofibroblast	221489	fibroblast	fine		
+lung	Lipofibroblast	115062	fibroblast	fine		
+lung	Fibromyocyte	830	fibroblast	fine	REVIEW	fibroblast/SMC hybrid, as skin's Pericyte2_VSMC is
+lung	Pericyte	723068	pericyte	coarse		
+lung	Smooth muscle cell	1023165	SMC	coarse		
+lung	Endothelial cell	1651238	endothelial	coarse		
+lung	Capillary cell	1915364	endothelial	fine		
+lung	Artery cell	93838	endothelial	fine		
+lung	Vein cell	57766	endothelial	fine		
+lung	Lymphatic endothelial cell	312134	endothelial	fine	REVIEW	the lymphatic call - keep consistent with skin LE and ccRCC Lymphatic vasculature
+lung	Alveolar type 1 cell	1177223	epithelial	fine		
+lung	Alveolar type 2 cell	2401350	epithelial	fine		
+lung	Basal cell	272564	epithelial	fine		
+lung	Ciliated cell	599240	epithelial	fine		
+lung	Club cell	1524	epithelial	fine		
+lung	Goblet cell	521274	epithelial	fine		
+lung	Mucous cell	187178	epithelial	fine		
+lung	Serous cell	656268	epithelial	fine		
+lung	Ionocyte	12942	epithelial	fine		
+lung	Tuft cell	456	epithelial	fine		
+lung	Neuroendocrine cell	7451	epithelial	fine	REVIEW	neuroendocrine: epithelial or its own category?
+lung	Mesothelial cell	54930	other	fine		
+lung	Proliferation	170692	unassigned	unresolved	BLOCK	170,692 cells - a cell-cycle state, not a type. Cannot be assigned to any category
+CTCL	T	381982	T	coarse		381,982 undifferentiated T - the largest T label
+CTCL	Th	234281	T	coarse		234,281; not matched by manual_labels_by_tissue's keyword list
+CTCL	Tc1	114759	T	fine		
+CTCL	Tc2	995	T	fine		
+CTCL	Tnaive	2085	T	fine		
+CTCL	Treg	134367	T	fine		
+CTCL	Treg_LRRC32+	12539	T	fine		
+CTCL	Th_PPARGhi	46331	T	fine		
+CTCL	TRM_IL13+	62826	T	fine		
+CTCL	Th/TRM prolif	73446	T	fine		proliferating T; cycling state on a real subtype
+CTCL	Treg/Tnaive_prolif	19	T	fine		19 cells
+CTCL	Bcell	116241	B	coarse	KEY	116,241 - ~5x ccRCC. Whether these are FOLLICULAR or scattered is the question CTCL exists to answer
+CTCL	Plasma cell	45422	plasma	coarse		
+CTCL	ILC3	4317	NK_ILC	fine		
+CTCL	Mast cell	36253	mast	coarse		
+CTCL	Mac1	31299	macrophage	fine		
+CTCL	Mac2	238740	macrophage	fine		238,740
+CTCL	Monocyte	12826	macrophage	coarse	REVIEW	same monocyte call as lung and skin
+CTCL	cDC1	57644	DC	fine		
+CTCL	cDC2	8234	DC	fine		
+CTCL	cDC2: MMP12hi	139877	DC	fine		139,877
+CTCL	cDC2: EREG+CCR7+	2503	DC	fine		
+CTCL	cDC2_cycling	5493	DC	fine		
+CTCL	MigDC (cDC2)	40469	DC	fine		
+CTCL	pDC	38001	DC	fine		
+CTCL	LC	17898	DC	fine	REVIEW	Langerhans cell - same call as in skin
+CTCL	F1: Superficial	252621	fibroblast	fine		252,621
+CTCL	F2: Universal	174413	fibroblast	fine		
+CTCL	F2/3: Perivascular	74949	fibroblast	fine		
+CTCL	F3: FRC-like	114888	fibroblast	fine	KEY	114,888 vs 13,425 in skin - 8x. The T-zone fibroblast; the T-zone arm of the aggregate phenotype
+CTCL	F4: DS_DPEP1+	4457	fibroblast	fine		
+CTCL	Pericyte1	47572	pericyte	fine		
+CTCL	Pericyte2_VSMC	35164	pericyte	fine	REVIEW	pericyte/VSMC hybrid - same call as skin
+CTCL	Smooth muscle	18262	SMC	coarse		
+CTCL	VE1_Art	17956	endothelial	fine		
+CTCL	VE2	2516	endothelial	fine		
+CTCL	VE3_Ven	141061	endothelial	fine		
+CTCL	LE	40419	endothelial	fine	REVIEW	lymphatic - keep consistent with lung and ccRCC
+CTCL	KC	41217	epithelial	coarse		
+CTCL	KC1	163235	epithelial	fine		
+CTCL	KC2/3_cycling	36538	epithelial	fine		
+CTCL	KC3	357990	epithelial	fine		357,990
+CTCL	KC4	52939	epithelial	fine		
+CTCL	KC5	16311	epithelial	fine		
+CTCL	KC1-2_cycling	79206	epithelial	fine		
+CTCL	KC_HF: ORS0	29092	epithelial	fine		
+CTCL	KC_Sebocyte_DuctInner	16332	epithelial	fine		
+CTCL	KC_Sebocyte_GlandBasal	2401	epithelial	fine		
+CTCL	Sweat gland	30173	epithelial	fine		
+CTCL	Sweat gland channel outer	24292	epithelial	fine		
+CTCL	Sweat gland channel inner	5690	epithelial	fine		
+CTCL	nmSchwann	30897	neural	fine		
+CTCL	mSchwann	88	neural	fine		
+CTCL	ASIC2+_Mechanoreceptor	82004	neural	fine		82,004 - not present in the skin vocabulary
+CTCL	Melanocyte	29511	other	fine		
+CTCL	Adipocyte	7760	other	fine		
+CTCL	Merkel cell	26	other	fine		
+CTCL	Cartilage	23	other	fine		23 cells
