@@ -27,6 +27,12 @@ import pandas as pd
 import tls_common as tc
 from celltype_map import CROSS_ORGAN, load_map
 
+
+def _in(path):
+    """Absolute paths as given; relative resolved under out_root, since cell_tile_join.py
+    writes through tc.out_path onto lustre while the code runs from the checkout on NFS."""
+    return str(path) if str(path).startswith("/") else str(tc.resolve(str(path)))
+
 # Columns expected on the per-cell table: one row per annotated cell.
 NEEDED = ["cell_id", "tissue", "section", "niche", "source_label"]
 
@@ -116,8 +122,9 @@ def main():
     ap.add_argument("--out", default="archetype/features")
     a = ap.parse_args()
 
-    cells = (pd.read_parquet(a.cells) if a.cells.endswith(".parquet")
-             else pd.read_csv(a.cells, sep="\t"))
+    cp = _in(a.cells)
+    cells = (pd.read_parquet(cp) if cp.endswith(".parquet")
+             else pd.read_csv(cp, sep="\t"))
     missing = [c for c in NEEDED if c not in cells.columns]
     if missing:
         raise SystemExit(f"--cells lacks {missing}; has {list(cells.columns)}")

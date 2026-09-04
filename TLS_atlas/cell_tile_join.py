@@ -49,6 +49,16 @@ SUFFIX = re.compile(r"[-_]s\d+$", re.I)
 TILE_UM = tc.fov * mpp          # 256 px * 0.5 um/px = 128 um, the SIGMMA grid
 
 
+def _in(path):
+    """Read paths: absolute as given, relative resolved under out_root (then in_root).
+
+    `cell_tile_join.py` writes through `tc.out_path`, so its outputs live under out_root on
+    lustre while the code runs from the checkout on NFS. A bare `pd.read_parquet("archetype/
+    cells_CTCL.parquet")` therefore looks in the wrong filesystem and fails.
+    """
+    return str(path) if str(path).startswith("/") else str(tc.resolve(str(path)))
+
+
 def _read_cols(path, want):
     """The named columns as strings, from an h5ad's obs or from a csv/tsv.
 
@@ -157,6 +167,9 @@ def main():
                     help="fraction of our sections that must join")
     ap.add_argument("--strict", action="store_true",
                     help="abort below --min-match instead of warning")
+    ap.add_argument("--min-labelled-frac", type=float, default=0.02,
+                    help="drop a section whose matched cells are below this fraction of its "
+                         "cells: that is a wrong section match, not a sparse annotation")
     ap.add_argument("--merged-ok", action="store_true",
                     help="also accept donated values that concatenate our section names")
     ap.add_argument("--out", required=True)
@@ -216,7 +229,7 @@ def main():
         print("  !! " + msg)
 
     by_section = {s: g for s, g in ann.groupby("annot_section", sort=False)}
-    out, no_cells, unmatched = [], [], []
+    out, no_cells, unmatched, spurious = [], [], [], []
     for r in rows.itertuples():
         key = lut.get(r.sample_name)
         if key is None:
@@ -239,6 +252,15 @@ def main():
             "tile_y": (xy[:, 1] // tc.fov).astype(np.int32) * tc.fov,
         })
         m = tile.merge(sub[["cell_id", "source_label"]], on="cell_id", how="inner")
+        # A name match that yields almost no cells is a WRONG match, not a sparse one. Lung's
+        # -sNN trim matched `TB16_0266_RLL_Q-S6` to a different physical section and picked up
+        # 170 coincidental cell-id collisions out of 695,769 cells; four skin sections came
+        # back with exactly 1 cell. Real sections land at ~100%, spurious ones three orders of
+        # magnitude below, so any floor in between separates them cleanly.
+        frac = len(m) / max(len(ids), 1)
+        if frac < a.min_labelled_frac:
+            spurious.append((r.sample_name, len(m), len(ids)))
+            continue
         if m.empty:
             no_cells.append(r.sample_name)
             continue
@@ -258,10 +280,16 @@ def main():
     if no_cells:
         print(f"  {len(no_cells)} sections matched by name but shared no cell_id: "
               f"{no_cells[:5]} -- likely a cell-id namespace difference, not an empty section")
+    if spurious:
+        print(f"  {len(spurious)} sections DROPPED as wrong matches (below "
+              f"{a.min_labelled_frac:.0%} of their cells labelled):")
+        for name, got, tot in spurious[:8]:
+            print(f"     {name}: {got:,} of {tot:,} ({got/max(tot,1):.2%})")
 
     if a.niches:
-        nb = (pd.read_parquet(a.niches) if a.niches.endswith(".parquet")
-              else pd.read_csv(a.niches, sep="\t"))
+        np_ = _in(a.niches)
+        nb = (pd.read_parquet(np_) if np_.endswith(".parquet")
+              else pd.read_csv(np_, sep="\t"))
         need = ["section", "tile_x", "tile_y", "niche"]
         missing = [c for c in need if c not in nb.columns]
         if missing:

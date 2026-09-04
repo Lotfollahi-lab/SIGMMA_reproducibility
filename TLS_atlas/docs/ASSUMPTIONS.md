@@ -109,7 +109,7 @@ no-op on rows and only the section join should reduce the count. Confirm the
 **If false:** either we are keeping non-MF cells, or dropping MF cells that are labelled
 something else.
 
-## A6 — Donated labels are usable as cell *states* across tissues · **UNVERIFIED**
+## A6 — Donated labels are usable as cell *states* · **TESTED 2026-09-04: NO. They are noise.**
 
 When no sub-clustering has run, `archetype_features.py` sets `state = source_label`. So a
 feature is named e.g. `state|macrophage|Mac2`, and `Mac2` from CTCL is treated as the same
@@ -124,9 +124,29 @@ and the two tissues will differ on every state feature *by construction*.
 sub-clustering (stage 2 proper) and compare. If archetypes separate by tissue in the first and
 not the second, the label-as-state shortcut was doing it.
 
-**If false:** archetypes cluster by annotator rather than by biology. **This is why stage 2
-(pooled sub-clustering) is not optional**, and the shortcut is only for the single-tissue dry
-run.
+**Result (job 194577, CTCL alone, 125 aggregate-enriched niches).** The state block does not
+merely add nothing — it actively degrades the partition:
+
+| feature set | features | K | silhouette | PERMANOVA R² |
+|---|---|---|---|---|
+| state (labels-as-states) | 50 | 33 (top of the scanned range) | 0.255 | 0.717 |
+| density | 17 | 21 | **0.399** | **0.805** |
+| both | 67 | 30 | 0.254 | 0.700 |
+
+`both` scores *below* `state`, and `state` picks a K at the boundary of a 3-40 scan, which is
+what an unstable partition looks like. The state block is 50 features at 24.3% NaN, median
+filled; 17 clean density features beat all of it.
+
+**So the shortcut is dead, and this was tested on ONE tissue where the vocabulary is
+internally consistent** — across four annotators it can only be worse. Pooled Leiden
+sub-clustering (stage 2 proper) is now required, not optional, before any state feature is
+used or any cross-tissue claim is made.
+
+**One confound to keep in view:** density-only winning is partly circular. Niches were
+clustered on tile embeddings that encode expression, and the density features are the most
+direct summary of composition, so they are closer to the clustering objective than the state
+features are. "Density wins" may therefore be partly "the state block is badly built" rather
+than "abundance is the right biology". Re-running after stage 2 is what separates the two.
 
 ## A7 — Category assignments where one label could go two ways · **decided, not measured**
 

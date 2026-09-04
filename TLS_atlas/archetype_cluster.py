@@ -44,7 +44,7 @@ def prep(df):
                         columns=x.columns)
 
 
-def choose_k(x, kmin=3, kmax=20):
+def choose_k(x, kmin=3, kmax=40):
     """TERRA's rule: best cosine silhouette with no singleton cluster."""
     z = linkage(x.to_numpy(), method="ward")
     rows = []
@@ -59,6 +59,9 @@ def choose_k(x, kmin=3, kmax=20):
     if ok.empty:
         raise SystemExit(f"every K produced a singleton cluster:\n{scan}")
     best = int(ok.loc[ok.silhouette.idxmax(), "k"])
+    if best == int(ok.k.max()):
+        print(f"    !! best K = {best} is the TOP of the scanned range, so the optimum may "
+              f"lie beyond it. Raise kmax before trusting this K.")
     return z, best, scan
 
 
@@ -169,7 +172,7 @@ def main():
                 ("both", state.join(dens))]]
     s = pd.DataFrame(summary)
     s.to_csv(tc.out_path(f"{a.out}_comparison.tsv"), sep="\t", index=False)
-    print("\n" + s.to_markdown(index=False))
+    print("\n" + s.to_string(index=False))
     print("\n  `both` must beat `state` for the density block to be earned.")
 
 

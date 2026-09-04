@@ -50,6 +50,17 @@ K = 15
 N_PROJ = 100
 
 
+def _in(path):
+    """Read paths: absolute as given, relative resolved under out_root (then in_root).
+
+    `cell_tile_join.py` writes through `tc.out_path`, so its outputs live under out_root on
+    lustre while the code runs from the checkout on NFS. A bare `pd.read_parquet("archetype/
+    cells_CTCL.parquet")` therefore looks in the wrong filesystem and fails.
+    """
+    return str(path) if str(path).startswith("/") else str(tc.resolve(str(path)))
+
+
+
 def load_bank(tissue, keys):
     """Every tile of one tissue: section, x_start, y_start, and the concatenated embedding."""
     p = tc.bank_dir / f"{tissue}.h5"
@@ -202,7 +213,7 @@ def main():
     if a.cells:
         from celltype_map import load_map
         cmap = load_map("docs/CELLTYPE_MAP.tsv").set_index(["tissue", "source_label"])
-        parts = [pd.read_parquet(c) for c in a.cells]
+        parts = [pd.read_parquet(_in(c)) for c in a.cells]
         cells = pd.concat(parts, ignore_index=True)
         cells = cells.join(cmap[["category"]], on=["tissue", "source_label"])
         ly = (cells[cells.category.isin(["B", "T", "plasma"])]
