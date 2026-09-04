@@ -37,23 +37,53 @@ import argparse
 import numpy as np
 import pandas as pd
 
+import re
+
 import tls_common as tc
 from detect_tls_section import mpp
 from plot_section import cell_ids, h5_obs
 
+# A trailing serial-section number, either separator: `_s4`, `-S6`, `-s16`.
+SUFFIX = re.compile(r"[-_]s\d+$", re.I)
+
 TILE_UM = tc.fov * mpp          # 256 px * 0.5 um/px = 128 um, the SIGMMA grid
 
 
-def annot_table(path, section_col, label_col, cell_id_col, filters):
-    """The donated annotation as annot_section / source_label / cell_id. Reads obs only."""
-    want = [section_col, label_col, cell_id_col] + [f.split("=", 1)[0] for f in filters]
+def _read_cols(path, want):
+    """The named columns as strings, from an h5ad's obs or from a csv/tsv.
+
+    Two containers, because the annotations arrived in both: ccRCC, CTCL and skin as h5ad,
+    lung and adrenocortical as csv. The csv path reads in chunks with `usecols` and converts
+    to categoricals -- lung is 28M rows, and holding four object-dtype string columns over
+    that is several times the memory of the categorical form.
+    """
+    if str(path).endswith((".csv", ".tsv", ".csv.gz", ".tsv.gz")):
+        sep = "\t" if ".tsv" in str(path) else ","
+        head = pd.read_csv(path, sep=sep, nrows=0)
+        missing = [c for c in want if c not in head.columns]
+        if missing:
+            raise SystemExit(f"{path} has no column(s) {missing}; it has "
+                             f"{list(head.columns)[:12]}")
+        parts = [chunk.astype(str).astype("category") for chunk in
+                 pd.read_csv(path, sep=sep, usecols=list(want), dtype=str,
+                             chunksize=2_000_000)]
+        d = pd.concat(parts, ignore_index=True)
+        return {c: d[c].astype(str) for c in want}
+
     cols = {}
-    for c in dict.fromkeys(want):
+    for c in want:
         v = h5_obs(path, c)
         if v is None:
             raise SystemExit(f"{path} has no obs column `{c}`")
         cols[c] = pd.Series(np.asarray(v)).astype(str)
-    d = pd.DataFrame(cols)
+    return cols
+
+
+def annot_table(path, section_col, label_col, cell_id_col, filters):
+    """The donated annotation as annot_section / source_label / cell_id."""
+    want = list(dict.fromkeys([section_col, label_col, cell_id_col]
+                              + [f.split("=", 1)[0] for f in filters]))
+    d = pd.DataFrame(_read_cols(path, want))
 
     for f in filters:
         k, v = f.split("=", 1)
@@ -90,13 +120,30 @@ def match_sections(ours, theirs):
             if o not in exact and o.lower() in collisions:
                 folded[o] = collisions[o.lower()][0]
 
+    # A trailing serial-section number that only OUR side carries: lung's annotation says
+    # `TB16-0266_LUL_I` where the bank says `TB16-0266_LUL_I_s4`. Separator varies (_s4,
+    # -S6). Applied only when no two of our names trim to the same base -- ccRCC has 8 such
+    # collisions and its variants are genuinely different sections (D35 addendum), so
+    # trimming there would join one annotation to two sections.
+    trimmed, trim_collisions = {}, {}
+    bases = {}
+    for o in ours:
+        bases.setdefault(SUFFIX.sub("", o).lower(), []).append(o)
+    trim_collisions = {k: v for k, v in bases.items() if len(v) > 1}
+    if not trim_collisions:
+        for o in ours:
+            b = SUFFIX.sub("", o).lower()
+            if o not in exact and o not in folded and b in collisions:
+                trimmed[o] = collisions[b][0]
+
     merged = {}
     for t in theirs:                       # skin joins two of our sections with "_"
         if "_" in t:
             for part in t.split("_"):
-                if part in ours and part not in exact and part not in folded:
+                if part in ours and part not in exact and part not in folded \
+                        and part not in trimmed:
                     merged[part] = t
-    return exact, folded, merged, ambiguous
+    return exact, folded, trimmed, merged, ambiguous, trim_collisions
 
 
 def main():
@@ -132,16 +179,26 @@ def main():
           f"{ann.source_label.nunique()} labels")
 
     ours = set(rows.sample_name)
-    exact, folded, merged, ambiguous = match_sections(ours, ann.annot_section.unique())
+    (exact, folded, trimmed, merged,
+     ambiguous, trim_collisions) = match_sections(ours, ann.annot_section.unique())
     lut = dict(exact)
     lut.update(folded)
+    lut.update(trimmed)
     if a.merged_ok:
         lut.update(merged)
     frac = len(lut) / len(ours)
     print(f"  section join: {len(exact)} exact"
           + (f", {len(folded)} on case alone" if folded else "")
+          + (f", {len(trimmed)} on a trailing -sNN we carry and they do not" if trimmed else "")
           + (f", {len(merged)} via concatenated donated names" if merged else "")
           + f" -> {len(lut)} of {len(ours)} ({frac:.0%})")
+    if trimmed:
+        print(f"     the -sNN matches are a GUESS about which section they annotated. Check "
+              f"the per-section labelled % below: a wrong guess shows up as a low one.")
+    if trim_collisions:
+        print(f"  suffix trimming not attempted: {len(trim_collisions)} of our name groups "
+              f"differ only by -sNN (e.g. {sorted(trim_collisions.values())[0]}), and those "
+              f"are different sections, so trimming would double-count one annotation.")
     if ambiguous:
         print(f"  !! case folding disabled: {len(ambiguous)} donated names collide when "
               f"lowercased (e.g. {list(ambiguous.values())[0]}). Exact matching only, "

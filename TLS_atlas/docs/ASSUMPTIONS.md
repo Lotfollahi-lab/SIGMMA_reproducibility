@@ -1,0 +1,154 @@
+# Assumptions in the TERRA-like archetype pipeline
+
+**Update rule: overwritten, always current.** One row per assumption the code makes about the
+data that is *not* provable from the data alone. Decisions live in
+[DECISIONS.md](DECISIONS.md) — a decision is settled, an assumption is load-bearing and could
+still be wrong.
+
+Every entry says how to check it and what breaks if it is false. An assumption with no check
+written down is the one that quietly dies.
+
+| status | meaning |
+|---|---|
+| **VERIFIED** | measured, or read off the code that produced the data |
+| **PARTIAL** | consistent with what we have measured, but not directly tested |
+| **UNVERIFIED** | asserted by the code and never tested. Read these first |
+
+---
+
+## A1 — Tile geometry: a cell belongs to the 256-px tile containing it · **VERIFIED**
+
+`cell_tile_join.py` assigns `tile_x = (x // 256) * 256` from `obsm/spatial`.
+
+**Why it holds.** `tls_common.snap_tiles` computes the bank's own tile corners as
+`(int(x0) // size) * size` with `size = tc.fov = 256`, and `Bank.__init__` keys its rows on
+`(section_id, x_start, y_start)`. `Bank.fetch` is called with coordinates derived from
+`tc.read_spatial(...)[0]`, i.e. the same `obsm/spatial` frame, and finds rows. So the grid
+origin, the step and the coordinate frame all match — this is read off the code that built
+the bank, not assumed.
+
+**Residual check, once the niche table exists:** the fraction of `(section, tile_x, tile_y)`
+triples from the join that are present in the bank. Anything much below 100% means the frames
+have drifted for some tissue.
+
+**If false:** every cell is in the wrong niche and nothing downstream means anything.
+
+## A2 — `mpp = 0.5` for all tissues · **PARTIAL**
+
+`detect_tls_section.mpp = 0.5`, so a 256-px tile is called 128 µm.
+
+**Consequence is smaller than it looks.** The tile grid is computed in *pixels*, so `mpp` does
+not affect which tile a cell lands in. It affects only µm-denominated statements: the
+"128 µm tile" in every caption, and `--min-area-um2` in the detector.
+
+**Check:** each Xenium run's own pixel size, from the run metadata rather than from our code.
+
+**If false for some tissue:** the tile is a different physical size there, so tile-level
+density is not comparable across tissues — which matters because our density block is exactly
+that.
+
+## A3 — Section matching by case fold · **VERIFIED for CTCL**
+
+CTCL's donated `sample_id` writes `S7` where the bank writes `s7`. `match_sections` folds case,
+but only when no two donated names collide when lowercased (0 collisions for CTCL).
+
+**Why it holds.** It recovered 31 sections, and those sections then matched cells on `cell_id`
+— a wrong section mapping would have produced few or no cell-id matches.
+
+**If false:** cells joined to the wrong slide. The per-section "N of M cells labelled (%)" line
+is the detector for this.
+
+## A4 — Section matching by trimming a trailing `-sNN` · **UNVERIFIED** ← read this one
+
+Lung's annotation says `TB16-0266_LUL_I`; the bank says `TB16-0266_LUL_I_s4`. `match_sections`
+trims a trailing `[-_]s\d+` — **but only when no two of our names trim to the same base**.
+
+**This is a guess about which physical section they annotated.** D35 established that `-sNN` is
+a real serial-section number: `CV1-KID-0-FT-1` has 62,947 cells against `CV1-KID-0-FT-1-s5`'s
+87,470. So for ccRCC, where 8 name groups collide, trimming is disabled and the code says so.
+For lung the bases are distinct, so the trim is applied — on the assumption that the annotation
+covers the one section we hold from that block, under a shortened name.
+
+**Check:** the per-section labelled percentage in `logs/ct_lung.*.out`. A section matched by
+trim but showing a low percentage means the wrong section was matched. Also ask dp26 directly:
+does `sample_id` identify the block or the section?
+
+**If false:** lung cells are joined to a section they did not come from, and because Xenium
+cell ids can coincide between sections of one run, this can produce *wrong* matches rather than
+zero matches.
+
+## A5 — `disease=MF` keeps everything we want from the CTCL object · **PARTIAL**
+
+The object holds 3,789,030 cells against 2,926,601 in our 78 sections, so it is filtered before
+use.
+
+**Check:** `disease` was measured single-valued MF on 2026-09-03, so the filter should be a
+no-op on rows and only the section join should reduce the count. Confirm the
+`--filter disease=MF: N -> M` line in the log shows no drop.
+
+**If false:** either we are keeping non-MF cells, or dropping MF cells that are labelled
+something else.
+
+## A6 — Donated labels are usable as cell *states* across tissues · **UNVERIFIED**
+
+When no sub-clustering has run, `archetype_features.py` sets `state = source_label`. So a
+feature is named e.g. `state|macrophage|Mac2`, and `Mac2` from CTCL is treated as the same
+state as `Mac2` from skin.
+
+**Why it is shaky.** Four annotators, four label sets. CTCL and skin share Lloyd Steele's
+vocabulary so their states really are comparable; lung's `cellassign` classes and ccRCC's
+`level_3_cell_type` are independent, so a lung state and a ccRCC state never coincide by name
+and the two tissues will differ on every state feature *by construction*.
+
+**Check:** run the pipeline once with `state = source_label` and once after pooled Leiden
+sub-clustering (stage 2 proper) and compare. If archetypes separate by tissue in the first and
+not the second, the label-as-state shortcut was doing it.
+
+**If false:** archetypes cluster by annotator rather than by biology. **This is why stage 2
+(pooled sub-clustering) is not optional**, and the shortcut is only for the single-tissue dry
+run.
+
+## A7 — Category assignments where one label could go two ways · **decided, not measured**
+
+Recorded as D31 and D32. Listed here because each is a judgement that a reviewer could dispute:
+
+| label | assigned to | basis |
+|---|---|---|
+| `Classical monocyte`, `Monocyte` | macrophage (state) | absent from ccRCC, so cannot be a category |
+| `LC` (Langerhans) | DC (state) | present only in the two skin tissues |
+| `NKT cell` | T (state) | 787 cells, lung only |
+| `Fibromyocyte` | SMC (state) | smooth-muscle-derived; lineage over function |
+| `Pericyte2_VSMC` | pericyte (state) | VSMC-leaning end of the pericyte continuum |
+| `Lymphatic endothelial cell`, `LE`, `Lymphatic vasculature` | **lymphatic** (own category) | recurs in 4 of 4 core tissues |
+
+**Check:** `*_labelmap.tsv` beside every feature matrix records what fed what, so any of these
+can be revisited without re-deriving the mapping.
+
+## A8 — Skin's B compartment is real · **UNVERIFIED, and it undermines a control**
+
+Skin's annotation gives **80 B cells in 910,640**; CTCL, the same tissue type under the same
+reference vocabulary, gives **116,241**. Three orders of magnitude.
+
+Skin is the negative control for the whole analysis, and that role rests on it having no B
+compartment.
+
+**Check:** join skin against Ciro's object (same vocabulary, `majority_reference`) and compare
+the B call cell-for-cell with Steele's `lvl5_annotation_new13`.
+
+**If false** — if skin's B cells are simply under-called — skin is not a valid negative
+control, and the detector's clean 0-of-34 result in skin needs re-reading. Note the detector
+result itself rests on *total lymphoid* fraction (2.6%, no tile reaching 50%), not on the B
+count, so that number survives either way.
+
+## A9 — The 128 µm tile is the right unit for a lymphoid aggregate · **UNVERIFIED**
+
+TERRA tokenised a cell plus its spatial neighbours; we use a fixed 128 µm square, because that
+is what SIGMMA embedded.
+
+**Check:** aggregate diameters in the literature run 100–500 µm, so one tile is smaller than
+one structure and an aggregate spans several tiles. Whether a niche should therefore be a
+*group* of adjacent tiles rather than a single tile is an open design question — TERRA's
+`>= 2,500 cells` floor implies their niches were much larger than one tile.
+
+**If false:** niches are sub-structural, and archetypes describe parts of aggregates rather
+than aggregates. Testable by comparing archetype assignments at micro / meso / macro scale.
