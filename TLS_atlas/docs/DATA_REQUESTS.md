@@ -228,9 +228,9 @@ Two things *not* to ask, because inspection settled them:
 
 ### cs59 (Ciro Ramirez Suastegui) — CTCL coverage
 
-58 of our 78 sections join. Both sides hold 78, made of different sections.
+58 of the 78 sections in `bank/CTCL.h5` join. Both sides hold 78, made of different sections.
 
-> Hi Ciro — thanks again for the MF object, the join worked and I have 58 of our 78 sections
+> Hi Ciro — thanks again for the MF object, the join worked and I have 58 of the 78 sections in `bank/CTCL.h5`
 > covered. Two gaps I'd like to close. First, your `sample_id` includes 20 sections we don't
 > hold at all — DG14, DG16, DG18, DG19, DG21, DG35, and DG37 through DG45. Are those Xenium
 > runs available to us? That would take the annotated set from 58 to 78. Second, 20 sections
@@ -248,7 +248,7 @@ Two things *not* to ask, because inspection settled them:
 > match. Eleven of the sections in your object are DI donors — DI10, DI12 and DI13 — and no
 > DI donor exists anywhere in our corpus, which only has CV1 to CV9. Are DI part of the same
 > cohort, and can we ingest those Xenium runs? That would take us from 33 to 44 annotated
-> sections. Separately, the 21 sections of ours with no counterpart are mostly extra serial
+> sections. Separately, the 21 bank sections with no counterpart are mostly extra serial
 > sections from blocks you did annotate (e.g. we hold CV1-KID-0-FT-1-s5 alongside
 > CV1-KID-0-FT-1) — no action needed, I just want to confirm those were one-section-per-block
 > by design.
@@ -271,27 +271,27 @@ people, and the crosswalk may exist with neither.
 
 Checked first, so don't re-check: `sanger_MANIFEST.csv` has columns `sample_name`,
 `hematoxylin_eosin_image`, `index`, `spatial_preprocessed`, `annotation`. Its 16 lung rows use
-**our** long form, and the `annotation` column is **NaN for every one**. There is no crosswalk
+the bank's long form, and the `annotation` column is **NaN for every one**. There is no crosswalk
 in the manifest.
 
 ### Where each name comes from
 
-| side | file | field | owner |
+| role | file | field | owner |
 |---|---|---|---|
-| ours | `/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/corpus_sections_all.csv` | `sample_name` | us, but copied from ↓ |
-| ours, true origin | `/nfs/team361/dj16/projects/SIGMMA/outputs/cross_tissue_retrieval/sigmma_dense_attnpool_gex_svg_a01/36852/embeddings_step2000_allsplit/{lung,skin}.h5` (symlinked as `zh4/SIGMMA/TLS/bank/*.h5`) | `section_id` dataset | **dj16** |
-| ours, CTCL only | `/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/bank/CTCL.h5` (a real file, built here) | `section_id` | us, via `extract_ctcl_acc_bank.py` |
+| section index | `ss69/TLS/corpus_sections_all.csv` | `sample_name` | built here, names copied from the bank ↓ |
+| **embedding bank** | `/nfs/team361/dj16/projects/SIGMMA/outputs/cross_tissue_retrieval/sigmma_dense_attnpool_gex_svg_a01/36852/embeddings_step2000_allsplit/{lung,skin}.h5` (symlinked as `zh4/SIGMMA/TLS/bank/*.h5`) | `section_id` dataset | **dj16** |
+| embedding bank, CTCL | `/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/bank/CTCL.h5` (a real file, built here) | `section_id` | us, via `extract_ctcl_acc_bank.py` |
 | path crosswalk | `/lustre/scratch126/cellgen/lotfollahi/dj16/data/sanger_in_house_xenium/sanger_MANIFEST.csv` | `sample_name` | **dj16** |
-| theirs, lung | `/nfs/pam_01/team348/dp26/Xenium_Lung_PA/cellassign_result/cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv` | `sample_id` (28 values) | **dp26** (Duy Pham), via Amir |
-| theirs, skin | `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad` | obs `xenium_id` (63 values) | annotated by **Lloyd Steele**, but this copy lives in **mm58**'s project — may be stale |
-| theirs, CTCL | `/lustre/scratch126/cellgen/lotfollahi/ss69/mf_xe_v2_20260825_3d675be33d.h5ad` | obs `sample_id` (78 values) | **cs59** (Ciro) |
-| theirs, ccRCC | `/nfs/team361/cl35/Mintflow/adata_st.h5ad` | obs `batch_renamed` (50 values) | **Danyial**, via **cl35** (Carlo) |
+| **lung annotation** | `/nfs/pam_01/team348/dp26/Xenium_Lung_PA/cellassign_result/cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv` | `sample_id` (28 values) | **dp26** (Duy Pham), via Amir |
+| **skin annotation** | `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad` | obs `xenium_id` (63 values) | annotated by **Lloyd Steele**, but this copy lives in **mm58**'s project — may be stale |
+| **CTCL annotation** | `/lustre/scratch126/cellgen/lotfollahi/ss69/mf_xe_v2_20260825_3d675be33d.h5ad` | obs `sample_id` (78 values) | **cs59** (Ciro) |
+| **ccRCC annotation** | `/nfs/team361/cl35/Mintflow/adata_st.h5ad` | obs `batch_renamed` (50 values) | **Danyial**, via **cl35** (Carlo) |
 
 ### LUNG — 4 of 16 sections joined. Ask dp26.
 
 Their `sample_id` drops both the block letter and the section number:
 
-| ours (dj16's bank) | nearest theirs (dp26) |
+| `bank/lung.h5` `section_id` | nearest value in dp26's CSV `sample_id` |
 |---|---|
 | `TB16-0266_RML_O-S6` | `TB16-0266_RML` |
 | `TB16-1337_LLL_C-S5` | `TB16-1337_LLL` |
@@ -309,14 +309,14 @@ Not automatable: their 28 values are internally inconsistent — some carry a bl
 
 > **Ask dp26:** does `sample_id` identify the **lobe/block** or the **individual section**? If
 > the lobe, `TB16-0266_RML` covers our `TB16-0266_RML_O-S6` and lung goes from 4 usable
-> sections to 14. If the section, then 22 of your values are runs we do not hold — can we have
+> sections to 14. If the section, then 22 of your values are runs absent from the bank — can we have
 > them?
 
 ### SKIN — 18 of 84 sections joined. Decodable; ask only to confirm.
 
 Their `xenium_id` merges **pairs** of our sections, in two forms:
 
-| ours (two sections) | theirs (one name) | form |
+| `bank/skin.h5` `section_id` (two sections) | `adata_xenium.h5ad` `xenium_id` (one value) | form |
 |---|---|---|
 | `BK24-SKI-28-FO-1-s3` + `BK24-SKI-28-FO-2-s3` | `BK24-SKI-28-FO-1-2-S3` | two FO numbers, one section |
 | `BK25-SKI-27-FO-2-s3` + `BK25-SKI-27-FO-4-s3` | `BK25-SKI-27-FO-2-4-S3` | two FO numbers, one section |
@@ -355,37 +355,38 @@ and costs one line to answer.
 > Hi Duy — I'm joining your lung cellassign annotation onto the SIGMMA embedding bank for a
 > cross-organ lymphoid-aggregate analysis, and I'm stuck on one naming question.
 >
-> Your file: `/nfs/pam_01/team348/dp26/Xenium_Lung_PA/cellassign_result/cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv`,
-> column `sample_id` — 28 distinct values.
-> Our side: `section_id` in dj16's bank, e.g. `TB16-0266_RML_O-S6`.
+> The two files disagree on section names:
+> - `cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv`, column `sample_id` — 28 values, e.g. `TB16-0266_RML`
+> - dj16's `embeddings_step2000_allsplit/lung.h5`, dataset `section_id` — e.g. `TB16-0266_RML_O-S6`
 >
-> Your names look like ours with the block letter and section number removed —
-> `TB16-0266_RML` against our `TB16-0266_RML_O-S6`. **Does `sample_id` identify the lobe/block,
-> or one specific section?** If it's the lobe, I can attribute your labels to the section we
-> hold from that block and go from 4 usable sections to 14. If it's a section, then 22 of your
-> values are runs we don't have banked — could we get those?
+> The `sample_id` values read like the `section_id` values with the block letter and section
+> number removed. **Does `sample_id` identify the lobe/block, or one specific section?** If the
+> lobe, I can attribute the labels to whichever section is in the bank for that block, taking
+> the analysis from 4 usable sections to 14. If a specific section, then 22 `sample_id` values
+> have no counterpart in `lung.h5` — could we get those runs?
 >
 > One thing that makes me unsure it's a simple rule: some of your values do carry a block
 > letter (`TB17_0361_LUL_N`, `TB16_0266_LLL_K`) and others don't (`TB16-1337_LLL`), so I'd
-> rather not guess. I already checked dj16's `sanger_MANIFEST.csv` for a crosswalk — its lung
-> rows use the long form and its `annotation` column is empty, so it doesn't answer this.
+> rather not guess. I already checked `sanger_MANIFEST.csv` for a crosswalk — its lung rows use
+> the long form and its `annotation` column is empty, so it doesn't answer this.
 
 ### 2 · Lloyd Steele — skin, `xenium_id`. via Carlo
 
 > Hi Lloyd — I'm using your skin Xenium annotation for a lymphoid-aggregate analysis and have
 > two quick questions.
 >
-> The copy I'm reading is
+> The file I'm reading is
 > `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad`,
 > using obs `lvl5_annotation_new13` and `xenium_id` (63 values). **Is that copy current, or
 > should I take the object from you directly?** It sits inside someone else's project so I
 > can't tell how old it is.
 >
-> Second, `xenium_id` seems to merge pairs of the bank's sections. I see
-> `BK24-SKI-28-FO-1-2-S3` where the bank has `BK24-SKI-28-FO-1-s3` and `-FO-2-s3` separately,
-> and `BK30-SKI-28-FO-1-S3-4` where it has `-FO-1-s3` and `-FO-1-s4`. **Does that mean the two
-> were annotated together on one slide?** If so I'll treat them as one unit — I just want to be
-> sure I'm not assigning your labels to the wrong tissue.
+> Second, `xenium_id` seems to merge pairs of the section names in dj16's
+> `embeddings_step2000_allsplit/skin.h5`. `adata_xenium.h5ad` has `BK24-SKI-28-FO-1-2-S3` where
+> `skin.h5` has `BK24-SKI-28-FO-1-s3` and `BK24-SKI-28-FO-2-s3` separately, and
+> `BK30-SKI-28-FO-1-S3-4` where `skin.h5` has `-FO-1-s3` and `-FO-1-s4`. **Does that mean the
+> two were annotated together on one slide?** If so I'll treat them as one unit — I just want
+> to be sure the labels don't land on the wrong tissue.
 >
 > Related and separate: the annotation gives **80 B cells in 910,640**. Ciro's MF skin object,
 > using the same reference vocabulary, gives 116,241. I'd expect inflamed skin to have far
@@ -396,14 +397,14 @@ and costs one line to answer.
 
 > Hi Ciro — thanks again for the MF object
 > (`/lustre/scratch126/cellgen/lotfollahi/ss69/mf_xe_v2_20260825_3d675be33d.h5ad`). The join
-> worked: `majority_reference` gave me 58 of our 78 sections and 2.5M cells, keyed on
+> worked: `majority_reference` gave 58 of the 78 CTCL sections in dj16's bank and 2.5M cells, keyed on
 > `(sample_id, cell_id)` since `cell_id` alone repeats across sections.
 >
-> Two gaps. Your `sample_id` includes 20 sections we don't hold at all — DG14, DG16, DG18,
-> DG19, DG21, DG35, and DG37 through DG45. **Are those Xenium runs available to us?** That
-> would take the annotated set from 58 to 78. And 20 sections we do hold aren't in your
-> annotation — all the AX donors plus P677A. **Were those left out deliberately (QC, or not
-> MF), or just not annotated yet?**
+> Two gaps. `sample_id` includes 20 sections absent from `bank/CTCL.h5` — DG14, DG16, DG18,
+> DG19, DG21, DG35, and DG37 through DG45. **Are those Xenium runs available?** That would take
+> the annotated set from 58 to 78. And 20 sections that are in `CTCL.h5` have no `sample_id`
+> entry — all the AX donors plus P677A. **Were those left out deliberately (QC, or not MF), or
+> just not annotated yet?**
 >
 > Still open from before: what the cohort is — stage, treatment. I can analyse without it but
 > can't describe the dataset in a methods section.
@@ -415,18 +416,20 @@ and costs one line to answer.
 ### 4 · Danyial — ccRCC, `batch_renamed`. via Carlo (cl35)
 
 > Hi — I've joined the ccRCC annotation (`/nfs/team361/cl35/Mintflow/adata_st.h5ad`, obs
-> `level_3_cell_type`, keyed on `batch_renamed` + `cell_id`) onto the SIGMMA bank. 33 of our 54
-> sections match, 1.6M cells.
+> `level_3_cell_type`, keyed on `batch_renamed` + `cell_id`) onto dj16's
+> `embeddings_step2000_allsplit/renal_cell_carcinoma.h5`. 33 of its 54 sections match,
+> 1.6M cells.
 >
-> The one thing I can't resolve from the files: 11 of your sections are **DI** donors — DI10,
-> DI12, DI13 — and no DI donor exists anywhere in our corpus, which only has CV1 to CV9.
-> **Are DI part of the same cohort, and can we ingest those Xenium runs?** That would take us
-> from 33 to 44 annotated sections.
+> The one thing I can't resolve from the files: 11 `batch_renamed` values are **DI** donors —
+> DI10, DI12, DI13 — and no DI donor appears anywhere in the bank, which holds only CV1 to CV9.
+> **Are DI part of the same cohort, and can those Xenium runs be ingested?** That would take
+> the analysis from 33 to 44 annotated sections.
 >
-> The other 21 unmatched are ours, not yours: extra serial sections from blocks you did
-> annotate — we hold `CV1-KID-0-FT-1-s5` alongside `CV1-KID-0-FT-1`, and I confirmed they're
-> genuinely different sections (62,947 cells against 87,470), so no action needed. I just want
-> to check that one-section-per-block was the intent.
+> The other 21 unmatched sections are a bank-side thing, not an annotation gap:
+> `renal_cell_carcinoma.h5` holds extra serial sections from blocks that were annotated —
+> `CV1-KID-0-FT-1-s5` alongside `CV1-KID-0-FT-1` — and I confirmed those are genuinely
+> different sections (62,947 cells against 87,470), so no action needed. I just want to check
+> that one-section-per-block was the intent.
 
 ### 5 · dj16 — the bank's `section_id`
 
@@ -434,10 +437,11 @@ and costs one line to answer.
 > `/nfs/team361/dj16/projects/SIGMMA/outputs/cross_tissue_retrieval/sigmma_dense_attnpool_gex_svg_a01/36852/embeddings_step2000_allsplit/{lung,skin}.h5`
 > (via the symlinks in `zh4/SIGMMA/TLS/bank/`).
 >
-> Those ids are the long form, e.g. `TB16-0266_RML_O-S6`. The lung annotation I'm joining uses
-> a shorter form, `TB16-0266_RML`. **Do you know where the bank's `section_id` values
-> originate, and whether a shorter alias is recorded anywhere?** I checked
-> `sanger_MANIFEST.csv` — it uses the long form and its `annotation` column is empty.
+> Those ids are the long form, e.g. `TB16-0266_RML_O-S6`. dp26's lung annotation
+> (`cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv`, column `sample_id`)
+> uses a shorter form, `TB16-0266_RML`. **Do you know where `section_id` originates, and
+> whether a shorter alias is recorded anywhere?** I checked `sanger_MANIFEST.csv` — it uses the
+> long form and its `annotation` column is empty.
 >
 > If the long form comes straight from the Xenium output directory names, that's answer enough
 > and I'll take the question to the annotator instead.
