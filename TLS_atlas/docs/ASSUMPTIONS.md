@@ -58,7 +58,7 @@ but only when no two donated names collide when lowercased (0 collisions for CTC
 **If false:** cells joined to the wrong slide. The per-section "N of M cells labelled (%)" line
 is the detector for this.
 
-## A4 — Section matching by trimming a trailing `-sNN` · **UNVERIFIED** ← read this one
+## A4 — Section matching by trimming a trailing `-sNN` · **TESTED 2026-09-04: right 4 times, WRONG twice**
 
 Lung's annotation says `TB16-0266_LUL_I`; the bank says `TB16-0266_LUL_I_s4`. `match_sections`
 trims a trailing `[-_]s\d+` — **but only when no two of our names trim to the same base**.
@@ -69,13 +69,32 @@ a real serial-section number: `CV1-KID-0-FT-1` has 62,947 cells against `CV1-KID
 For lung the bases are distinct, so the trim is applied — on the assumption that the annotation
 covers the one section we hold from that block, under a shortened name.
 
-**Check:** the per-section labelled percentage in `logs/ct_lung.*.out`. A section matched by
-trim but showing a low percentage means the wrong section was matched. Also ask dp26 directly:
-does `sample_id` identify the block or the section?
+**Result (job 160622).** Of 6 lung sections matched by trim, 4 landed at **100%** labelled
+and 2 at **0%**:
 
-**If false:** lung cells are joined to a section they did not come from, and because Xenium
-cell ids can coincide between sections of one run, this can produce *wrong* matches rather than
-zero matches.
+| section | matched / total cells |
+|---|---|
+| `TB16-0266_LUL_I_s4` | 1,093,810 / 1,093,810 |
+| `TB16-0266_RUL_M_s2` | 1,405,602 / 1,405,602 |
+| `TB16-0507_LUL_E_S5` | 649,127 / 649,127 |
+| `TB16-0507_RUL_I_S5` | 516,823 / 516,823 |
+| `TB16_0266_RLL_Q-S6` | **170 / 695,769** |
+| `TB16_0507_LLL_G-S7` | **220 / 959,219** |
+
+So the trim matched a *name* but the wrong *section* twice, and picked up coincidental cell-id
+collisions rather than nothing — the exact failure this entry predicted. Note the pattern: the
+four that worked are `TB16-0266` (hyphen), the two that failed `TB16_0266` (underscore), so the
+donated names and ours disagree on the separator as well as the suffix. Four skin sections
+failed the same way, at "1 of 10,511 cells".
+
+**Now guarded.** `--min-labelled-frac` (default 0.02) drops any section whose matched cells fall
+below that fraction and lists it. Real sections sit near 100% and spurious ones three orders of
+magnitude below, so the floor separates them cleanly. The trim is therefore safe to keep, but
+**only because the guard is there** — remove it and this assumption silently injects wrong
+cells.
+
+**Still worth asking dp26:** does `sample_id` identify the block or the section? That decides
+whether the 10 unmatched lung sections are recoverable.
 
 ## A5 — `disease=MF` keeps everything we want from the CTCL object · **PARTIAL**
 

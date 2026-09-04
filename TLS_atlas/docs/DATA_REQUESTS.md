@@ -259,3 +259,87 @@ Two things *not* to ask, because inspection settled them:
 |---|---|---|---|
 | cs59 | 20 DG* runs; why AX excluded; cohort description | — | — |
 | Danyial / Carlo | DI donor runs; confirm one-section-per-block | — | — |
+
+---
+
+## Section-name chase table — 2026-09-04
+
+**Neither side of these mismatches is a name this project chose.** One side is dj16's
+embedding-bank section ids, the other is the annotator's. So for lung the person who knows
+what `sample_id` means (dp26) and the person who knows what `_O-S6` means (dj16) are different
+people, and the crosswalk may exist with neither.
+
+Checked first, so don't re-check: `sanger_MANIFEST.csv` has columns `sample_name`,
+`hematoxylin_eosin_image`, `index`, `spatial_preprocessed`, `annotation`. Its 16 lung rows use
+**our** long form, and the `annotation` column is **NaN for every one**. There is no crosswalk
+in the manifest.
+
+### Where each name comes from
+
+| side | file | field | owner |
+|---|---|---|---|
+| ours | `/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/corpus_sections_all.csv` | `sample_name` | us, but copied from ↓ |
+| ours, true origin | `/nfs/team361/dj16/projects/SIGMMA/outputs/cross_tissue_retrieval/sigmma_dense_attnpool_gex_svg_a01/36852/embeddings_step2000_allsplit/{lung,skin}.h5` (symlinked as `zh4/SIGMMA/TLS/bank/*.h5`) | `section_id` dataset | **dj16** |
+| ours, CTCL only | `/lustre/scratch126/cellgen/lotfollahi/zh4/SIGMMA/TLS/bank/CTCL.h5` (a real file, built here) | `section_id` | us, via `extract_ctcl_acc_bank.py` |
+| path crosswalk | `/lustre/scratch126/cellgen/lotfollahi/dj16/data/sanger_in_house_xenium/sanger_MANIFEST.csv` | `sample_name` | **dj16** |
+| theirs, lung | `/nfs/pam_01/team348/dp26/Xenium_Lung_PA/cellassign_result/cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv` | `sample_id` (28 values) | **dp26** (Duy Pham), via Amir |
+| theirs, skin | `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad` | obs `xenium_id` (63 values) | annotated by **Lloyd Steele**, but this copy lives in **mm58**'s project — may be stale |
+| theirs, CTCL | `/lustre/scratch126/cellgen/lotfollahi/ss69/mf_xe_v2_20260825_3d675be33d.h5ad` | obs `sample_id` (78 values) | **cs59** (Ciro) |
+| theirs, ccRCC | `/nfs/team361/cl35/Mintflow/adata_st.h5ad` | obs `batch_renamed` (50 values) | **Danyial**, via **cl35** (Carlo) |
+
+### LUNG — 4 of 16 sections joined. Ask dp26.
+
+Their `sample_id` drops both the block letter and the section number:
+
+| ours (dj16's bank) | nearest theirs (dp26) |
+|---|---|
+| `TB16-0266_RML_O-S6` | `TB16-0266_RML` |
+| `TB16-1337_LLL_C-S5` | `TB16-1337_LLL` |
+| `TB16-1337_RML_G-S5` | `TB16-1337_RML` |
+| `TB17-0628_RMI_C-S7` | `TB17-0628_RMI` |
+| `TB17_0361_LLL_P-s5` | `TB17_0361_LLL` |
+| `TB17_0361_RLL_C-S5` | `TB17_0361_RLL` |
+| `TB18_0499_RLL_E1-S4` | `TB18_0499_RLL` |
+| `TB18_0499_RML_D1-S4` | `TB18_0499_RML` |
+| `TB21_0089_LUL_A1-S4` | `TB21_0089_LUL` |
+| `TB21_0089_RML_D1-S4` | `TB21_0089_RML` |
+
+Not automatable: their 28 values are internally inconsistent — some carry a block letter
+(`TB17_0361_LUL_N`, `TB16_0266_LLL_K`), some do not (`TB16-1337_LLL`).
+
+> **Ask dp26:** does `sample_id` identify the **lobe/block** or the **individual section**? If
+> the lobe, `TB16-0266_RML` covers our `TB16-0266_RML_O-S6` and lung goes from 4 usable
+> sections to 14. If the section, then 22 of your values are runs we do not hold — can we have
+> them?
+
+### SKIN — 18 of 84 sections joined. Decodable; ask only to confirm.
+
+Their `xenium_id` merges **pairs** of our sections, in two forms:
+
+| ours (two sections) | theirs (one name) | form |
+|---|---|---|
+| `BK24-SKI-28-FO-1-s3` + `BK24-SKI-28-FO-2-s3` | `BK24-SKI-28-FO-1-2-S3` | two FO numbers, one section |
+| `BK25-SKI-27-FO-2-s3` + `BK25-SKI-27-FO-4-s3` | `BK25-SKI-27-FO-2-4-S3` | two FO numbers, one section |
+| `BK30-SKI-28-FO-1-s3` + `BK30-SKI-28-FO-1-s4` | `BK30-SKI-28-FO-1-S3-4` | one FO, two sections |
+| `BK39-SKI-27-FO-2-s3` + `BK39-SKI-27-FO-2-s4` | `BK39-SKI-27-FO-2-S3-4` | one FO, two sections |
+
+`--merged-ok` exists for exactly this but only splits on `_`, so it never matched these.
+Decoding them is worth roughly 8 sections, with the standing caveat that the two sections
+share one annotation and cannot be separated again.
+
+The remaining ~25 unmatched are a genuine extra serial series nobody annotated:
+`BK25-SKI-27-FO-5-S7-A1` through `-S51-D2`.
+
+> **Ask Lloyd Steele (via Carlo):** in `xenium_id`, does `FO-1-2-S3` mean sections FO-1 and
+> FO-2 were annotated together on one slide? And is `mm58`'s copy current, or should we take
+> the object from you directly?
+
+### Tracking
+
+| Who | What | Worth | Sent |
+|---|---|---|---|
+| dp26 | does `sample_id` name the lobe or the section | lung 4 → 14 sections | — |
+| Lloyd Steele / Carlo | confirm the `FO-1-2-S3` merge; is mm58's copy current | skin +8 sections | — |
+| cs59 | 20 `DG*` runs; why `AX` excluded; cohort description | CTCL 58 → 78 | — |
+| Danyial / Carlo | `DI10`/`DI12`/`DI13` runs | ccRCC 33 → 44 | — |
+| dj16 | does the bank's `section_id` carry a shorter alias anywhere | would settle lung without dp26 | — |

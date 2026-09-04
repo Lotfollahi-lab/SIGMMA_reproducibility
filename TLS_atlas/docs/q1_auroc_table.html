@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Q1 AUROC</title>
+<style>
+@page { size: A4 landscape; margin: 7mm 8mm; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:8.5pt/1.28 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#2B1B2E;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font:bold 17pt Georgia,serif;color:#6D2E46;letter-spacing:-.2px}
+.sub{font-size:8.3pt;color:#6E6A72;margin-top:2px}
+.rule{height:1.6px;background:#6D2E46;margin:4px 0 7px}
+table{border-collapse:collapse;width:100%}
+th{font-size:7.6pt;text-transform:uppercase;letter-spacing:.5px;color:#6E6A72;font-weight:600;
+ text-align:center;padding:0 5px 3px;border-bottom:1.2px solid #A26769}
+.th2{font-weight:400;text-transform:none;letter-spacing:0}
+th.l,td.l{text-align:left}
+td{padding:2.6px 5px;border-bottom:.5px solid #E6DFE2;text-align:center;font-variant-numeric:tabular-nums}
+td.n{font-size:10pt;font-weight:600}
+td.sc{font-family:"SF Mono",Menlo,monospace;font-size:8pt;color:#6D2E46}
+.rep{font-family:"SF Mono",Menlo,monospace;font-size:8pt}
+.best{color:#A82F2F;font-weight:700}
+.dim{color:#9B96A0}
+.grp td{padding:4.5px 5px 1.5px;font-size:7.6pt;text-transform:uppercase;letter-spacing:.5px;
+ color:#6E6A72;font-weight:600;border-bottom:none;text-align:left}
+.note{font-size:7.6pt;color:#6E6A72;text-align:left}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:7px}
+.card{border:.8px solid #E6DFE2;border-radius:4px;padding:5.5px 8px}
+.card.warn{border-color:#D9A7A7;background:#FDF6F6}
+.card.good{border-color:#A9CDBC;background:#F0F7F4}
+.card h2{font:bold 8.5pt Georgia,serif;color:#6D2E46;margin-bottom:4px}
+.card.warn h2{color:#A82F2F}.card.good h2{color:#1E6B52}
+.card p{font-size:7.6pt;margin-bottom:2.6px}
+.card p:last-child{margin-bottom:0}
+b{color:#2B1B2E}
+.k{display:inline-block;min-width:52px;color:#6E6A72}
+.secs{font-size:7.3pt;line-height:1.42}
+.foot{margin-top:5px;padding-top:4px;border-top:.8px solid #E6DFE2;font-size:7.4pt;color:#9B96A0;
+ display:flex;justify-content:space-between}
+code{font-family:"SF Mono",Menlo,monospace;font-size:7.6pt;background:#F4F0F2;padding:0 2px;border-radius:2px}
+/* 9-row (three-scale) layout needs to stay on one page */
+.dense h1{font-size:15.5pt}
+.dense .sub{font-size:7.8pt}
+.dense td{padding:1.7px 5px}
+.dense td.n{font-size:9.2pt}
+.dense .grp td{padding:3.4px 5px 1px}
+.dense .cols{gap:6px;margin-top:6px}
+.dense .card{padding:4.5px 7px}
+.dense .card p{font-size:7.2pt;margin-bottom:2.1px}
+.dense .card h2{font-size:8.1pt;margin-bottom:3px}
+.dense .secs{font-size:6.9pt;line-height:1.34}
+.c4{grid-template-columns:repeat(4,1fr)}
+.dense .foot{margin-top:4px;padding-top:3px}
+</style></head><body class="dense">
+<h1>Can SIGMMA separate a lymphoid aggregate? — one table</h1>
+<div class="sub">Leave-one-section-out AUROC · ccRCC · three encoder scales × three representations × three classifiers · identical tiles, labels and folds throughout, so every difference below is the model, the representation or the scale — nothing else</div><div class="rule"></div>
+<table>
+<tr><th class="l">Representation</th><th style="width:6%">scale</th><th style="width:5%">dims</th>
+<th style="width:9%">logreg<br><span class="th2">linear</span></th>
+<th style="width:9%">knn15<br><span class="th2">local, no assumption</span></th>
+<th style="width:9%">boost<br><span class="th2">non-linear</span></th>
+<th style="width:7%">best</th>
+<th style="width:8%">boost<br><span class="th2">− logreg</span></th></tr>
+<tr class="grp"><td colspan="8">H&amp;E only &nbsp;<span style="text-transform:none;font-weight:400">across the three encoder scales</span></td></tr><tr><td class="l"><span class="rep">image_emb_micro</span></td><td class="sc">micro</td><td>512</td><td class="n">0.660</td><td class="n">0.682</td><td class="n">0.722</td><td class="n">0.722</td><td class="">+0.062</td></tr><tr><td class="l"><span class="rep">image_emb_meso</span></td><td class="sc">meso</td><td>512</td><td class="n">0.594</td><td class="n">0.660</td><td class="n">0.650</td><td class="n">0.660</td><td class="">+0.056</td></tr><tr><td class="l"><span class="rep">image_emb_macro</span></td><td class="sc">macro</td><td>512</td><td class="n">0.533</td><td class="n">0.660</td><td class="n">0.760</td><td class="n">0.760</td><td class="best">+0.227</td></tr><tr class="grp"><td colspan="8">Expression only &nbsp;<span style="text-transform:none;font-weight:400">across the three encoder scales</span></td></tr><tr><td class="l"><span class="rep">st_emb_micro</span></td><td class="sc">micro</td><td>512</td><td class="n best">0.961</td><td class="n best">0.778</td><td class="n">0.896</td><td class="n">0.961</td><td class="">-0.065</td></tr><tr><td class="l"><span class="rep">st_emb_meso</span></td><td class="sc">meso</td><td>512</td><td class="n">0.934</td><td class="n">0.762</td><td class="n">0.924</td><td class="n">0.934</td><td class="">-0.010</td></tr><tr><td class="l"><span class="rep">st_emb_macro</span></td><td class="sc">macro</td><td>512</td><td class="n">0.937</td><td class="n">0.743</td><td class="n">0.918</td><td class="n">0.937</td><td class="">-0.019</td></tr><tr class="grp"><td colspan="8">Joint — concatenated &nbsp;<span style="text-transform:none;font-weight:400">across the three encoder scales</span></td></tr><tr><td class="l"><span class="rep">image_emb_micro +<wbr> st_emb_micro</span></td><td class="sc">micro</td><td>1024</td><td class="n">0.949</td><td class="n">0.760</td><td class="n">0.889</td><td class="n">0.949</td><td class="">-0.060</td></tr><tr><td class="l"><span class="rep">image_emb_meso +<wbr> st_emb_meso</span></td><td class="sc">meso</td><td>1024</td><td class="n">0.932</td><td class="n">0.749</td><td class="n best">0.925</td><td class="n">0.932</td><td class="">-0.007</td></tr><tr><td class="l"><span class="rep">image_emb_macro +<wbr> st_emb_macro</span></td><td class="sc">macro</td><td>1024</td><td class="n">0.905</td><td class="n">0.742</td><td class="n">0.918</td><td class="n">0.918</td><td class="">+0.013</td></tr>
+<tr class="grp"><td colspan="8">Baselines — logistic regression only, identical folds</td></tr>
+<tr><td class="l" colspan="2">lymphoid fraction <span class="dim">(the label itself)</span></td><td>1</td><td class="n">1.000</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td></tr><tr><td class="l" colspan="2">MintFlow 10-gene TLS module score</td><td>1</td><td class="n">0.781</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td></tr><tr><td class="l" colspan="2">cell density alone <span class="dim">(n cells in tile)</span></td><td>1</td><td class="n">0.493</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td></tr>
+</table>
+
+<div class="cols c4"><div class="card"><h2>How a tile gets its label — and why it is not circular</h2>
+<p><span class="k">tile</span>256 px = <b>128 µm</b> square</p>
+<p><span class="k">lymphoid</span>B lymphocyte, CD4+ T, CD8+ T, DN T, Plasma cell — from <code>level_3_cell_type</code></p>
+<p><span class="k">aggregate</span>lymphoid ÷ labelled cells <b>≥ 0.50</b>, with ≥ 20 labelled cells</p>
+<p><b>Labels come from expert cell annotation, never from expression or images.</b> Labelling tiles by
+expression and then testing an expression-derived embedding would score high and prove nothing.</p>
+<p><b>micro / meso / macro are not three tile sizes.</b> The tile is always 256 px = 128 µm. The scale sets the <b>graph receptive field inside that tile</b>: cells are gridded into b×b blocks with graph edges allowed only <i>within</i> a block — <b>b = 1 macro, 2 meso, 4 micro</b> (SIGMMA §5.2). So micro confines message passing to each sixteenth of a tile (fine local cell–cell structure); macro lets it span the whole tile.</p></div><div class="card"><h2>How it is tested</h2>
+<p><span class="k">input</span>the tile's embedding vector, nothing else; each 512-block L2-normalised first</p>
+<p><span class="k">scaling</span><code>StandardScaler</code>, fitted on the training fold only</p>
+<p><span class="k">validation</span><code>LeaveOneGroupOut</code> <b>grouped by section</b> — the model never
+tests on a slide it trained on</p>
+<p><span class="k">AUROC</span>take one true aggregate tile and one true background tile at random: how often
+is the aggregate ranked higher? 0.5 = coin flip, 1.0 = perfect</p></div><div class="card warn"><h2>Read with these caveats</h2>
+<p><b>Class imbalance is severe and clustered.</b> 340 aggregate tiles of
+6,234 (5.5%), and <b>305 of them
+(90%) lie in just two sections</b>. 4 of the
+8 sections contain none at all.</p>
+<p><b>Only 4 folds ran</b> — a fold needs both classes present. Every figure is a
+4-point mean, not a tight estimate.</p>
+<p><b>Do not quote AUROCs printed by <code>tile_umap.py</code> before 2026-08-20</b> (H&amp;E 0.976,
+ST/joint 0.99): random 5-fold put spatially adjacent tiles of one aggregate in both train and test.
+Fixed to leave-one-section-out.</p><p class="note"><b>Sections:</b> <code>CV4-KID-0-FO-1</code> 207 · <code>CV4-KID-0-FT-1-s3</code> 98 · <code>CV1-KID-0-FO-1</code> 34 · <code>CV3-KID-0-FT-3-s3</code> 1 · and 4 with none, which cannot form a fold.</p></div><div class="card good"><h2>What the table actually says</h2>
+<p><b>Both modalities carry the aggregate signal — they encode it with different geometry.</b> Expression
+places aggregates along a global linear direction. H&amp;E encodes them as local structure: thresholds and
+interactions, invisible to any straight-line rule.</p>
+<p><b>Consequence: a linear probe under-reads SIGMMA's image arm.</b> It is the conventional evaluation for a
+contrastive embedding, and it is a lower bound, not a measurement. Any downstream analysis should use a
+non-linear readout or report both.</p>
+<p>This overturned D16, which concluded from the linear probe alone that the H&amp;E embedding did not encode
+lymphoid organisation. A separate check confirms the structure is biology, not slide identity: under harmony,
+65% of a tile's neighbours come from a different section and aggregate purity still sits at <b>66× chance</b>.</p></div></div>
+
+<div class="foot"><span>Source: <code>q1_separability.py</code> → <code>9</code> reports in
+<code>results/q1/</code> · tissue <code>renal_cell_carcinoma</code> · labels <code>level_3_cell_type</code>
+from MintFlow <code>adata_st.h5ad</code></span>
+<span>Decision D24 (supersedes D16) · TLS_atlas</span></div>
+</body></html>
