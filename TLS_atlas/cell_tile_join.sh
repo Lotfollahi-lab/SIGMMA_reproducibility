@@ -6,16 +6,16 @@
 #
 # Resource reasoning (first run IS the measurement -- read back with job-query and tighten):
 #   -n 1       pandas merges, one section at a time; nothing parallel
-#   -M 32000   MEASURE ME. Holds the donated obs (CTCL is 3.79M rows x 3 cols as strings,
-#              the largest) plus one section's xy and ids. 32 GB is a loose first guess;
-#              lung's 28M-row annotation is the case that may need more.
+#   -M 6000    MEASURED 2026-09-04: both CTCL and ccRCC peaked at 1.7 GB (jobs 133031,
+#              133180). Was 32 GB, a loose first guess. Lung is the case that may need
+#              more, since its annotation is 28M rows.
 #   -q normal  12 h; expect minutes per tissue
 #   no -gpu    nothing here touches torch
 #BSUB -J cell_tile
 #BSUB -q normal
 #BSUB -n 1
-#BSUB -M 32000
-#BSUB -R "select[mem>32000] rusage[mem=32000] span[hosts=1]"
+#BSUB -M 6000
+#BSUB -R "select[mem>6000] rusage[mem=6000] span[hosts=1]"
 #BSUB -o logs/cell_tile.%J.out
 #BSUB -e logs/cell_tile.%J.err
 #BSUB -G team361
