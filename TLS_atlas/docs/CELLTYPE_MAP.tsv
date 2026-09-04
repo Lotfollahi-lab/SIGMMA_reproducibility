@@ -64,7 +64,7 @@ renal_cell_carcinoma	DN T lymphocyte	77282	T	coarse	REVIEW	double-negative T; ke
 renal_cell_carcinoma	Activated endothelium	52617	endothelial	fine		
 renal_cell_carcinoma	Mixed tubular	44610	epithelial	coarse	REVIEW	Mixed = tubule segment not resolved
 renal_cell_carcinoma	Pericyte	43361	pericyte	coarse		
-renal_cell_carcinoma	Lymphatic vasculature	39352	endothelial	fine	REVIEW	same lymphatic call as skin LE - keep consistent
+renal_cell_carcinoma	Lymphatic vasculature	39352	lymphatic	coarse		OWN CATEGORY (2026-09-04): present in all 4 core tissues, and lymphatics carry the HEV/CCL21 machinery an aggregate needs. TERRA lumped it into endothelial; we do not.
 renal_cell_carcinoma	Vascular smooth muscle	36263	SMC	coarse		
 renal_cell_carcinoma	Conventional dendritic cell	31323	DC	coarse		
 renal_cell_carcinoma	Kidney resident macrophage	28641	macrophage	fine		
@@ -97,11 +97,11 @@ skin	VE	9715	endothelial	fine
 skin	Th	9606	T	fine		
 skin	Mast cell	9470	mast	coarse		
 skin	Treg	9440	T	fine		
-skin	LE	8970	endothelial	fine	REVIEW	lymphatic endothelium - TERRA lumps into endothelial; relevant to aggregates
+skin	LE	8970	lymphatic	coarse		OWN CATEGORY (2026-09-04): present in all 4 core tissues, and lymphatics carry the HEV/CCL21 machinery an aggregate needs. TERRA lumped it into endothelial; we do not.
 skin	Melanocyte	8291	other	fine		
 skin	Sweat gland channel inner	7334	epithelial	fine		
 skin	KC_Sebocyte_DuctOuter	7235	epithelial	fine		
-skin	Pericyte2_VSMC	7184	pericyte	fine	REVIEW	pericyte/VSMC hybrid label - splits across two categories
+skin	Pericyte2_VSMC	7184	stromal_unresolved	unresolved	BLOCK	pericyte/SMC hybrid label: annotation ambiguity, not a biological category. Left unresolved rather than forced either way, so it contributes to neither pericyte nor SMC state features.
 skin	KC_Sebocyte_DuctInner	6974	epithelial	fine		
 skin	VE4_Cap	6780	endothelial	fine		
 skin	cDC1	6494	DC	fine		
@@ -109,7 +109,7 @@ skin	KCinflamm	6219	epithelial	fine
 skin	F5: RAMP1+	4815	fibroblast	fine		
 skin	F4: TNN+COCH+	4312	fibroblast	fine		
 skin	MigDC (cDC2)	4281	DC	fine		
-skin	LC	4246	DC	fine	REVIEW	Langerhans cell - resident epidermal DC; DC or its own category?
+skin	LC	4246	DC	fine		Langerhans cell. STATE within DC: present only in the two skin tissues, so as a category it would be skin-private.
 skin	KC_HF: ORS0	4141	epithelial	fine		
 skin	KC_Sebocyte_DuctInner_Junction	3986	epithelial	fine		
 skin	F5: NGFR+	3608	fibroblast	fine		
@@ -156,7 +156,7 @@ skin	KC_HF: HS	69	epithelial	fine
 skin	F4: DP_HHIP+	48	fibroblast	fine		
 skin	NK	42	NK_ILC	fine		
 skin	ILC_prolif	30	NK_ILC	fine		
-skin	Monocyte	16	macrophage	fine	REVIEW	TERRA lumps monocyte into macrophage; decide once, apply everywhere
+skin	Monocyte	16	macrophage	fine		kept as a STATE within macrophage, not its own category: absent from ccRCC, so as a category it would be NaN there and uncomparable. The distinction survives in the state block and in source_label.
 skin	cDC2_cycling	14	DC	fine		
 skin	Th_PPARGhi_IL17+	12	T	fine		
 skin	MigDC (cDC1)	9	DC	fine		
@@ -167,30 +167,30 @@ skin	TransitionalDC	1	DC	fine
 skin	KC_HF: IRS	1	epithelial	fine		
 whole_embryo	(no annotation)		none	none		no owner; pediatric_ovary and whole_embryo also pending D1
 lung	T cell	3276126	T	coarse		3.28M cells, no T subtype resolved at all
-lung	NKT cell	787	T	fine	REVIEW	NKT: T or NK_ILC? decide once, applies to skin ILC1/NK too
+lung	NKT cell	787	T	fine		STATE within T: 787 cells in lung alone, so it cannot be a cross-organ category.
 lung	B cell	1546728	B	coarse		1,546,728 - the largest B compartment in the corpus
 lung	Plasma cell	2285544	plasma	coarse		2,285,544 - more plasma than B
 lung	NK cell	320056	NK_ILC	coarse		
 lung	Mast cell	354853	mast	coarse		
 lung	Neutrophil	1929043	neutrophil	coarse		1.93M, 6.8% - far above any other tissue
 lung	Macrophage	1811506	macrophage	coarse		
-lung	Classical monocyte	672594	macrophage	fine	REVIEW	monocyte->macrophage lumping, as TERRA did
-lung	Nonclassical monocyte	12254	macrophage	fine	REVIEW	same call as Classical monocyte
-lung	Monocyte	424	macrophage	coarse	REVIEW	same call again; 424 cells
+lung	Classical monocyte	672594	macrophage	fine		kept as a STATE within macrophage, not its own category: absent from ccRCC, so as a category it would be NaN there and uncomparable. The distinction survives in the state block and in source_label.
+lung	Nonclassical monocyte	12254	macrophage	fine		kept as a STATE within macrophage, not its own category: absent from ccRCC, so as a category it would be NaN there and uncomparable. The distinction survives in the state block and in source_label.
+lung	Monocyte	424	macrophage	fine		kept as a STATE within macrophage, not its own category: absent from ccRCC, so as a category it would be NaN there and uncomparable. The distinction survives in the state block and in source_label.
 lung	Dendritic cell	385660	DC	coarse		
 lung	Myeloid dendritic cell	156986	DC	fine		
 lung	Plasmacytoid dendritic cell	24543	DC	fine		
 lung	Fibroblast	3381035	fibroblast	coarse		3.38M, the largest single label
 lung	Myofibroblast	221489	fibroblast	fine		
 lung	Lipofibroblast	115062	fibroblast	fine		
-lung	Fibromyocyte	830	fibroblast	fine	REVIEW	fibroblast/SMC hybrid, as skin's Pericyte2_VSMC is
+lung	Fibromyocyte	830	stromal_unresolved	unresolved	BLOCK	pericyte/SMC hybrid label: annotation ambiguity, not a biological category. Left unresolved rather than forced either way, so it contributes to neither pericyte nor SMC state features.
 lung	Pericyte	723068	pericyte	coarse		
 lung	Smooth muscle cell	1023165	SMC	coarse		
 lung	Endothelial cell	1651238	endothelial	coarse		
 lung	Capillary cell	1915364	endothelial	fine		
 lung	Artery cell	93838	endothelial	fine		
 lung	Vein cell	57766	endothelial	fine		
-lung	Lymphatic endothelial cell	312134	endothelial	fine	REVIEW	the lymphatic call - keep consistent with skin LE and ccRCC Lymphatic vasculature
+lung	Lymphatic endothelial cell	312134	lymphatic	coarse		OWN CATEGORY (2026-09-04): present in all 4 core tissues, and lymphatics carry the HEV/CCL21 machinery an aggregate needs. TERRA lumped it into endothelial; we do not.
 lung	Alveolar type 1 cell	1177223	epithelial	fine		
 lung	Alveolar type 2 cell	2401350	epithelial	fine		
 lung	Basal cell	272564	epithelial	fine		
@@ -221,7 +221,7 @@ CTCL	ILC3	4317	NK_ILC	fine
 CTCL	Mast cell	36253	mast	coarse		
 CTCL	Mac1	31299	macrophage	fine		
 CTCL	Mac2	238740	macrophage	fine		238,740
-CTCL	Monocyte	12826	macrophage	coarse	REVIEW	same monocyte call as lung and skin
+CTCL	Monocyte	12826	macrophage	fine		kept as a STATE within macrophage, not its own category: absent from ccRCC, so as a category it would be NaN there and uncomparable. The distinction survives in the state block and in source_label.
 CTCL	cDC1	57644	DC	fine		
 CTCL	cDC2	8234	DC	fine		
 CTCL	cDC2: MMP12hi	139877	DC	fine		139,877
@@ -229,19 +229,19 @@ CTCL	cDC2: EREG+CCR7+	2503	DC	fine
 CTCL	cDC2_cycling	5493	DC	fine		
 CTCL	MigDC (cDC2)	40469	DC	fine		
 CTCL	pDC	38001	DC	fine		
-CTCL	LC	17898	DC	fine	REVIEW	Langerhans cell - same call as in skin
+CTCL	LC	17898	DC	fine		Langerhans cell. STATE within DC: present only in the two skin tissues, so as a category it would be skin-private.
 CTCL	F1: Superficial	252621	fibroblast	fine		252,621
 CTCL	F2: Universal	174413	fibroblast	fine		
 CTCL	F2/3: Perivascular	74949	fibroblast	fine		
 CTCL	F3: FRC-like	114888	fibroblast	fine	KEY	114,888 vs 13,425 in skin - 8x. The T-zone fibroblast; the T-zone arm of the aggregate phenotype
 CTCL	F4: DS_DPEP1+	4457	fibroblast	fine		
 CTCL	Pericyte1	47572	pericyte	fine		
-CTCL	Pericyte2_VSMC	35164	pericyte	fine	REVIEW	pericyte/VSMC hybrid - same call as skin
+CTCL	Pericyte2_VSMC	35164	stromal_unresolved	unresolved	BLOCK	pericyte/SMC hybrid label: annotation ambiguity, not a biological category. Left unresolved rather than forced either way, so it contributes to neither pericyte nor SMC state features.
 CTCL	Smooth muscle	18262	SMC	coarse		
 CTCL	VE1_Art	17956	endothelial	fine		
 CTCL	VE2	2516	endothelial	fine		
 CTCL	VE3_Ven	141061	endothelial	fine		
-CTCL	LE	40419	endothelial	fine	REVIEW	lymphatic - keep consistent with lung and ccRCC
+CTCL	LE	40419	lymphatic	coarse		OWN CATEGORY (2026-09-04): present in all 4 core tissues, and lymphatics carry the HEV/CCL21 machinery an aggregate needs. TERRA lumped it into endothelial; we do not.
 CTCL	KC	41217	epithelial	coarse		
 CTCL	KC1	163235	epithelial	fine		
 CTCL	KC2/3_cycling	36538	epithelial	fine		

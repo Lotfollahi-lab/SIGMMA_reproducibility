@@ -34,7 +34,9 @@ from manual_labels_by_tissue import labels_from, parse_annot
 # The cross-organ feature space. TERRA's eleven recurring categories, plus what a
 # tumour corpus needs. Only these may carry state features.
 CROSS_ORGAN = ["T", "B", "plasma", "NK_ILC", "mast", "DC", "neutrophil", "macrophage",
-               "fibroblast", "pericyte", "SMC", "endothelial"]
+               "fibroblast", "pericyte", "SMC", "endothelial", "lymphatic"]
+# `lymphatic` is split from `endothelial`, which TERRA did not do: it is present in all
+# four core tissues and carries the HEV/CCL21 machinery a lymphoid aggregate needs.
 CONTEXT = ["epithelial", "tumour", "neural", "other"]
 NON_FEATURE = ["unassigned", "none", "TBC"]
 
