@@ -347,6 +347,9 @@ The remaining ~25 unmatched are a genuine extra serial series nobody annotated:
 
 ## Messages — drafted 2026-09-04, not sent
 
+Background for all of these, in one place:
+[MATCH_SLICE_QUESTION.md](MATCH_SLICE_QUESTION.md).
+
 Each names the exact file and column, states what was already measured so nobody re-checks it,
 and asks only the part that is not inspectable. Send **dp26's first** — it is worth the most
 and costs one line to answer.

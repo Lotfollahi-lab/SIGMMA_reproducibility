@@ -94,7 +94,8 @@ magnitude below, so the floor separates them cleanly. The trim is therefore safe
 cells.
 
 **Still worth asking dp26:** does `sample_id` identify the block or the section? That decides
-whether the 10 unmatched lung sections are recoverable.
+whether the 10 unmatched lung sections are recoverable. Written up in full, with the other
+three tissues, in [MATCH_SLICE_QUESTION.md](MATCH_SLICE_QUESTION.md).
 
 ## A5 — `disease=MF` keeps everything we want from the CTCL object · **PARTIAL**
 
