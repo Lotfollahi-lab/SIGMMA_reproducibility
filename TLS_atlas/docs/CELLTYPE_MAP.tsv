@@ -101,7 +101,7 @@ skin	LE	8970	lymphatic	coarse		OWN CATEGORY (2026-09-04): present in all 4 core 
 skin	Melanocyte	8291	other	fine		
 skin	Sweat gland channel inner	7334	epithelial	fine		
 skin	KC_Sebocyte_DuctOuter	7235	epithelial	fine		
-skin	Pericyte2_VSMC	7184	stromal_unresolved	unresolved	BLOCK	pericyte/SMC hybrid label: annotation ambiguity, not a biological category. Left unresolved rather than forced either way, so it contributes to neither pericyte nor SMC state features.
+skin	Pericyte2_VSMC	7184	pericyte	fine		relatively contractile perivascular/mural state, the VSMC-leaning end of the pericyte-VSMC continuum. Sits in Steele's pericyte numbering alongside Pericyte1.
 skin	KC_Sebocyte_DuctInner	6974	epithelial	fine		
 skin	VE4_Cap	6780	endothelial	fine		
 skin	cDC1	6494	DC	fine		
@@ -183,7 +183,7 @@ lung	Plasmacytoid dendritic cell	24543	DC	fine
 lung	Fibroblast	3381035	fibroblast	coarse		3.38M, the largest single label
 lung	Myofibroblast	221489	fibroblast	fine		
 lung	Lipofibroblast	115062	fibroblast	fine		
-lung	Fibromyocyte	830	stromal_unresolved	unresolved	BLOCK	pericyte/SMC hybrid label: annotation ambiguity, not a biological category. Left unresolved rather than forced either way, so it contributes to neither pericyte nor SMC state features.
+lung	Fibromyocyte	830	SMC	fine		smooth-muscle-derived, fibroblast-like matrix-producing state. Placed with SMC on lineage, so it clusters against mural cells; expect it to surface as the matrix-producing end of the SMC states. 830 cells in lung.
 lung	Pericyte	723068	pericyte	coarse		
 lung	Smooth muscle cell	1023165	SMC	coarse		
 lung	Endothelial cell	1651238	endothelial	coarse		
@@ -236,7 +236,7 @@ CTCL	F2/3: Perivascular	74949	fibroblast	fine
 CTCL	F3: FRC-like	114888	fibroblast	fine	KEY	114,888 vs 13,425 in skin - 8x. The T-zone fibroblast; the T-zone arm of the aggregate phenotype
 CTCL	F4: DS_DPEP1+	4457	fibroblast	fine		
 CTCL	Pericyte1	47572	pericyte	fine		
-CTCL	Pericyte2_VSMC	35164	stromal_unresolved	unresolved	BLOCK	pericyte/SMC hybrid label: annotation ambiguity, not a biological category. Left unresolved rather than forced either way, so it contributes to neither pericyte nor SMC state features.
+CTCL	Pericyte2_VSMC	35164	pericyte	fine		relatively contractile perivascular/mural state, the VSMC-leaning end of the pericyte-VSMC continuum. Sits in Steele's pericyte numbering alongside Pericyte1.
 CTCL	Smooth muscle	18262	SMC	coarse		
 CTCL	VE1_Art	17956	endothelial	fine		
 CTCL	VE2	2516	endothelial	fine		
