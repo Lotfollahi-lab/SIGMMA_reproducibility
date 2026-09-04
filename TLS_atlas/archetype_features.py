@@ -62,12 +62,27 @@ def state_block(cells, min_cells):
     return w.sort_index(axis=1)
 
 
+ASSIGNABLE_EXTRA = ["epithelial", "tumour", "neural", "other"]
+
+
 def density_block(cells, min_cells):
-    """Our addition: abundance and organisation, the axes TERRA's normalisation removes."""
+    """Our addition: abundance and organisation, the axes TERRA's normalisation removes.
+
+    Fractions are over ASSIGNABLE cells, not all cells. A label nobody could resolve is not
+    evidence about composition, and leaving it in the denominator silently deflates every
+    category: skin's `Nonspecific` is 9.9% of its cells, ccRCC's `Unknown` 5.8%, and an
+    adrenocortical-style broad annotation would be a third. The unassignable share is kept
+    as its own feature instead, so a niche built mostly of unlabelled cells is visible
+    rather than merely diluted.
+    """
+    keep = CROSS_ORGAN + ASSIGNABLE_EXTRA
     tot = cells.groupby("niche", observed=True).size().rename("n_cells")
+    assignable = (cells[cells.category.isin(keep)]
+                  .groupby("niche", observed=True).size()
+                  .reindex(tot.index, fill_value=0).rename("n_assignable"))
     cat = (cells.groupby(["niche", "category"], observed=True).size()
            .unstack(fill_value=0).reindex(columns=CROSS_ORGAN, fill_value=0))
-    frac = cat.div(tot, axis=0)
+    frac = cat.div(assignable.replace(0, np.nan), axis=0)
 
     d = pd.DataFrame(index=frac.index)
     for c in CROSS_ORGAN:
@@ -78,7 +93,9 @@ def density_block(cells, min_cells):
     d["logit_B_over_T"] = np.log1p(cat["B"]) - np.log1p(cat["T"])
     d.loc[(cat["B"] + cat["T"]) < min_cells, "logit_B_over_T"] = np.nan
     d["frac_plasma_of_lymphoid"] = (frac["plasma"] / lymph.replace(0, np.nan))
+    d["frac_unassignable"] = 1 - (assignable / tot)
     d["n_cells"] = tot
+    d["n_assignable"] = assignable
     return d
 
 

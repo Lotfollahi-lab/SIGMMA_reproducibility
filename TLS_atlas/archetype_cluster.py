@@ -157,7 +157,9 @@ def main():
                                index_col=0, header=[0, 1] if s == "state" else 0)
     state, dens, niches = rd("state"), rd("density"), rd("niches")
     state.columns = [f"state|{c[0]}|{c[1]}" for c in state.columns]
-    dens = dens.drop(columns=["n_cells"], errors="ignore")
+    # counts are provenance, not features; frac_unassignable stays, as a niche made
+    # mostly of unlabelled cells should be able to cluster apart on that fact
+    dens = dens.drop(columns=["n_cells", "n_assignable"], errors="ignore")
     dens.columns = [f"dens|{c}" for c in dens.columns]
     print(f"  {len(niches):,} niches · {state.shape[1]} state features · "
           f"{dens.shape[1]} density features")
