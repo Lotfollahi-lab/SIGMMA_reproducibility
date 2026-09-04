@@ -70,16 +70,33 @@ def annot_table(path, section_col, label_col, cell_id_col, filters):
 
 
 def match_sections(ours, theirs):
-    """Map our sample_name -> the donated section value. Exact, plus concatenated names."""
+    """Map our sample_name -> the donated section value.
+
+    Three passes, each reported separately so a loose match is never mistaken for an exact
+    one. Case is the big win and costs nothing: CTCL writes `S7` where we write `s7`, which
+    on its own dropped 51 of 78 sections. A case fold is only applied when it is
+    unambiguous -- if lowercasing would merge two donated names, that tissue keeps exact
+    matching, because the alternative is joining cells to the wrong slide.
+    """
     theirs = set(theirs)
     exact = {s: s for s in ours if s in theirs}
+
+    folded, collisions = {}, {}
+    for t in theirs:
+        collisions.setdefault(t.lower(), []).append(t)
+    ambiguous = {k: v for k, v in collisions.items() if len(v) > 1}
+    if not ambiguous:
+        for o in ours:
+            if o not in exact and o.lower() in collisions:
+                folded[o] = collisions[o.lower()][0]
+
     merged = {}
     for t in theirs:                       # skin joins two of our sections with "_"
         if "_" in t:
             for part in t.split("_"):
-                if part in ours and part not in exact:
+                if part in ours and part not in exact and part not in folded:
                     merged[part] = t
-    return exact, merged
+    return exact, folded, merged, ambiguous
 
 
 def main():
@@ -115,14 +132,20 @@ def main():
           f"{ann.source_label.nunique()} labels")
 
     ours = set(rows.sample_name)
-    exact, merged = match_sections(ours, ann.annot_section.unique())
+    exact, folded, merged, ambiguous = match_sections(ours, ann.annot_section.unique())
     lut = dict(exact)
+    lut.update(folded)
     if a.merged_ok:
         lut.update(merged)
     frac = len(lut) / len(ours)
     print(f"  section join: {len(exact)} exact"
+          + (f", {len(folded)} on case alone" if folded else "")
           + (f", {len(merged)} via concatenated donated names" if merged else "")
           + f" -> {len(lut)} of {len(ours)} ({frac:.0%})")
+    if ambiguous:
+        print(f"  !! case folding disabled: {len(ambiguous)} donated names collide when "
+              f"lowercased (e.g. {list(ambiguous.values())[0]}). Exact matching only, "
+              f"because the alternative is joining cells to the wrong slide.")
     if merged and not a.merged_ok:
         print(f"     {len(merged)} of our sections appear only inside a concatenated donated "
               f"value (e.g. {sorted(merged.items())[0]}). Pass --merged-ok to include them, "
