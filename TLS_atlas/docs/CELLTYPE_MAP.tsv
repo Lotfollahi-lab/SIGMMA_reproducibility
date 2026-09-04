@@ -262,3 +262,4 @@ CTCL	Melanocyte	29511	other	fine
 CTCL	Adipocyte	7760	other	fine		
 CTCL	Merkel cell	26	other	fine		
 CTCL	Cartilage	23	other	fine		23 cells
+CTCL		29	unassigned	unresolved		"empty string in majority_reference, 29 cells. h5_obs writes """" for a categorical code outside the category list, so these are cells the label transfer left uncalled."
