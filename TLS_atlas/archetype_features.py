@@ -150,11 +150,17 @@ def main():
     dens = dens.reindex(keep)
 
     # Provenance per niche, so archetypes can be read against tissue and condition later.
+    # `section` and `donor` are carried so a niche can be stratified by patient: the
+    # reproducibility test needs it, and so does meeting decision B (every metric stratified
+    # by section and by patient). Donor is the leading token of a section name.
     prov = (cells[cells.niche.isin(keep)]
             .groupby("niche", observed=True)
             .agg(tissue=("tissue", lambda s: s.value_counts().idxmax()),
                  tissue_purity=("tissue", lambda s: s.value_counts(normalize=True).max()),
+                 section=("section", lambda s: s.value_counts().idxmax()),
+                 section_purity=("section", lambda s: s.value_counts(normalize=True).max()),
                  n_sections=("section", "nunique"), n_cells=("cell_id", "size")))
+    prov["donor"] = prov.section.astype(str).str.extract(r"^([A-Za-z]+[0-9]*)")[0]
     prov["scope"] = np.where(prov.tissue_purity >= 0.70, "tissue-private", "cross-tissue")
 
     # The audit trail: which donated label fed which category and state, over the cells
