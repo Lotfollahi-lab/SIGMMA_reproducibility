@@ -343,3 +343,101 @@ The remaining ~25 unmatched are a genuine extra serial series nobody annotated:
 | cs59 | 20 `DG*` runs; why `AX` excluded; cohort description | CTCL 58 → 78 | — |
 | Danyial / Carlo | `DI10`/`DI12`/`DI13` runs | ccRCC 33 → 44 | — |
 | dj16 | does the bank's `section_id` carry a shorter alias anywhere | would settle lung without dp26 | — |
+
+## Messages — drafted 2026-09-04, not sent
+
+Each names the exact file and column, states what was already measured so nobody re-checks it,
+and asks only the part that is not inspectable. Send **dp26's first** — it is worth the most
+and costs one line to answer.
+
+### 1 · dp26 (Duy Pham) — lung, `sample_id`. cc Amir
+
+> Hi Duy — I'm joining your lung cellassign annotation onto the SIGMMA embedding bank for a
+> cross-organ lymphoid-aggregate analysis, and I'm stuck on one naming question.
+>
+> Your file: `/nfs/pam_01/team348/dp26/Xenium_Lung_PA/cellassign_result/cellassign_full_result_xenium_merged_Oct_parsed_filtered_29Nov25.csv`,
+> column `sample_id` — 28 distinct values.
+> Our side: `section_id` in dj16's bank, e.g. `TB16-0266_RML_O-S6`.
+>
+> Your names look like ours with the block letter and section number removed —
+> `TB16-0266_RML` against our `TB16-0266_RML_O-S6`. **Does `sample_id` identify the lobe/block,
+> or one specific section?** If it's the lobe, I can attribute your labels to the section we
+> hold from that block and go from 4 usable sections to 14. If it's a section, then 22 of your
+> values are runs we don't have banked — could we get those?
+>
+> One thing that makes me unsure it's a simple rule: some of your values do carry a block
+> letter (`TB17_0361_LUL_N`, `TB16_0266_LLL_K`) and others don't (`TB16-1337_LLL`), so I'd
+> rather not guess. I already checked dj16's `sanger_MANIFEST.csv` for a crosswalk — its lung
+> rows use the long form and its `annotation` column is empty, so it doesn't answer this.
+
+### 2 · Lloyd Steele — skin, `xenium_id`. via Carlo
+
+> Hi Lloyd — I'm using your skin Xenium annotation for a lymphoid-aggregate analysis and have
+> two quick questions.
+>
+> The copy I'm reading is
+> `/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/skin/data/adata_xenium.h5ad`,
+> using obs `lvl5_annotation_new13` and `xenium_id` (63 values). **Is that copy current, or
+> should I take the object from you directly?** It sits inside someone else's project so I
+> can't tell how old it is.
+>
+> Second, `xenium_id` seems to merge pairs of the bank's sections. I see
+> `BK24-SKI-28-FO-1-2-S3` where the bank has `BK24-SKI-28-FO-1-s3` and `-FO-2-s3` separately,
+> and `BK30-SKI-28-FO-1-S3-4` where it has `-FO-1-s3` and `-FO-1-s4`. **Does that mean the two
+> were annotated together on one slide?** If so I'll treat them as one unit — I just want to be
+> sure I'm not assigning your labels to the wrong tissue.
+>
+> Related and separate: the annotation gives **80 B cells in 910,640**. Ciro's MF skin object,
+> using the same reference vocabulary, gives 116,241. I'd expect inflamed skin to have far
+> fewer B cells than a lymphoma, but three orders of magnitude surprised me — is that the
+> biology, or would you read it as B cells being under-called here?
+
+### 3 · cs59 (Ciro Ramirez Suastegui) — CTCL, `sample_id`
+
+> Hi Ciro — thanks again for the MF object
+> (`/lustre/scratch126/cellgen/lotfollahi/ss69/mf_xe_v2_20260825_3d675be33d.h5ad`). The join
+> worked: `majority_reference` gave me 58 of our 78 sections and 2.5M cells, keyed on
+> `(sample_id, cell_id)` since `cell_id` alone repeats across sections.
+>
+> Two gaps. Your `sample_id` includes 20 sections we don't hold at all — DG14, DG16, DG18,
+> DG19, DG21, DG35, and DG37 through DG45. **Are those Xenium runs available to us?** That
+> would take the annotated set from 58 to 78. And 20 sections we do hold aren't in your
+> annotation — all the AX donors plus P677A. **Were those left out deliberately (QC, or not
+> MF), or just not annotated yet?**
+>
+> Still open from before: what the cohort is — stage, treatment. I can analyse without it but
+> can't describe the dataset in a methods section.
+>
+> Also worth flagging: `ann_l0_ref`, `ann_l1_ref`, `ann_l4_ref` and `ann_l5_ref` are all empty
+> (0 categories) in the object, so `majority_reference` is the only usable label column. Was
+> that intended?
+
+### 4 · Danyial — ccRCC, `batch_renamed`. via Carlo (cl35)
+
+> Hi — I've joined the ccRCC annotation (`/nfs/team361/cl35/Mintflow/adata_st.h5ad`, obs
+> `level_3_cell_type`, keyed on `batch_renamed` + `cell_id`) onto the SIGMMA bank. 33 of our 54
+> sections match, 1.6M cells.
+>
+> The one thing I can't resolve from the files: 11 of your sections are **DI** donors — DI10,
+> DI12, DI13 — and no DI donor exists anywhere in our corpus, which only has CV1 to CV9.
+> **Are DI part of the same cohort, and can we ingest those Xenium runs?** That would take us
+> from 33 to 44 annotated sections.
+>
+> The other 21 unmatched are ours, not yours: extra serial sections from blocks you did
+> annotate — we hold `CV1-KID-0-FT-1-s5` alongside `CV1-KID-0-FT-1`, and I confirmed they're
+> genuinely different sections (62,947 cells against 87,470), so no action needed. I just want
+> to check that one-section-per-block was the intent.
+
+### 5 · dj16 — the bank's `section_id`
+
+> Hi — quick one about the embedding bank. I'm reading `section_id` from
+> `/nfs/team361/dj16/projects/SIGMMA/outputs/cross_tissue_retrieval/sigmma_dense_attnpool_gex_svg_a01/36852/embeddings_step2000_allsplit/{lung,skin}.h5`
+> (via the symlinks in `zh4/SIGMMA/TLS/bank/`).
+>
+> Those ids are the long form, e.g. `TB16-0266_RML_O-S6`. The lung annotation I'm joining uses
+> a shorter form, `TB16-0266_RML`. **Do you know where the bank's `section_id` values
+> originate, and whether a shorter alias is recorded anywhere?** I checked
+> `sanger_MANIFEST.csv` — it uses the long form and its `annotation` column is empty.
+>
+> If the long form comes straight from the Xenium output directory names, that's answer enough
+> and I'll take the question to the annotator instead.
