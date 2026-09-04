@@ -192,3 +192,41 @@ one structure and an aggregate spans several tiles. Whether a niche should there
 
 **If false:** niches are sub-structural, and archetypes describe parts of aggregates rather
 than aggregates. Testable by comparing archetype assignments at micro / meso / macro scale.
+
+## A10 — A niche is bigger than one aggregate, in TERRA too · **MEASURED 2026-09-04**
+
+Raised by Shadi: why cluster tiles into niches at all, rather than using the detector's
+aggregates as the unit?
+
+**Measured.** Detector regions are the right size for an aggregate and far too small for a
+composition fingerprint:
+
+| tissue | regions | cells/region (median) | >= 2,500 cells |
+|---|---|---|---|
+| CTCL | 375 | 293 | 30 (8%) |
+| renal_cell_carcinoma | 243 | 163 | 1 (0%) |
+| skin | 133 | 226 | 1 (1%) |
+
+A fingerprint needs ~10 cells in each of 13 categories. At 293 cells most categories are NaN.
+TERRA's floor was >= 2,500 cells per niche, which 8% / 0% / 1% of regions meet, so region-as-unit
+would leave 30 usable units in CTCL and 1 in ccRCC.
+
+**The consequence for what we can claim.** 293 cells is ~6 tiles, ~300 um across — exactly the
+100-500 um a TLS should be. So aggregate-sized is inherently below fingerprint size, which means
+**TERRA's niches were not single structures either**: at >= 2,500 cells a niche is several times
+one aggregate. An archetype therefore describes *a kind of tissue region*, not *a kind of
+structure* — the environment an aggregate sits in. Do not write it up as "kinds of TLS".
+
+**The design that follows: use both, each where it is valid.**
+
+- niche -> archetype: the pooled, fingerprint-able unit. "What kinds of lymphoid environment
+  recur."
+- detector region: the contiguous physical structure. Size, shape, maturity, and **which
+  archetype it sits in** — which turns the catalogue from tile-clusters into real structures and
+  gives D33's detector-as-a-feature a concrete form: per archetype, how many detector regions
+  fall inside it, i.e. which archetypes an H&E-only detector can see.
+
+**Still open, and Carlo's call:** whether the headline unit should instead be a *connected
+component* of same-niche tiles — contiguous, so one unit is one place, at the cost of falling
+back under the cell floor. It changes what an archetype is, so it is a scope decision rather
+than a coding one.
