@@ -114,8 +114,8 @@
   </div>
 
   <div class="figs">
-    <div class="fig hi"><b>2</b><span>organs with a B compartment</span></div>
-    <div class="fig"><b>3</b><span>ruled out by measurement</span></div>
+    <div class="fig hi"><b>3</b><span>tissues with a B compartment</span></div>
+    <div class="fig"><b>2</b><span>ruled out by measurement</span></div>
     <div class="fig"><b>1</b><span>recoverable, one email away</span></div>
     <div class="fig"><b>0</b><span>clusters run, deliberately</span></div>
   </div>
@@ -142,6 +142,10 @@
           <tr class="keep">
             <td>renal cell carcinoma</td><td class="n">24</td><td class="n">15.0%</td>
             <td class="n">24,542</td><td class="n">27,419</td><td class="role">cohort</td>
+          </tr>
+          <tr class="keep">
+            <td>CTCL (mycosis fungoides)</td><td class="n">58</td><td class="n">32.5%</td>
+            <td class="n">116,241</td><td class="n">45,422</td><td class="role">cohort + control</td>
           </tr>
           <tr>
             <td>liver</td><td class="n">3</td><td class="n dim">—</td>
@@ -204,7 +208,7 @@
   <section>
     <h2><em>03</em> Settled</h2>
     <ul class="facts">
-      <li><b>Liver's labels were never written</b><span>L2 and L3 hold one "Low quality" category over 1,809,727 cells. <code>leiden_L3</code> survives with 66 clusters — a 66-row map recovers everything.</span></li>
+      <li><b>CTCL has a B compartment after all</b><span>116,241 B cells, ~5&times; ccRCC, and the only annotation that joins cell-to-cell &mdash; on the pair (sample_id, cell_id). 60 of 78 sections clear the 4,000-gene panel cut.</span></li><li><b>Liver's labels were never written</b><span>L2 and L3 hold one "Low quality" category over 1,809,727 cells. <code>leiden_L3</code> survives with 66 clusters — a 66-row map recovers everything.</span></li>
       <li><b>The score-column fallback is closed</b><span>Zichen: those were rough <code>score_genes</code> guides, not calibrated scores.</span></li>
       <li><b>CellTypist won't join at cell level</b><span>Foreign id namespace. Last route is job 830524, queued.</span></li>
       <li><b>The cancer-only filter hid the best cohort</b><span>Six tissues dropped, lung among them.</span></li>

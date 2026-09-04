@@ -1647,3 +1647,117 @@ never looked. Whether it could support aggregate work is unknown, not settled.
 
 **Lesson worth keeping:** check a downloaded file's size and checksum before counting
 anything from it. Both ACC counts in this project came from partial files.
+
+---
+
+# The TERRA-like archetype analysis — D31 onward
+
+Everything below concerns one experiment: reproducing TERRA's Fig. 6 archetype method
+(Birk et al., bioRxiv 2026, doi 10.64898/2026.07.29.741565) for lymphoid aggregates instead
+of macrophages. The procedure stage by stage against theirs is in
+[ARCHETYPE_PLAN.md](ARCHETYPE_PLAN.md); the cohort choice is in
+[ARCHETYPE_SUBSET.md](ARCHETYPE_SUBSET.md); the label mapping is
+[CELLTYPE_MAP.tsv](CELLTYPE_MAP.tsv).
+
+## D31 — Two levels: `category` is the comparison unit, `state` is the resolution
+
+**Status:** decided 2026-09-04 · **Governs every row of** `CELLTYPE_MAP.tsv`.
+
+Eight donated vocabularies have to become one feature space. The mapping has two levels and
+they do different jobs, which is the thing to hold onto when a mapping call feels lossy:
+
+| level | job | rule |
+|---|---|---|
+| `category` | the cross-organ comparison unit | must exist in **every** tissue being compared, or the feature is uncomparable |
+| `state` | fine resolution within a category | Leiden sub-clusters, pooled across tissues; where the detail lives |
+
+Mapping `Classical monocyte` to the macrophage *category* therefore loses nothing: it stays a
+distinct *state*, and `source_label` keeps the donated word verbatim. Promoting it to its own
+category, by contrast, would make it NaN in ccRCC, where no monocyte label exists — and NaN
+is indistinguishable from "this cell type is absent here".
+
+**Consequence:** a label is promoted to its own category only if it recurs across all core
+tissues. Measured over lung / CTCL / ccRCC / skin:
+
+| candidate | recurs in | outcome |
+|---|---|---|
+| lymphatic endothelium | **4 of 4** (312,134 / 40,419 / 39,352 / 8,970) | **own category** |
+| monocyte | 3 of 4 (absent in ccRCC) | state within macrophage |
+| Langerhans cell | 2 of 4, both skin | state within DC |
+| NKT | 1 of 4, 787 cells | state within T |
+
+13 categories: T, B, plasma, NK_ILC, mast, DC, neutrophil, macrophage, fibroblast, pericyte,
+SMC, endothelial, **lymphatic**. TERRA used 11 and lumped lymphatics into endothelial; we do
+not, because lymphatics carry the HEV/CCL21 machinery an aggregate needs.
+
+## D32 — `resolution` marks granularity, not doubt, and `unresolved` never gets guessed
+
+**Status:** decided 2026-09-04 · **Prevents** the D30 "0 B cells" error at feature level.
+
+Every row carries `resolution`:
+
+- **fine** — names one state; contributes a state feature.
+- **coarse** — names the category only; contributes a count, no state. (skin's `T`, 35,067
+  cells, has no subtype.)
+- **unresolved** — spans several categories with nothing in the file to divide them; assigned
+  to none.
+
+The distinction that matters: a *hybrid name* is still one state and gets one category.
+`Fibromyocyte` is a smooth-muscle-derived, fibroblast-like matrix-producing state → SMC.
+`Pericyte2_VSMC` is a relatively contractile perivascular/mural state → pericyte. Calling
+either "unresolved" was wrong and would have dropped 43,178 cells for no reason.
+
+`unresolved` is for a label whose *granularity* is coarser than the category set: adrenocortical
+`Lymphoid` covers T + B + plasma + NK, `Myeloid` covers macrophage + DC + neutrophil + mast,
+`Fibroblast/Endothelial` covers three. Assigning `Lymphoid` to T would make ACC's B column NaN
+while those B cells sit inside the label — the D30 error rebuilt one layer down.
+
+## D33 — Gate niches on composition; carry the detector as a feature, never as a filter
+
+**Status:** decided 2026-09-04 · **Supersedes** any reading of D28 that gates on detections.
+
+Niches enter on **>= 30 lymphoid cells and >= 2,500 cells**, the lymphoid analogue of TERRA's
+macrophage floors. Absolute, comparable across organs, and independent of any caller.
+
+Gating on the detector instead would: delete the skin control (0 lymphoid-rich regions there),
+drop ~148 of 184 lymphoid areas in ccRCC, and — because its misses concentrate in sections with
+many small patches — preferentially remove the **immature** end of the maturity axis, biasing
+that axis toward the answer we are trying to test. It also imports the within-section relative
+threshold of D4 into the unit of analysis.
+
+Instead the detector score becomes one column per niche. That turns the recall shortfall into a
+question worth asking — *which archetypes can an H&E-only detector see?* — and joins the
+archetype catalogue to the H&E-only classifier of decision E rather than leaving them separate.
+
+## D34 — Fractions divide by assignable cells, and every output keeps its label provenance
+
+**Status:** decided 2026-09-04 · **Fixes a bug that reached the core tissues.**
+
+Composition fractions divide by **assignable** cells, not all cells. Cells whose label nobody
+could resolve carry no evidence about composition, and leaving them in the denominator deflated
+every category by a different amount per tissue: skin `Nonspecific` 9.9%, ccRCC `Unknown` 5.8%,
+lung `Proliferation` 0.6%, an adrenocortical-style annotation a third. That is a fake
+cross-tissue difference that survives normalisation. The unassignable share is kept as its own
+feature, `frac_unassignable`, so a niche made mostly of unlabelled cells clusters apart on that
+fact instead of quietly looking lymphoid-poor.
+
+And a result must be readable without the map, which will have moved on:
+`archetype_features.py` writes `*_labelmap.tsv` — tissue x source_label x category x
+resolution x state x n_cells over the cells actually used. Never reconstruct that from
+`CELLTYPE_MAP.tsv` after the fact.
+
+Where the donated word is kept: `source_label` on every joined cell, the `state` half of every
+feature name, and `*_labelmap.tsv`. A mapping call is always reversible.
+
+## D35 — The join is on the pair (section, cell_id)
+
+**Status:** decided 2026-09-04 · **Applies to** `cell_tile_join.py`.
+
+Never `cell_id` alone: in the CTCL object `cell_id` repeats 1,856 times across sections, so a
+cell-id-only join silently mixes cells from different slides. The pair costs nothing where
+`cell_id` happens to be unique.
+
+Section names are the recurring failure, so every run prints the match rate and `--strict`
+refuses below `--min-match`. Skin's `xenium_id` matches 33 of 84, and some of its values
+concatenate two of our sections with `_`. An unjoined section makes a niche look **empty**
+rather than **absent** — the same class of error as D30.

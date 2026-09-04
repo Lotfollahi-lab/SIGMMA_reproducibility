@@ -1,34 +1,45 @@
-# Status — updated 2026-09-03
+# Status — updated 2026-09-04
 
 ## Where I am
 
-The detector is now validated against expert annotation in both directions, and the result
-inverts the working assumption. In ccRCC it is **precise and blind**: 11 of 28 sections have
-every called region genuinely lymphoid-rich, but it recovers only 36 of 184 expert lymphoid
-areas (19.6%), and just 6 of 57 in the richest section. In skin — zero expert lymphoid areas
-anywhere, as expected from 80 B cells in 910,640 — it still returned 1–8 regions in 25
-sections, all false positives, 0 of 25 above null. One cause behind both: `--n-top 1` keeps a
-single relative top-cluster per section regardless of what is there (D4).
+Both blockers on the TERRA-like archetype analysis are cleared. `docs/CELLTYPE_MAP.tsv` maps
+263 labels from eight vocabularies onto 13 cross-organ categories, with every label in the
+four core tissues assigned. `cell_tile_join.py` — cells to 128 um tiles — is written. The
+standard behind the mapping is recorded as D31–D35 under "The TERRA-like archetype analysis"
+in `docs/DECISIONS.md`.
 
-Corpus reality is unchanged: **two tissues with a measured B compartment**, lung and ccRCC.
-Liver is recoverable only via Zichen's 66-row `leiden_L3` map.
+The core subset is **lung + ccRCC + CTCL, with skin as the control**. CTCL joined the core on
+2026-09-03: 116,241 B cells, and because MF is a T-cell lymphoma it is simultaneously the
+specificity control — the only tissue that can ask whether B cells are *organised* or merely
+*present*.
+
+Detector validation is done and reframed: of judgeable regions, **105 of 130 in kidney are
+genuinely lymphocyte-rich against 0 of 34 in skin**. Recall over reference areas (~36 of 184)
+is not a fair number, because those areas are size-unweighted.
+
+**Nothing in the archetype pipeline has executed yet.**
 
 ## Next step
 
-Sweep `--n-top` and the 10,000 um^2 area floor against the same expert areas. Recall is the
-fixable number, and re-detection is needed — mind the `--idx` renumbering trap.
+Run `cell_tile_join.sh` for CTCL. Then cluster tile embeddings for the niche table, re-join
+with `--niches`, and dry-run features + clustering on CTCL alone.
 
 ## Open questions
 
-- Does `--n-top` alone fix recall, or is the KMeans-top-cluster design the wrong shape?
-- Does a minimum B-cell count per region kill skin's false positives without costing ccRCC
-  recall? Untested — the two goals may trade off.
-- Whether the archetype heatmap is my figure or Adam and Carlo's (meeting decision H).
-- Path A (cross-organ, 3 tissues) or Path B (lung vs kidney, done properly).
+- Skin's 80 B cells in 910,640 against CTCL's 116,241 — same tissue, same reference
+  vocabulary. Either MF recruits B cells that inflamed skin lacks, or skin's B call is broken.
+  Decides whether skin is a fair control.
+- Are CTCL's B cells organised into follicles, or scattered? The question the subset was
+  chosen to answer.
+- Does `both` beat `state` on silhouette? If not, the density block is not earned.
+- Path A (cross-organ) or Path B (lung vs kidney)? And whose figure is the archetype heatmap
+  (meeting decision H)?
 
 ## Blocked on
 
-- **Zichen** — 66-row `leiden_L3` cluster-to-label map for liver. Highest-value request open.
-- **Lung vocabulary** — 38 `cellassign_pred_max` classes not yet in `CELLTYPE_MAP.tsv`;
-  `archetype_features.py` refuses to run until they are. Mine to do, ~20 min.
-- **CellTypist per-cell join** — job 830524 probe of `shard_00004_annotated.h5ad` still unread.
+- **Zichen** — 66-row `leiden_L3` map for liver. Would make it a fourth tissue with a real
+  disease axis (AIH / PBC / PSC).
+- **cs59** — what the CTCL cohort actually is: stage, treatment. Analysable now, not writable
+  in methods.
+- **Cross-tissue integration** — not needed for the CTCL-only dry run; required before any
+  two-tissue clustering (D-C, and the 0.755-null result).

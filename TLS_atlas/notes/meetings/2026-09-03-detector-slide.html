@@ -1,153 +1,62 @@
-<title>Detector Recall</title>
+<title>Detector Hits And Misses</title>
 <style>
-  :root {
-    --bg: #FFFFFF;
-    --fg: #1A1A1A;
-    --mid: #5E5E5E;
-    --faint: #C9C9C9;
-    --line: #E3E3E3;
-    --mark: #0B4F6C;
-  }
+  :root { --bg:#FFFFFF; --fg:#000000; --mid:#606060; --bad:#9B2C2C; --line:#D0D0D0; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #101112;
-      --fg: #F0F0EE;
-      --mid: #A6A6A2;
-      --faint: #4A4B4C;
-      --line: #2A2B2C;
-      --mark: #7FBBD1;
-    }
+    :root:not([data-theme="light"]) { --bg:#111111; --fg:#F2F2F2; --mid:#9C9C9C; --bad:#E08A8A; --line:#333333; }
   }
-  :root[data-theme="dark"] {
-    --bg: #101112;
-    --fg: #F0F0EE;
-    --mid: #A6A6A2;
-    --faint: #4A4B4C;
-    --line: #2A2B2C;
-    --mark: #7FBBD1;
-  }
+  :root[data-theme="dark"] { --bg:#111111; --fg:#F2F2F2; --mid:#9C9C9C; --bad:#E08A8A; --line:#333333; }
 
   body {
-    background: var(--bg);
-    color: var(--fg);
-    margin: 0;
-    padding: 2rem 1.25rem;
-    font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.45;
-    display: flex;
-    justify-content: center;
+    background: var(--bg); color: var(--fg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px; line-height: 1.5;
+    margin: 0; padding: 3rem 1.5rem 4rem;
   }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 1.75rem; }
 
-  .slide {
-    width: 100%;
-    max-width: 62rem;
-    aspect-ratio: 16 / 9;
-    min-height: 30rem;
-    padding: 3rem 3.5rem;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-  }
-  @media (max-width: 780px) {
-    .slide { aspect-ratio: auto; padding: 1.75rem; }
-  }
-
-  h1 {
-    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-    margin: 0 0 0.4rem;
-    max-width: 44rem;
-  }
-  .sub {
-    font-size: clamp(0.9rem, 1.4vw, 1.02rem);
-    color: var(--mid);
-    margin: 0 0 1.9rem;
-    max-width: 44rem;
-  }
-
-  .cols { display: flex; gap: 3.5rem; flex: 1; flex-wrap: wrap; align-items: flex-start; }
-  .col { flex: 1 1 18rem; min-width: 16rem; }
-  .col h2 {
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin: 0 0 0.85rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--fg);
-  }
-
-  table { border-collapse: collapse; width: 100%; font-size: 0.87rem; }
-  th, td { text-align: left; padding: 0.34rem 0.6rem 0.34rem 0; }
-  thead th { font-weight: 400; font-size: 0.76rem; color: var(--mid); border-bottom: 1px solid var(--line); }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 26rem; }
+  th, td { padding: 0.42rem 0.5rem; text-align: left; }
+  thead th { font-size: 0.85rem; border-bottom: 1px solid var(--fg); }
+  thead th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   tbody td { border-bottom: 1px solid var(--line); }
-  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td.hit { font-weight: 700; color: var(--mark); }
+  tr.group td { font-weight: 700; }
+  tr.sub td:first-child { padding-left: 2rem; }
+  tr.miss td.n { color: var(--bad); font-weight: 700; }
+  tr.dim td { color: var(--mid); }
 
-  .big { margin-top: 1.1rem; }
-  .big b { display: block; font-size: clamp(2rem, 4.6vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .big span { display: block; font-size: 0.85rem; color: var(--mid); margin-top: 0.4rem; }
-
-  .note { font-size: 0.83rem; color: var(--mid); margin: 0.9rem 0 0; }
-
-  .take { margin-top: 2rem; padding-top: 1.1rem; border-top: 2px solid var(--fg); }
-  .take p { margin: 0; font-size: clamp(0.98rem, 1.6vw, 1.14rem); font-weight: 700; max-width: 50rem; }
-  .take em { font-style: normal; color: var(--mark); }
-  .src { font-size: 0.74rem; color: var(--faint); margin: 0.85rem 0 0; }
+  p.note { font-size: 0.85rem; color: var(--mid); margin: 1.5rem 0 0; }
+  p.src { font-size: 0.78rem; color: var(--mid); margin: 1.25rem 0 0; }
 </style>
 
-<div class="slide">
+<main>
+  <h1>What the detector found, and what it missed</h1>
 
-  <h1>The detector finds the large lymphoid patches and misses the small ones</h1>
-  <p class="sub">Detected regions scored against expert cell-type annotation, per section, each against a null of size-matched boxes placed at random on tissue. A reference &ldquo;area&rdquo; is one connected blob of 128&nbsp;&micro;m tiles whose labelled cells are &ge;50% lymphoid &mdash; so a single tile counts the same as a large follicle.</p>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr><th></th><th class="n">Kidney (ccRCC)</th><th class="n">Skin</th></tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td>Aggregates expected in this tissue?</td><td class="n">Yes</td><td class="n">No (control)</td></tr>
+        <tr><td>Sections examined</td><td class="n">39</td><td class="n">49</td></tr>
 
-  <div class="cols">
+        <tr class="group"><td>Regions the detector drew</td><td class="n">137</td><td class="n">59</td></tr>
+        <tr class="sub"><td>really lymphocyte-rich</td><td class="n">105</td><td class="n">0</td></tr>
+        <tr class="sub miss"><td>not lymphocyte-rich</td><td class="n">25</td><td class="n">34</td></tr>
+        <tr class="sub dim"><td>too few labels to judge</td><td class="n">7</td><td class="n">25</td></tr>
 
-    <div class="col">
-      <h2>Kidney &mdash; lymphoid areas are real here</h2>
-      <table>
-        <thead>
-          <tr><th>Section</th><th class="n">Ref. areas</th><th class="n">Found</th><th class="n">Recall</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>CV4-KID-0-FO-1</td><td class="n">57</td><td class="n">6</td><td class="n hit">0.053</td></tr>
-          <tr><td>CV5-KID-0-FO-1</td><td class="n">38</td><td class="n">2</td><td class="n hit">0.026</td></tr>
-          <tr><td>CV7-KID-0-FT-4</td><td class="n">17</td><td class="n">8</td><td class="n">0.235</td></tr>
-          <tr><td>CV1-KID-0-FO-1</td><td class="n">12</td><td class="n">7</td><td class="n">0.417</td></tr>
-        </tbody>
-      </table>
-      <div class="big">
-        <b>36 / 184</b>
-        <span>reference lymphoid areas recovered across 28 sections (19.6%), unweighted by size. In 11 sections every region it called was genuinely lymphoid-rich &mdash; recall is 0.75&ndash;0.80 where a section has 4&ndash;5 areas and collapses where it has 38&ndash;57.</span>
-      </div>
-    </div>
-
-    <div class="col">
-      <h2>Skin &mdash; none can be here</h2>
-      <table>
-        <thead>
-          <tr><th>Measure</th><th class="n">Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>B cells in the annotation</td><td class="n">80 / 910,640</td></tr>
-          <tr><td>Reference lymphoid areas</td><td class="n">0</td></tr>
-          <tr><td>Sections still returning regions</td><td class="n">25</td></tr>
-          <tr><td>Regions per section</td><td class="n">1–8</td></tr>
-          <tr><td>Precision above null</td><td class="n hit">0 / 25</td></tr>
-        </tbody>
-      </table>
-      <p class="note">The null itself ranges 0.000–1.000 by section. Where tissue is overwhelmingly lymphoid a random box scores ~0.9, so precision alone carries no information — and in two sections the detector scored <em>below</em> random.</p>
-    </div>
-
+        <tr class="group"><td>Lymphocyte-rich areas actually present</td><td class="n">184</td><td class="n">0</td></tr>
+        <tr class="sub"><td>found by the detector</td><td class="n">~36</td><td class="n">n/a</td></tr>
+        <tr class="sub miss"><td>missed</td><td class="n">~148</td><td class="n">n/a</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="take">
-    <p>One cause behind both: the caller keeps a single top cluster per section on a <em>within-section relative</em> threshold, so each section yields about one set of regions whether it holds 57 aggregates or none.</p>
-    <p class="src">ccRCC 28 sections, skin 25 sections; lymphoid signature, score_genes, 200 null placements per section. Reference areas are derived from expert cell labels by a 50%-lymphoid tile threshold, not drawn by a pathologist. validate_detections.py, commit 8bf22e8.</p>
-  </div>
+  <p class="note">A region is what the detector drew. An area is a connected patch of 128&nbsp;&micro;m tiles where at least half the labelled cells are lymphocytes. They are counted differently, so the two blocks do not subtract from each other. Areas are also unweighted by size, so a single tile counts the same as a large follicle &mdash; and the misses are concentrated in sections with many small patches.</p>
 
-</div>
+  <p class="note">Skin has 80 B cells in 910,640 and no patch anywhere reaches half lymphocytes, so every region it drew there is wrong.</p>
+
+  <p class="src">validate_detections.py, commit 8bf22e8, jobs 991619 and 991946.</p>
+</main>

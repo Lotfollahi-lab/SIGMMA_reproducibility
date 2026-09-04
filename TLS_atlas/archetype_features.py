@@ -122,7 +122,7 @@ def main():
     if missing:
         raise SystemExit(f"--cells lacks {missing}; has {list(cells.columns)}")
     if "state" not in cells.columns:
-        cells["state"] = cells.source_label      # no sub-clustering yet: label IS the state
+        cells["state"] = cells.source_label       # so the feature name carries the donated word      # no sub-clustering yet: label IS the state
         print("  no `state` column — using source_label, so states are as fine as the "
               "donated vocabulary and no more")
 
@@ -150,9 +150,18 @@ def main():
                  n_sections=("section", "nunique"), n_cells=("cell_id", "size")))
     prov["scope"] = np.where(prov.tissue_purity >= 0.70, "tissue-private", "cross-tissue")
 
-    for name, df in [("state", st), ("density", dens), ("niches", prov)]:
+    # The audit trail: which donated label fed which category and state, over the cells
+    # actually used. A feature matrix is unreadable a month later without it, and the map
+    # itself will have moved on. Never derive this from CELLTYPE_MAP.tsv after the fact.
+    used = cells[cells.niche.isin(keep)]
+    labelmap = (used.groupby(["tissue", "source_label", "category", "resolution", "state"],
+                             observed=True).size().rename("n_cells")
+                .reset_index().sort_values(["tissue", "n_cells"], ascending=[True, False]))
+
+    for name, df in [("state", st), ("density", dens), ("niches", prov),
+                     ("labelmap", labelmap)]:
         p = tc.out_path(f"{a.out}_{name}.tsv")
-        df.to_csv(p, sep="\t")
+        df.to_csv(p, sep="\t", index=(name != "labelmap"))
         print(f"  wrote {p}  {df.shape}")
     print(f"\n  state block: {st.shape[1]} features, "
           f"{st.isna().to_numpy().mean():.1%} NaN (unobserved category x niche)")
