@@ -37,6 +37,9 @@ with `--niches`, and dry-run features + clustering on CTCL alone.
 
 ## Blocked on
 
+- **Nothing, for the CTCL-only dry run.** The cell tables exist.
+- **cs59 / Danyial** — coverage requests drafted in `docs/DATA_REQUESTS.md`, not sent. Would
+  take CTCL 58→78 and ccRCC 33→44 sections. Not on the critical path.
 - **Zichen** — 66-row `leiden_L3` map for liver. Would make it a fourth tissue with a real
   disease axis (AIH / PBC / PSC).
 - **cs59** — what the CTCL cohort actually is: stage, treatment. Analysable now, not writable

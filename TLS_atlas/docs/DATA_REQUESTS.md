@@ -208,3 +208,54 @@ No owner found, so these are ours (see WP0/WP1 in the plan):
 Decide per tissue: curate, or transfer labels from annotated organs. Whichever it is,
 record it as `annotation_source` (`curated` / `transferred`) and keep the two apart in
 every figure.
+
+---
+
+## Coverage requests — raised 2026-09-04 by the section-join audit
+
+**Not sent.** Both come from `results/section_join_audit.md`
+(`section_join_audit.py`). Both are "do these runs exist and can we have them" — cheap
+questions, and neither is answerable by looking.
+
+Two things *not* to ask, because inspection settled them:
+
+- **Whether `-sNN` variants are the same section.** They are not. `CV1-KID-0-FT-1` holds
+  62,947 cells and `CV1-KID-0-FT-1-s5` holds 87,470, with different coordinates; each has its
+  own directory and `spatial_data_processed.h5`. And Ciro's CTCL object contains *both*
+  `DG33-...-s3` and `-s4`, so the annotation itself distinguishes them. The suffix is a real
+  serial-section number. See the D35 addendum.
+- **Which sections each annotation covers.** Read off `sample_id` / `batch_renamed`.
+
+### cs59 (Ciro Ramirez Suastegui) — CTCL coverage
+
+58 of our 78 sections join. Both sides hold 78, made of different sections.
+
+> Hi Ciro — thanks again for the MF object, the join worked and I have 58 of our 78 sections
+> covered. Two gaps I'd like to close. First, your `sample_id` includes 20 sections we don't
+> hold at all — DG14, DG16, DG18, DG19, DG21, DG35, and DG37 through DG45. Are those Xenium
+> runs available to us? That would take the annotated set from 58 to 78. Second, 20 sections
+> we do hold aren't in your annotation, all the AX donors plus P677A — were those excluded
+> deliberately (QC, or not MF), or just not annotated yet?
+>
+> Also still open from before: what the cohort actually is — stage, treatment — since I can't
+> describe the dataset in a methods section without it.
+
+### Danyial (+ Carlo) — ccRCC coverage: the DI donors
+
+33 of our 54 sections join. 21 of ours are unannotated, and 17 of theirs are unused.
+
+> Hi — I've joined your ccRCC annotation against the SIGMMA bank and 33 of our 54 sections
+> match. Eleven of the sections in your object are DI donors — DI10, DI12 and DI13 — and no
+> DI donor exists anywhere in our corpus, which only has CV1 to CV9. Are DI part of the same
+> cohort, and can we ingest those Xenium runs? That would take us from 33 to 44 annotated
+> sections. Separately, the 21 sections of ours with no counterpart are mostly extra serial
+> sections from blocks you did annotate (e.g. we hold CV1-KID-0-FT-1-s5 alongside
+> CV1-KID-0-FT-1) — no action needed, I just want to confirm those were one-section-per-block
+> by design.
+
+### Tracking
+
+| Who | What | Sent | Chase after |
+|---|---|---|---|
+| cs59 | 20 DG* runs; why AX excluded; cohort description | — | — |
+| Danyial / Carlo | DI donor runs; confirm one-section-per-block | — | — |

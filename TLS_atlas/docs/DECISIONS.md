@@ -1761,3 +1761,29 @@ Section names are the recurring failure, so every run prints the match rate and 
 refuses below `--min-match`. Skin's `xenium_id` matches 33 of 84, and some of its values
 concatenate two of our sections with `_`. An unjoined section makes a niche look **empty**
 rather than **absent** — the same class of error as D30.
+
+### D35 addendum (2026-09-04) — the `-sNN` suffix is a real section number, so no trim rule
+
+Measured rather than asked, which is the point:
+
+- `CV1-KID-0-FT-1` holds **62,947** cells, `CV1-KID-0-FT-1-s5` holds **87,470**, with
+  different coordinates. `CV2-KID-0-FO-1` 31,817 against `-s16` 14,225. Each variant has its
+  own directory and its own `spatial_data_processed.h5`.
+- Ciro's CTCL object contains **both** `DG33-SKI-0-FFPE-1-s3` and `-s4`, and both `DG36`
+  `-s2` and `-s3`, so the annotation distinguishes them too.
+
+So trimming `-sNN` would join one annotation to two genuinely different sections and
+double-count it. It also scores worse: ccRCC exact 33, case-insensitive 33, trimmed 32, with
+8 colliding groups. **No trim rule.** Case folding stays, because it is a real difference in
+capitalisation of the same name and collides with nothing.
+
+Where the names come from, since this was unclear: `sample_name` is the `section_id` array
+inside the SIGMMA bank h5 files, read by `build_corpus_sections.bank_sections()` and merged
+against the manifest. dj16 built the ccRCC bank; the CTCL and adrenocortical banks were built
+here by `extract_ctcl_acc_bank.py`. Neither side of the comparison is a name this project
+chose.
+
+The remaining gaps are **coverage, not naming**, and are drafted in
+[DATA_REQUESTS.md](DATA_REQUESTS.md): 20 `DG*` sections Ciro annotated that we do not hold,
+and 11 `DI*` ccRCC sections likewise.
+
