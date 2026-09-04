@@ -242,9 +242,10 @@ Two things *not* to ask, because inspection settled them:
 
 ### Danyial (+ Carlo) — ccRCC coverage: the DI donors
 
-33 of our 54 sections join. 21 of ours are unannotated, and 17 of theirs are unused.
+33 of the 54 sections in `bank/renal_cell_carcinoma.h5` join. 21 of them have no
+`batch_renamed` entry, and 17 `batch_renamed` values match nothing in the bank.
 
-> Hi — I've joined your ccRCC annotation against the SIGMMA bank and 33 of our 54 sections
+> Hi — I've joined the ccRCC annotation against the SIGMMA bank and 33 of our 54 sections
 > match. Eleven of the sections in your object are DI donors — DI10, DI12 and DI13 — and no
 > DI donor exists anywhere in our corpus, which only has CV1 to CV9. Are DI part of the same
 > cohort, and can we ingest those Xenium runs? That would take us from 33 to 44 annotated
