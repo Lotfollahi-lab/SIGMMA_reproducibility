@@ -164,6 +164,23 @@ def main():
     print(f"  plasma          {npl:>12,}")
     print("\n  B labels counted:",
           [k for k in vc.index if matches(k, B_ONLY)] or "NONE")
+
+    # The lymphoid TOTAL from keywords is a lower bound, and here it was simply wrong: job
+    # 287651 returned 9.75% against a true 32.45%. This vocabulary uses bare `T`, `Th`, `Tc1`
+    # and underscore-joined names (`TRM_IL13+`, `Treg_LRRC32+`), where \btrm\b and \btreg\b
+    # fail on the underscore. B and plasma happened to match, so the verdict was right for the
+    # wrong reason - which is the dangerous case. No keyword list survives contact with an
+    # arbitrary annotator's vocabulary, so print what went UNMATCHED and let a human read it.
+    # Any number that reaches a figure comes from the label map (D31-D35), never from here.
+    unmatched = sorted(((k, int(vc[k])) for k in vc.index if not is_lymphoid(k)),
+                       key=lambda kv: -kv[1])
+    big = [kv for kv in unmatched if kv[1] > 0.01 * tot]
+    if big:
+        print(f"\n  !! THE LYMPHOID TOTAL ABOVE IS A LOWER BOUND. {len(unmatched)} labels "
+              f"went unmatched; these exceed 1% of cells and must be read by eye:")
+        for k, v in big[:25]:
+            print(f"     {k:<45} {v:>10,}  {v / tot:6.2%}")
+        print("     Use the label map for anything that goes in a figure (D31-D35).")
     print("  verdict:", "usable B compartment" if nb >= 1000 else
           "NO usable B compartment - CTCL cannot carry the aggregate analysis")
 
