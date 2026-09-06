@@ -1,42 +1,48 @@
-# Status — updated 2026-09-04
+# Status — updated 2026-09-06
 
 ## Where I am
 
-The archetype pipeline runs end to end on CTCL and the result survives the fair test.
-**Density archetypes reproduce across held-out patients — 94% matched at cosine >= 0.6,
-median 0.82, stable K — while the state block does not (44%, 0.58).** No archetype comes from
-a single donor; 18 of 21 span >= 3 donors. Figures are in TERRA's Fig. 6 layout at
-`results/figures/archetypes_CTCL_r20.png`.
+The cross-organ result now rests on **four cell fractions** (B, T, plasma, NK_ILC) rather
+than seven. Three of the old seven were exact algebraic functions of the other four, giving
+the block an effective rank of 3.08 and silently triple-weighting plasma. Dropping them
+improved every measure: silhouette 0.590 → 0.706, PERMANOVA R² 0.650 → 0.811, cross-organ
+2 of 4 → **4 of 6**, held-out cosine 0.837 → 0.888, held-out recovery 91.6%.
 
-That makes the density departure from TERRA earned twice over, by silhouette and by
-reproducibility, and it retires the labels-as-states shortcut (A6) by two independent routes.
+**Archetype 6 is the result.** 9 niches, 6 donors, lung 22% / ccRCC 44% / CTCL 33%, median
+niche 11.8% B. It holds 25% of lung's B cells on 1.1% of its tiles and 87% of CTCL's on
+8.8%. It leads both independent yardsticks (detector overlap 0.269, B-cell reference areas
+0.357) and carries a **canonical follicle gene programme in all three organs** — MS4A1,
+CXCR5, CD19, TNFRSF13B/C, CR2, CXCL13, PAX5, SPIB. Archetype 2 independently returns the
+plasma-cell set, which is the check that composition labels mean what they say.
 
-**Corpus:** CTCL 58 sections / 2.52M cells · ccRCC 33 / 1.63M · lung 4 / 3.67M · skin 18 /
-287k. Section-name gaps are coverage, not naming — see `docs/MATCH_SLICE_QUESTION.md`.
+Two caveats that have not moved. **The embedding is organ-private** — 0.998 same-organ
+neighbours, median top-organ fraction 1.000 over 743k tiles — so this is a claim about
+composition, not about SIGMMA. And **no K survives donor resampling**: prediction strength
+never reaches 0.80, because one donor supplies 38% of the niches and the effective n is 6.2.
 
-**The patch caller does not beat the old detector.** At the same standard (`--ref-frac 0.5`):
-new caller 1.00/0.11 or 0.26/0.30 precision/recall, old detector 0.81/0.196. It trades.
+Reports: `results/reports/2026-09-06_X10v2_report.html` (current) and
+`..._X10_report.html` (the 7-feature route and the K investigation).
 
 ## Next step
 
-One archetype taken to external data: pseudobulk a gene programme per archetype and score it in
-Lloyd Steele's skin scRNA reference — same tissue as CTCL, different modality. That is TERRA's
-archetype-1 move and the thing that turns a partition into a finding.
+Take archetype 6 to external data — pseudobulk its programme and score it in an independent
+scRNA-seq reference. That is TERRA's archetype-1 move and the step that turns a partition
+into a finding. Lloyd Steele's skin reference is the nearest match to CTCL.
 
 ## Open questions
 
-- Does the state block deserve stage 2 (pooled Leiden sub-clustering), or should it be
-  presented as the ablation showing TERRA's feature set does not transfer to aggregates? Two
-  tests against it now.
-- Is K = 21 too fine for 125 niches? Split-half chose ~13.
-- Does the patch caller stay in scope, and is the untested middle (veto ~0.4, or leaning on the
-  marker rather than the veto) worth exploring? Mo's design, so his call.
+- Is K = 6 right? It wins by 0.007 over K = 7 and prediction strength peaks at K = 4. The
+  catalogue is one defensible cut, not a discovered number.
+- Archetype 1 is still 37 niches from a single donor. Drop it, or report it as a flag?
+- Which encoder scale resolves an aggregate — macro was the default, never measured.
 - Should the headline unit be a connected component of same-niche tiles rather than a niche
   (A10)? Changes what an archetype is, so Carlo's call.
 
 ## Blocked on
 
-- **dp26** — does lung's `sample_id` name the lobe or the section? Worth 4 -> 14 sections.
-  Highest-value message, drafted in `docs/DATA_REQUESTS.md`.
-- **cs59 / Danyial / Lloyd Steele** — coverage requests, all drafted, none sent.
+- **Lung's cells will not join the pooled per-cell table** — `TB16-0266_RML_O-S6` gives
+  9,800 tiles and 0 labelled cells. Lung is 51% of the tile pool. Undiagnosed, ours to fix.
+- **dp26** — does lung's `sample_id` name the lobe or the section? Worth 4 → 14 sections.
+- **cs59 / Danyial / Lloyd Steele** — coverage requests, drafted in `docs/DATA_REQUESTS.md`,
+  none sent.
 - **Zichen** — liver's 66-row `leiden_L3` map.
