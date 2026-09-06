@@ -60,16 +60,36 @@ poses that question.
 4. **The cohort is undescribed.** Stage, treatment and cohort are still unknown — asked cs59,
    no reply. Usable for analysis, not yet writable in a methods section.
 
-## An open contradiction that has to be settled
+## The skin-versus-CTCL contradiction, settled 2026-09-06
 
-**80 B cells in skin's 910,640, against 116,241 in CTCL** — same tissue type, same reference
-vocabulary. D30 ruled skin out of the aggregate work on that 80. Either MF genuinely recruits B
-cells that normal and inflamed skin lack, which is plausible, or skin's B call is broken.
+**80 B cells in skin's 910,640, against 116,241 in CTCL**, same tissue type and same reference
+vocabulary. The question was whether MF genuinely recruits B cells that other skin lacks, or
+whether skin's B call is broken. **It is the first: both numbers are right, and they are not
+the same disease.**
 
-It does **not** undermine the detector result: skin's 0-of-34 rests on total lymphoid fraction
-(2.6%, no tile anywhere reaching 50% lymphoid of any type), not on the B count. But it does
-decide whether skin is a fair negative control for the archetype work, so re-check it before
-leaning on skin in a figure.
+Skin's own `disease_overall` reads **atopic dermatitis 679,879 and psoriasis 230,761**, and
+nothing else. Both are T-cell-mediated inflammatory diseases, Th2 and Th17 respectively, and
+neither forms B-cell-rich tertiary lymphoid structures. The cohort is a treatment study
+(Dupilumab 649,816, Methotrexate 30,063) sampled lesional, non-lesional and never-lesional.
+CTCL is a **lymphoma**. Sharing an organ is the only thing these two cohorts share.
+
+Verified directly in the object rather than inferred: `Annotation` (92 levels, 910,640 cells,
+0 unassigned) gives `Bcell` 80 and `Plasma cell` 851, against `T` 35,067 in a slide that is
+mostly keratinocyte (KC1 106,421, KC3 100,823). Skin is 3.9% T where CTCL is 28.1%.
+
+**Consequence: D30's exclusion of skin stands, and skin is a fair negative control** — better
+than fair, because it is inflamed lymphocyte-rich tissue *without* B follicles, which is
+precisely the confound a lymphoid-density detector would fall for. It is not a healthy control
+and should never be described as one.
+
+The detector result is unaffected either way: skin's 0-of-34 rests on total lymphoid fraction
+(2.6%, no tile anywhere reaching 50% lymphoid of any type), not on the B count.
+
+**Caveat worth carrying:** the object holds 140+ obs columns including dozens of annotation
+variants (`final_annotation` 1-10, `lvl5_annotation_new` 2-13, `combined_annotation` 1-9). The
+80 is from `Annotation`. Two neighbouring columns disagree - `Annotation_tomap` has no `Bcell`
+level at all and puts 230,761 cells in a literal `new` category. Any figure leaning on skin must
+name which column it used.
 
 ## Liver
 
