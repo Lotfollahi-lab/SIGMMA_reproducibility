@@ -84,7 +84,8 @@ def run_models(adata, models_wanted, cluster_col=None):
     for name in models_wanted:
         print(f"\n--- {name}")
         try:
-            pred = celltypist.annotate(adata, model=name, majority_voting=over is not None,
+            pred = celltypist.annotate(adata, model=cfg.model_file(name),
+                                       majority_voting=over is not None,
                                        over_clustering=over)
         except Exception as e:
             print(f"  !! failed: {str(e)[:160]}")

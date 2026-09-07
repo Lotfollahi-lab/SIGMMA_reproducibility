@@ -50,6 +50,17 @@ BROAD_PRIORITY = {
 MIN_MODEL_GENE_OVERLAP = 100      # am74's MIN_GENES; models below this were never run
 
 
+def model_file(name: str) -> str:
+    """The name celltypist.annotate wants, which is the filename WITH `.pkl`.
+
+    MODEL_ROLES stores bare names because that is how they read; celltypist resolves models by
+    filename and answers `No such file: Adult_Human_Skin` otherwise. Caught by the smoke run
+    (job 494888), which is what a smoke run is for.
+    """
+    n = name.strip()
+    return n if n.lower().endswith(".pkl") else f"{n}.pkl"
+
+
 def resolve_model(wanted: str, available: list[str]) -> str | None:
     """Match a model name loosely, so a `.pkl` suffix or case change does not break the run.
 
