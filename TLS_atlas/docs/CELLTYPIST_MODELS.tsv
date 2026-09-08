@@ -1,0 +1,62 @@
+model	n_labels	n_features	species	tissue	compartments	immune_only	can_call_compartment	in_am74_run	am74_col_block	role_default	scope_flag
+Adult_COVID19_PBMC	20	3141	human	blood/PBMC	DC|NK/ILC|T|erythroid|monocyte/macrophage|other|plasma	True	False	True	32	immune_subtype	
+Adult_CynomolgusMacaque_Hippocampus	34	3506	non-human	brain	endothelial|monocyte/macrophage|neural/glial|other	False	True	True	30	excluded	NON_HUMAN|MOSTLY_UNMAPPED
+Adult_Human_MTG	127	5251	human	brain	neural/glial|other	False	False	True	12	secondary	MOSTLY_UNMAPPED
+Adult_Human_PancreaticIslet	12	1937	human	pancreas	epithelial/keratinocyte|other	False	False	True	48	secondary	
+Adult_Human_PrefrontalCortex	113	4304	human	brain	T|monocyte/macrophage|muscle|neural/glial|other|plasma	False	True	True	16	broad	
+Adult_Human_Skin	34	3295	human	skin	DC|NK/ILC|T|endothelial|epithelial/keratinocyte|mast|monocyte/macrophage|muscle|neural/glial|other	False	True	True	25	broad	
+Adult_Human_Vascular	42	3521	human	vascular	endothelial|muscle|plasma	False	True	True	27	broad	
+Adult_Mouse_Gut	126	8258	non-human	intestine	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|neural/glial|other|plasma|progenitor/stem	False	True	False		excluded	NON_HUMAN
+Adult_Mouse_OlfactoryBulb	40	4810	non-human	unknown	endothelial|erythroid|fibroblast|monocyte/macrophage|neural/glial|other	False	True	False		excluded	NON_HUMAN|MOSTLY_UNMAPPED|TISSUE_UNCERTAIN
+Adult_Pig_Hippocampus	13	2576	non-human	brain	endothelial|neural/glial|other	False	True	True	44	excluded	NON_HUMAN|MOSTLY_UNMAPPED
+Adult_RhesusMacaque_Hippocampus	14	2445	non-human	brain	endothelial|neural/glial|other	False	True	True	45	excluded	NON_HUMAN|MOSTLY_UNMAPPED
+Adult_cHSPCs_Illumina	20	2326	human	blood/PBMC	B|DC|NK/ILC|endothelial|erythroid|monocyte/macrophage|other|plasma|progenitor/stem|unknown	False	False	True	41	secondary	
+Adult_cHSPCs_Ultima	20	2404	human	blood/PBMC	B|DC|NK/ILC|endothelial|erythroid|monocyte/macrophage|other|plasma|progenitor/stem|unknown	False	False	True	39	secondary	
+Autopsy_COVID19_Lung	34	3725	human	lung	B|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|other|plasma	False	True	True	26	broad	
+COVID19_HumanChallenge_Blood	83	4310	human	blood/PBMC	DC|NK/ILC|T|mast|monocyte/macrophage|other|plasma	True	False	True	17	immune_subtype	
+COVID19_Immune_Landscape	64	3036	human	unknown	B|DC|NK/ILC|T|epithelial/keratinocyte|mast|monocyte/macrophage|other	False	False	True	34	secondary	TISSUE_UNCERTAIN
+Cells_Adult_Breast	58	4038	human	breast	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|other	False	True	True	10	broad	
+Cells_Fetal_Lung	144	10240	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|progenitor/stem	False	True	True	1	broad	
+Cells_Human_Tonsil	117	5005	human	tonsil	B|DC|NK/ILC|T|ambiguous|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|other|plasma	False	True	True	9	broad	
+Cells_Intestinal_Tract	134	6712	human	intestine	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|plasma|progenitor/stem	False	True	True	20	broad	
+Cells_Lung_Airway	78	5112	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|plasma	False	True	True	6	broad	
+Developing_Human_Brain	129	1000	human	brain	endothelial|erythroid|fibroblast|neural/glial|other	False	True	True	49	broad	
+Developing_Human_Gonads	53	3817	human	gonad	B|DC|NK/ILC|T|ambiguous|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other	False	True	True	15	broad	MOSTLY_UNMAPPED
+Developing_Human_Hippocampus	15	2670	human	brain	endothelial|monocyte/macrophage|neural/glial|other	False	True	True	40	broad	
+Developing_Human_Organs	27	3451	human	pan-fetal	B|NK/ILC|endothelial|epithelial/keratinocyte|erythroid|fibroblast|monocyte/macrophage|muscle|neural/glial|other	False	True	True	28	broad	
+Developing_Human_Thymus	55	4930	human	thymus	B|DC|NK/ILC|T|endothelial|erythroid|fibroblast|mast|monocyte/macrophage|other	False	True	True	8	broad	
+Developing_Mouse_Brain	174	7416	non-human	brain	endothelial|epithelial/keratinocyte|erythroid|fibroblast|monocyte/macrophage|muscle|neural/glial|other	False	True	False		excluded	NON_HUMAN
+Developing_Mouse_Hippocampus	11	2666	non-human	brain	monocyte/macrophage|neural/glial|other	False	False	False		excluded	NON_HUMAN|MOSTLY_UNMAPPED
+Fetal_Human_AdrenalGlands	9	1875	human	kidney	T|endothelial|epithelial/keratinocyte|fibroblast|monocyte/macrophage|neural/glial|other	False	True	True	47	broad	
+Fetal_Human_Pancreas	19	4712	human	pancreas	ambiguous|endothelial|epithelial/keratinocyte|erythroid|fibroblast|neural/glial|other	False	True	True	33	broad	
+Fetal_Human_Pituitary	14	3613	human	pituitary	ambiguous|endothelial|epithelial/keratinocyte|erythroid|other	False	True	True	35	broad	
+Fetal_Human_Retina	25	5482	human	brain	fibroblast|monocyte/macrophage|neural/glial|other	False	True	True	29	broad	MOSTLY_UNMAPPED
+Fetal_Human_Skin	14	2611	human	skin	B|DC|NK/ILC|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|muscle|neural/glial	False	True	True	37	broad	
+Healthy_Adult_Heart	75	3874	human	heart	B|DC|NK/ILC|T|endothelial|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|plasma	False	True	True	23	broad	
+Healthy_COVID19_PBMC	51	3443	human	blood/PBMC	B|DC|NK/ILC|T|erythroid|monocyte/macrophage|other|plasma|progenitor/stem	True	False	True	31	immune_subtype	
+Healthy_Human_Liver	17	2691	human	liver	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|monocyte/macrophage|other|plasma	False	True	True	36	broad	
+Healthy_Mouse_Liver	17	1988	non-human	liver	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|monocyte/macrophage|other|progenitor/stem	False	True	False		excluded	NON_HUMAN
+Human_AdultAged_Hippocampus	15	2501	human	brain	endothelial|monocyte/macrophage|neural/glial|other	False	True	True	43	broad	
+Human_Colorectal_Cancer	36	4301	human	intestine	DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|muscle|neural/glial|other|unknown	False	True	True	13	broad	
+Human_Developmental_Retina	16	2243	human	brain	T|monocyte/macrophage|neural/glial|other|progenitor/stem	False	False	True	46	secondary	
+Human_Embryonic_YolkSac	49	4142	human	yolk sac	DC|NK/ILC|endothelial|erythroid|fibroblast|mast|monocyte/macrophage|other|progenitor/stem	False	True	True	22	broad	
+Human_Endometrium_Atlas	36	3736	human	endometrium	ambiguous|endothelial|epithelial/keratinocyte|fibroblast|monocyte/macrophage|other	False	True	True	19	broad	MOSTLY_UNMAPPED
+Human_IPF_Lung	38	4182	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|muscle|other	False	True	True	14	broad	
+Human_Longitudinal_Hippocampus	24	2684	human	brain	endothelial|neural/glial|other	False	True	True	38	broad	
+Human_Lung_Atlas	61	5017	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|plasma|progenitor/stem	False	True	True	7	broad	
+Human_PF_Lung	31	3909	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|muscle|other|plasma	False	True	True	18	broad	
+Human_Placenta_Decidua	32	4251	human	placenta	DC|NK/ILC|T|epithelial/keratinocyte|monocyte/macrophage|other	False	False	True	11	secondary	MOSTLY_UNMAPPED
+Immune_All_High	32	6639	human	pan-tissue/immune	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|other|plasma|progenitor/stem	False	True	True	5	broad	
+Immune_All_Low	98	6639	human	pan-tissue/immune	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|other|plasma|progenitor/stem	False	True	True	4	broad	
+Lethal_COVID19_Lung	41	3910	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|plasma	False	True	True	21	broad	
+Mouse_Dendritic_Subtypes	10	2787	non-human	unknown	DC|other	True	False	False		excluded	NON_HUMAN|TISSUE_UNCERTAIN
+Mouse_Dentate_Gyrus	24	4108	non-human	unknown	endothelial|neural/glial|other	False	True	False		excluded	NON_HUMAN|MOSTLY_UNMAPPED|TISSUE_UNCERTAIN
+Mouse_Isocortex_Hippocampus	42	3383	non-human	brain	endothelial|muscle|neural/glial|other	False	True	False		excluded	NON_HUMAN|MOSTLY_UNMAPPED
+Mouse_Postnatal_DentateGyrus	22	4995	non-human	unknown	endothelial|fibroblast|monocyte/macrophage|neural/glial|other	False	True	False		excluded	NON_HUMAN|MOSTLY_UNMAPPED|TISSUE_UNCERTAIN
+Mouse_Whole_Brain	334	5596	non-human	brain	DC|T|endothelial|monocyte/macrophage|muscle|neural/glial|other|plasma	False	True	False		excluded	NON_HUMAN|MOSTLY_UNMAPPED
+Nuclei_Human_InnerEar	18	3609	human	unknown	endothelial|epithelial/keratinocyte|fibroblast|monocyte/macrophage|neural/glial|other	False	True	False		broad	TISSUE_UNCERTAIN
+Nuclei_Lung_Airway	78	5883	human	lung	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|plasma	False	True	True	3	broad	
+PaediatricAdult_COVID19_Airway	59	3667	human	lung	DC|NK/ILC|T|epithelial/keratinocyte|fibroblast|mast|monocyte/macrophage|neural/glial|other	False	True	True	24	broad	
+PaediatricAdult_COVID19_PBMC	42	2298	human	blood/PBMC	DC|NK/ILC|T|ambiguous|erythroid|monocyte/macrophage|other|plasma|progenitor/stem	True	False	True	42	immune_subtype	
+Pan_Fetal_Human	138	7204	human	pan-fetal	DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|progenitor/stem|unknown	False	True	True	2	broad	
+Thymus_Allograft_PBMC	82	4384	human	thymus	B|DC|NK/ILC|T|endothelial|epithelial/keratinocyte|erythroid|fibroblast|mast|monocyte/macrophage|muscle|neural/glial|other|progenitor/stem	False	True	False		broad	

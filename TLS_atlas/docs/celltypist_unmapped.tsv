@@ -1,0 +1,1052 @@
+label	n_models
+B	5
+Deuterosomal	5
+VLMC	4
+Astro	4
+RGL	4
+nIPC	4
+CR	3
+NB	3
+NFOL	3
+PVM	3
+PP	3
+CLP	3
+Club	3
+Cycling	3
+Suprabasal	3
+ETP	3
+Cajal-Retzius	3
+MESOTHELIUM	3
+Ionocyte	3
+Platelet	2
+Astro_1	2
+Astro_2	2
+Astro_3	2
+Astro_4	2
+GABA	2
+MOL	2
+Plasma	2
+Stem	2
+TA	2
+Astro1	2
+Astro2	2
+Astro3	2
+CA1 Sub	2
+CA2-3	2
+immune	2
+BEMP	2
+ERYP	2
+MKP	2
+NKTDP	2
+mregDC	2
+Mesothelial	2
+ILCP	2
+Immature B	2
+MEP	2
+Squamous	2
+Mesothelium	2
+Ionocyte_n_Brush	2
+Mesothelia	2
+Muscle_perivascular_immune_recruiting	2
+Muscle_smooth_airway	2
+Muscle_smooth_arterial_systemic	2
+Muscle_smooth_pulmonary	2
+NAF_endoneurial	2
+NAF_perineurial	2
+NMP	2
+OL	2
+mcTEC	2
+Neut	2
+Platelets	2
+Cholangiocytes	2
+ELP	2
+MOP	2
+SMOOTH_MUSCLE	2
+Cycling cells	2
+Early MK	2
+B naive	2
+ABT(ENTRY)	2
+MUSCLE_SATELLITE	2
+PLASMA_B	2
+Class-switched B	1
+Astro_im1	1
+Astro_im2	1
+GC_1	1
+GC_2	1
+GC_3	1
+GC_im	1
+IPC_1	1
+IPC_2	1
+PhgMG_Pyr	1
+PhgMG_RGL	1
+PhgMG_cRG	1
+Pyr_1	1
+Pyr_2	1
+RGL_1	1
+RGL_2	1
+Unk	1
+Astro_5	1
+Chandelier_1	1
+Chandelier_2	1
+Endo_1	1
+Endo_2	1
+Endo_3	1
+L2/3 IT_1	1
+L2/3 IT_10	1
+L2/3 IT_12	1
+L2/3 IT_13	1
+L2/3 IT_2	1
+L2/3 IT_3	1
+L2/3 IT_5	1
+L2/3 IT_6	1
+L2/3 IT_7	1
+L2/3 IT_8	1
+L5/6 NP_1	1
+L5/6 NP_2	1
+L5/6 NP_3	1
+L5/6 NP_4	1
+L5/6 NP_6	1
+L6b_1	1
+L6b_2	1
+L6b_3	1
+L6b_4	1
+L6b_5	1
+L6b_6	1
+Lamp5_1	1
+Lamp5_2	1
+Lamp5_3	1
+Lamp5_4	1
+Lamp5_5	1
+Lamp5_6	1
+Lamp5_Lhx6_1	1
+Pax6_1	1
+Pax6_2	1
+Pax6_3	1
+Pax6_4	1
+Pvalb_1	1
+Pvalb_10	1
+Pvalb_12	1
+Pvalb_13	1
+Pvalb_14	1
+Pvalb_15	1
+Pvalb_2	1
+Pvalb_3	1
+Pvalb_5	1
+Pvalb_6	1
+Pvalb_7	1
+Pvalb_8	1
+Pvalb_9	1
+Sncg_1	1
+Sncg_2	1
+Sncg_3	1
+Sncg_4	1
+Sncg_5	1
+Sncg_6	1
+Sncg_8	1
+Sst Chodl_1	1
+Sst Chodl_2	1
+Sst_1	1
+Sst_10	1
+Sst_11	1
+Sst_12	1
+Sst_13	1
+Sst_19	1
+Sst_2	1
+Sst_20	1
+Sst_22	1
+Sst_23	1
+Sst_25	1
+Sst_3	1
+Sst_4	1
+Sst_5	1
+Sst_7	1
+Sst_9	1
+VLMC_1	1
+VLMC_2	1
+Vip_1	1
+Vip_11	1
+Vip_12	1
+Vip_13	1
+Vip_14	1
+Vip_15	1
+Vip_16	1
+Vip_18	1
+Vip_19	1
+Vip_2	1
+Vip_21	1
+Vip_23	1
+Vip_4	1
+Vip_5	1
+Vip_6	1
+Vip_9	1
+Astro AQP4 OSMR	1
+Astro AQP4 SLC1A2	1
+Astro GFAP AQP1	1
+Astro GFAP FABP7	1
+B EBF1 IGKC	1
+COP GPR17 SOX4	1
+Endo CLDN5 DKK2	1
+Endo CLDN5 IL1R1	1
+Endo CLDN5 SLC7A5	1
+Micro P2RY12 APBB1IP	1
+Micro P2RY12 CCL3	1
+Micro P2RY12 GLDN	1
+RB HBA1 HBB	1
+VLMC COL1A2 SLC13A3	1
+VLMC COL1A2 VLMCA8	1
+VLMC SLC47A1 SLC4A4	1
+F1	1
+F2	1
+F3	1
+Tc	1
+migLC	1
+D.cells	1
+EP	1
+EarlyGC_1	1
+EarlyGC_2	1
+Endocrine	1
+ISC-I	1
+ISC-II	1
+ISC-III	1
+K.cells	1
+LTi cell	1
+M.cell	1
+M.cell.Progenitor.1	1
+Mcell.Immature	1
+PEMN_1	1
+PEMN_2	1
+PEMN_3	1
+PEMN_4	1
+PEMN_5	1
+PIMN_1	1
+PIMN_2	1
+PIMN_3	1
+PIMN_4	1
+PIMN_5	1
+PIMN_6	1
+PIMN_7	1
+PIN_1	1
+PIN_2	1
+PIN_3	1
+PSN_1	1
+PSN_2	1
+PSN_3	1
+PSN_4	1
+PSN_5	1
+PSVN_1	1
+PSVN_2	1
+PSVN_3	1
+Stem.TA	1
+TA.Early	1
+TA.G1	1
+TA.G2	1
+artery	1
+eMBC	1
+vein Madcam1+	1
+MicroG1	1
+MicroG2	1
+MicroG3	1
+Mural1	1
+Mural2	1
+MyOligo	1
+Mφ	1
+OEC1	1
+OEC2	1
+OEC3	1
+OEC4	1
+OEC5	1
+n01-OSNs	1
+n02-PGC-1	1
+n03-GC-1	1
+n04-Immature	1
+n05-PGC-2	1
+n06-Transition	1
+n07-GC-2	1
+n08-PGC-3	1
+n09-GC-3	1
+n10-GC-4	1
+n11-GC-5	1
+n12-GC-6	1
+n14-GC-7	1
+n15-M/TC-1	1
+n16-M/TC-2	1
+n17-M/TC-3	1
+n18-EPL-IN	1
+KRT8+ PATS/ADI/DATPs	1
+B Naive	1
+B Naive IFN stim	1
+B Non-Switched FCRL3+	1
+B Non-Switched Memory	1
+B Non-Switched Memory IFN stim	1
+B Switched FCRL3+	1
+B Switched Memory	1
+B Switched Memory IFN stim	1
+Haematopoietic Progenitor CD34+/CD38+	1
+Haematopoietic Progenitor CD34+/CD38+ IFN stim	1
+Haematopoietic Progenitor CD34+/CD38-	1
+Lymphoid Progenitor	1
+Epi-Squamous	1
+Mega	1
+Neu_c1-IL1B	1
+Neu_c2-CXCR4(low)	1
+Neu_c3-CST7	1
+Neu_c4-RSAD2	1
+Neu_c5-GSTP1(high)OASL(low)	1
+Neu_c6-FGF23	1
+GD	1
+Lymph-immune	1
+Lymph-major	1
+Lymph-valve1	1
+Lymph-valve2	1
+Vas-arterial	1
+Vas-venous	1
+bmem_switched	1
+bmem_unswitched	1
+mDC	1
+mye-prol	1
+plasma_IgA	1
+plasma_IgG	1
+APOE+ MΦ1	1
+APOE+ MΦ2	1
+Aerocyte	1
+Arterial endo	1
+CD5+ CCL22+ mature B	1
+CD5+ CCL22- mature B	1
+CD5- Mature B	1
+CX3CR1+ MΦ	1
+CXCL9+ MΦ	1
+Definitive reticulocyte	1
+Early airway progenitor	1
+Early cap	1
+Early mesothelial	1
+Early stalk	1
+Early tip	1
+GHRL+ NE precursor	1
+GRIA2+ arterial endo	1
+Late airway progenitor	1
+Late cap	1
+Late mesothelial	1
+Late stalk	1
+Late tip	1
+MUC5AC+ ASCL1+ progenitor	1
+Mid airway progenitor	1
+Mid cap	1
+Mid mesothelial	1
+Mid stalk	1
+Mid tip	1
+Myofibro 1	1
+Myofibro 2	1
+Myofibro 3	1
+OMD+ endo	1
+Pulmonary NE precursor	1
+SMG	1
+SPP1+ MΦ	1
+Venous endo	1
+DN	1
+Early MBC	1
+MBC FCRL5+	1
+Naive	1
+Precursor MBCs	1
+Reactivated proliferative MBCs	1
+VEGFA+	1
+Branch A1 (iMN)	1
+Branch A2 (IPAN/IN)	1
+Branch A3 (IPAN/IN)	1
+Branch A4 (IN)	1
+Branch B1 (eMN)	1
+Branch B2 (eMN)	1
+Branch B3 (IPAN)	1
+CLDN10+ cells	1
+Colonocyte	1
+D cells (SST+)	1
+Distal progenitor	1
+EECs	1
+Germ	1
+I cells (CCK+)	1
+ICC	1
+K cells (GIP+)	1
+L cells (PYY+)	1
+M/X cells (MLN/GHRL+)	1
+Mesoderm 1 (HAND1+)	1
+Mesoderm 2 (ZEB2+)	1
+Mesothelium (PRG4+)	1
+Mesothelium (RGS5+)	1
+Microfold cell	1
+N cells (NTS+)	1
+Progenitor (NEUROG3+)	1
+Proximal progenitor	1
+mLTo	1
+Brain immune cells	1
+Brain placode cells	1
+Cerebellum immune cells	1
+Cortex immune cells	1
+Diencephalon immune cells	1
+Dorsal midbrain immune cells	1
+Forebrain immune cells	1
+Head immune cells	1
+Hindbrain immune cells	1
+Hippocampus immune cells	1
+Hypothalamus immune cells	1
+Medulla immune cells	1
+Midbrain immune cells	1
+Pons immune cells	1
+Striatum immune cells	1
+Subcortex immune cells	1
+Thalamus immune cells	1
+Ventral midbrain immune cells	1
+CoelEpi_GATA2	1
+CoelEpi_LHX9	1
+CoelEpi_LHX9_cycling	1
+FetalLeydig	1
+GC	1
+GC_mitotic	1
+Gi	1
+OSE	1
+Oi	1
+PGC	1
+PV	1
+SIGLEC15_ftM	1
+Sertoli	1
+TREM2_ftM	1
+Ti	1
+early_sPAX8	1
+early_somatic	1
+early_supporting	1
+granulosa	1
+late_sPAX8	1
+mega	1
+neutro	1
+oocyte	1
+oogonia_STRA8	1
+oogonia_meiotic	1
+pre_B	1
+pre_oocyte	1
+pre_pro_B	1
+pre_spermatogonia	1
+pro_B	1
+Cajal_Retzius	1
+Progenitor_1	1
+Progenitor_2	1
+Progenitor_3	1
+Progenitor_4	1
+Mesothelial cell	1
+Undefined	1
+DN(P)	1
+DN(Q)	1
+DN(early)	1
+DP(P)	1
+DP(Q)	1
+Epi_GCM2	1
+Lymph	1
+Mgk	1
+TEC(myo)	1
+TEC(neuro)	1
+cTEC	1
+mTEC(I)	1
+mTEC(II)	1
+mTEC(III)	1
+mTEC(IV)	1
+Bad cells: Undefined	1
+Blood: Platelet	1
+Blood: Undefined	1
+Choroid plexus: Choroid plexus	1
+Ectoderm: Adenohypophyseal placode	1
+Ectoderm: Dorsal early ectoderm	1
+Ectoderm: Early ectoderm	1
+Ectoderm: Lateral nasal pit	1
+Ectoderm: Lens	1
+Ectoderm: Oral ectoderm	1
+Ectoderm: Otic vesicle	1
+Ectoderm: Undefined	1
+Endoderm: Gut	1
+Gastrulation: Anterior primitive streak	1
+Gastrulation: Cardiac mesoderm	1
+Gastrulation: Definitive endoderm	1
+Gastrulation: Endoderm	1
+Gastrulation: Epiblast	1
+Gastrulation: Extraembryonic ectoderm	1
+Gastrulation: Extraembryonic endoderm	1
+Gastrulation: Mesoderm	1
+Gastrulation: Nascent mesoderm	1
+Gastrulation: Node	1
+Gastrulation: Osteochondral mesoderm	1
+Gastrulation: Parietal endoderm	1
+Gastrulation: Primordial germ cells	1
+Gastrulation: Undefined	1
+Gastrulation: Visceral endoderm	1
+Immune: Infiltrating immune	1
+Immune: Undefined	1
+Mesoderm: Cardiac	1
+Mesoderm: Paraxial	1
+Mesoderm: Pharyngeal	1
+Pineal gland: Pineal gland	1
+Subcommissural organ: Subcommissural organ hypendymal cell	1
+ChorPlex	1
+GranuleNB	1
+NIPCs	1
+Vasc	1
+Chromaffin cells	1
+Sympathoblasts	1
+EP1	1
+EP2	1
+EP3	1
+EP4	1
+Immune cell	1
+Trunk	1
+CC	1
+Imm	1
+MC	1
+Pre.Gonado	1
+Pro.PIT1	1
+Bipolar_1	1
+Bipolar_2	1
+Blood	1
+Horizontal_1	1
+Horizontal_2	1
+Mu_ller	1
+RGC_1	1
+RGC_2	1
+RPC_1	1
+RPC_2	1
+RPC_3	1
+RPC_4	1
+RPC_5	1
+RPC_6	1
+AVN_P_cell	1
+AVN_bundle_cell	1
+Adip1	1
+Adip2	1
+Adip3	1
+Adip4	1
+LYVE1+IGF1+MP	1
+LYVE1+MP_cycling	1
+LYVE1+TIMD4+MP	1
+Meso	1
+MoMP	1
+SAN_P_cell	1
+vCM3_stressed	1
+ASDC	1
+Plasma_cell_IgA	1
+Plasma_cell_IgG	1
+Plasma_cell_IgM	1
+ChoroidPlexus	1
+imGC	1
+mOli	1
+CD19+CD20+ B	1
+CMS1	1
+CMS2	1
+CMS3	1
+CMS4	1
+IgA+ Plasma	1
+IgG+ Plasma	1
+Intermediate	1
+Pro-inflammatory	1
+Proliferating	1
+Proliferative ECs	1
+SPP1+	1
+Stalk-like ECs	1
+Stem-like/TA	1
+Tip-like ECs	1
+AC	1
+Bipolars	1
+HC	1
+RGC	1
+ENDODERM	1
+HE	1
+LYMPHOID B LIN	1
+MK	1
+Arterial	1
+Glandular	1
+HOXA13	1
+Immune_Lymphoid	1
+KRT5	1
+MUC5B	1
+SOX9_functionalis_I	1
+SOX9_functionalis_II	1
+Venous	1
+dHormones	1
+eHormones	1
+ePV_1a	1
+ePV_1b	1
+ePV_2	1
+mPV	1
+preGlandular	1
+preLuminal	1
+sHormones	1
+uSMCs	1
+ATI	1
+ATII	1
+PNEC	1
+Den.Gyr1	1
+Den.Gyr2	1
+Den.Gyr3	1
+Micro1	1
+Micro2	1
+Micro3	1
+Pyr1	1
+Pyr2	1
+AT0	1
+Alveolar Mph CCL3+	1
+Alveolar Mph MT-positive	1
+Alveolar Mph proliferating	1
+Club (nasal)	1
+Club (non-nasal)	1
+Hillock-like	1
+Interstitial Mph perivascular	1
+SM activated stress response	1
+SMG mucous	1
+SMG serous (bronchial)	1
+SMG serous (nasal)	1
+KRT5-/KRT17+	1
+MUC5AC+ High	1
+MUC5B+	1
+Mesothelial Cells	1
+SCGB3A2+	1
+SCGB3A2+ SCGB1A1+	1
+EVT	1
+Endo (f)	1
+Endo (m)	1
+Endo L	1
+Epi1	1
+Epi2	1
+HB	1
+dM1	1
+dM2	1
+dM3	1
+dNK p	1
+dNK1	1
+dNK2	1
+dNK3	1
+dP1	1
+dP2	1
+dS1	1
+dS2	1
+dS3	1
+fFB1	1
+fFB2	1
+CD8a/a	1
+CD8a/b(entry)	1
+Airway club	1
+Airway mucous	1
+tDC	1
+Astro-adult	1
+Astro-juv	1
+CA3-Pyr	1
+GC-adult	1
+GC-juv	1
+Immature-Astro	1
+Immature-GABA	1
+Immature-GC	1
+Immature-Pyr	1
+MiCajal-Retziusoglia	1
+RGL_young	1
+nIPC-perin	1
+CA1-ProS	1
+CA2-IG-FC	1
+CA3	1
+CT SUB	1
+Car3	1
+DG	1
+L2/3 IT CTX	1
+L2/3 IT ENTl	1
+L2/3 IT PPP	1
+L2/3 IT RHP	1
+L4/5 IT CTX	1
+L5/6 IT TPE-ENT	1
+L5/6 NP CTX	1
+L6b CTX	1
+L6b/CT ENT	1
+Lamp5	1
+Meis2	1
+NP PPP	1
+NP SUB	1
+Pvalb	1
+SUB-ProS	1
+Sncg	1
+Sst	1
+Sst Chodl	1
+Vip	1
+Cck-Tox	1
+GABA-Cnr1	1
+GABA-Lhx6	1
+Granule-immature	1
+Granule-mature	1
+Mossy-Adcyap1	1
+Mossy-Cyp26b1	1
+Mossy-Klk8	1
+001 CLA-EPd-CTX Car3 Glut	1
+002 IT EP-CLA Glut	1
+003 L5/6 IT TPE-ENT Glut	1
+004 L6 IT CTX Glut	1
+005 L5 IT CTX Glut	1
+006 L4/5 IT CTX Glut	1
+007 L2/3 IT CTX Glut	1
+008 L2/3 IT ENT Glut	1
+009 L2/3 IT PIR-ENTl Glut	1
+010 IT AON-TT-DP Glut	1
+011 L2 IT ENT-po Glut	1
+012 MEA Slc17a7 Glut	1
+013 COAp Grxcr2 Glut	1
+014 LA-BLA-BMA-PA Glut	1
+015 ENTmv-PA-COAp Glut	1
+016 CA1-ProS Glut	1
+017 CA3 Glut	1
+018 L2 IT PPP-APr Glut	1
+019 L2/3 IT PPP Glut	1
+020 L2/3 IT RSP Glut	1
+021 L4 RSP-ACA Glut	1
+022 L5 ET CTX Glut	1
+023 SUB-ProS Glut	1
+024 L5 PPP Glut	1
+025 CA2-FC-IG Glut	1
+026 NLOT Rho Glut	1
+027 L6b EPd Glut	1
+028 L6b/CT ENT Glut	1
+029 L6b CTX Glut	1
+030 L6 CT CTX Glut	1
+031 CT SUB Glut	1
+032 L5 NP CTX Glut	1
+033 NP SUB Glut	1
+034 NP PPP Glut	1
+035 OB Eomes Ms4a15 Glut	1
+036 HPF CR Glut	1
+037 DG Glut	1
+038 DG-PIR Ex IMN	1
+039 OB Meis2 Thsd7b Gaba	1
+040 OB Trdn Gaba	1
+041 OB-in Frmd7 Gaba	1
+042 OB-out Frmd7 Gaba	1
+043 OB-mi Frmd7 Gaba	1
+044 OB Dopa-Gaba	1
+045 OB-STR-CTX Inh IMN	1
+046 Vip Gaba	1
+047 Sncg Gaba	1
+048 RHP-COA Ndnf Gaba	1
+049 Lamp5 Gaba	1
+050 Lamp5 Lhx6 Gaba	1
+051 Pvalb chandelier Gaba	1
+052 Pvalb Gaba	1
+053 Sst Gaba	1
+054 STR Prox1 Lhx6 Gaba	1
+055 STR Lhx8 Gaba	1
+056 Sst Chodl Gaba	1
+057 NDB-SI-MA-STRv Lhx8 Gaba	1
+058 PAL-STR Gaba-Chol	1
+059 GPe-SI Sox6 Cyp26b1 Gaba	1
+060 OT D3 Folh1 Gaba	1
+061 STR D1 Gaba	1
+062 STR D2 Gaba	1
+063 STR D1 Sema5a Gaba	1
+064 STR-PAL Chst9 Gaba	1
+065 IA Mgp Gaba	1
+066 NDB-SI-ant Prdm12 Gaba	1
+067 LSX Sall3 Pax6 Gaba	1
+068 LSX Otx2 Gaba	1
+069 LSX Nkx2-1 Gaba	1
+070 LSX Prdm12 Slit2 Gaba	1
+071 LSX Prdm12 Zeb2 Gaba	1
+073 MEA-BST Sox6 Gaba	1
+074 MEA-BST Lhx6 Sp9 Gaba	1
+075 MEA-BST Lhx6 Nr2e1 Gaba	1
+076 MEA-BST Lhx6 Nfib Gaba	1
+077 CEA-BST Gal Avp Gaba	1
+078 SI-MA-ACB Ebf1 Bnc2 Gaba	1
+079 CEA-BST Six3 Cyp26b1 Gaba	1
+080 CEA-AAA-BST Six3 Sp9 Gaba	1
+081 ACB-BST-FS D1 Gaba	1
+082 CEA-BST Ebf1 Pdyn Gaba	1
+083 CEA-BST Rai14 Pdyn Crh Gaba	1
+084 BST-SI-AAA Six3 Slc22a3 Gaba	1
+085 SI-MPO-LPO Lhx8 Gaba	1
+086 MPO-ADP Lhx8 Gaba	1
+087 MPN-MPO-LPO Lhx6 Zfhx3 Gaba	1
+088 BST Tac2 Gaba	1
+089 PVR Six3 Sox3 Gaba	1
+090 BST-MPN Six3 Nrgn Gaba	1
+091 ARH-PVi Six6 Dopa-Gaba	1
+092 TMv-PMv Tbx3 Hist-Gaba	1
+093 RT-ZI Gnb3 Gaba	1
+095 DMH Prdm13 Gaba	1
+096 PVHd Gsc Gaba	1
+097 PVHd-SBPV Six3 Prox1 Gaba	1
+098 AHN-SBPV-PVHd Pdrm12 Gaba	1
+099 SBPV-PVa Six6 Satb2 Gaba	1
+100 AHN Onecut3 Gaba	1
+101 ZI Pax6 Gaba	1
+102 DMH-LHA Gsx1 Gaba	1
+103 PVHd-DMH Lhx6 Gaba	1
+104 TU-ARH Otp Six6 Gaba	1
+105 TMd-DMH Foxd2 Gaba	1
+106 PVpo-VMPO-MPN Hmx2 Gaba	1
+107 DMH Hmx2 Gaba	1
+108 ARH-PVp Tbx3 Gaba	1
+109 LGv-ZI Otx2 Gaba	1
+110 BST-po Iigp1 Glut	1
+111 TRS-BAC Sln Glut	1
+112 GPi Tbr1 Cngb3 Gaba-Glut	1
+113 MEA-COA-BMA Ccdc42 Glut	1
+114 COAa-PAA-MEA Barhl2 Glut	1
+115 MS-SF Bsx Glut	1
+116 AVPV-MEPO-SFO Tbr1 Glut	1
+117 LHA Barhl2 Glut	1
+118 ADP-MPO Trp73 Glut	1
+119 SI-MA-LPO-LHA Skor1 Glut	1
+120 MEA Otp Foxp2 Glut	1
+121 MEA-BST Otp Zic2 Glut	1
+122 LHA-MEA Otp Glut	1
+123 DMH Nkx2-4 Glut	1
+124 MPN-MPO-PVpo Hmx2 Glut	1
+125 DMH Hmx2 Glut	1
+126 ARH-PVp Tbx3 Glut	1
+127 DMH-LHA Vgll2 Glut	1
+128 VMH Fezf1 Glut	1
+129 VMH Nr5a1 Glut	1
+130 LHA Pmch Glut	1
+131 LHA-AHN-PVH Otp Trh Glut	1
+132 AHN-RCH-LHA Otp Fezf1 Glut	1
+133 PVH-SO-PVa Otp Glut	1
+134 PH-ant-LHA Otp Bsx Glut	1
+135 STN-PSTN Pitx2 Glut	1
+136 PMv-TMv Pitx2 Glut	1
+137 PH-an Pitx2 Glut	1
+138 PH Pitx2 Glut	1
+139 PH-LHA Foxb1 Glut	1
+140 PMd-LHA Foxb1 Glut	1
+141 PH-SUM Foxa1 Glut	1
+142 HY Gnrh1 Glut	1
+143 MM-ant Foxb1 Glut	1
+144 MM Foxb1 Glut	1
+145 MH Tac2 Glut	1
+146 LH Pou4f1 Sox1 Glut	1
+147 AD Serpinb7 Glut	1
+148 AV Col27a1 Glut	1
+149 PVT-PT Ntrk1 Glut	1
+150 CM-IAD-CL-PCN Sema5b Glut	1
+152 RE-Xi Nox4 Glut	1
+153 MG-POL-SGN Nts Glut	1
+154 PF Fzd5 Glut	1
+155 PRC-PAG Pax6 Glut	1
+158 MRN-PAG Nkx6-1 Glut	1
+159 IF-RL-CLI-PAG Foxa1 Glut	1
+160 PAG-SC Neurod2 Meis2 Glut	1
+161 PAG Pou4f3 Glut	1
+162 CUN Evx2 Lhx2 Glut	1
+163 APN C1ql2 Glut	1
+164 APN C1ql4 Glut	1
+165 PAG-MRN Pou3f1 Glut	1
+166 MRN Pou3f1 C1ql4 Glut	1
+167 PRC-PAG Tcf7l2 Irx2 Glut	1
+168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut	1
+169 PAG-SC Pou4f1 Zic1 Glut	1
+170 PAG-MRN Tfap2b Glut	1
+171 PAG Pou4f1 Bnc2 Glut	1
+172 PAG Pou4f1 Ebf2 Glut	1
+173 PAG Pou4f2 Glut	1
+174 PAG Pou4f2 Mesi2 Glut	1
+175 SC Bnc2 Glut	1
+176 SCig Foxb1 Glut	1
+177 SCig-an-PPT Foxb1 Glut	1
+178 SCig Foxb1 Otx2 Glut	1
+179 SCdg-PAG Tfap2b Glut	1
+180 SCiw Pitx2 Glut	1
+181 IC Tfap2d Maf Glut	1
+182 CUN-PPN Evx2 Meis2 Glut	1
+183 PBG Mtnr1a Glut-Chol	1
+184 PAG Tcf24 Glut	1
+185 SCig Tfap2b Chrnb3 Glut	1
+186 SCop Pou4f2 Neurod2 Glut	1
+187 SCsg Pde5a Glut	1
+188 SCop Sln Glut	1
+189 PAG Ucn Glut	1
+190 ND-INC Foxd2 Glut	1
+191 PAG-MRN Rln3 Gaba	1
+192 PPN-CUN-PCG Otp En1 Gaba	1
+193 MRN-PPN-CUN Pax8 Gaba	1
+194 MRN-VTN-PPN Pax5 Cdh23 Gaba	1
+195 SNr-VTA Pax5 Npas1 Gaba	1
+196 PAG-PPN Pax5 Sox21 Gaba	1
+197 SNr Six3 Gaba	1
+198 IC Six3 En2 Gaba	1
+199 PAG-MRN-RN Foxa2 Gaba	1
+200 PAG-ND-PCG Onecut1 Gaba	1
+201 PAG-RN Nkx2-2 Otx1 Gaba	1
+202 PRT Tcf7l2 Gaba	1
+203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba	1
+204 SC Otx2 Gcnt4 Gaba	1
+205 SC-PAG Lef1 Emx2 Gaba	1
+206 SCm-PAG Cdh23 Gaba	1
+207 SCs Dmbx1 Gaba	1
+208 SC Lef1 Otx2 Gaba	1
+209 SCs Pax7 Nfia Gaba	1
+210 PRT Mecom Gaba	1
+211 SC Tnnt1 Gli3 Gaba	1
+212 SCs Lef1 Gli3 Gaba	1
+213 SCsg Gabrr2 Gaba	1
+214 IPN Otp Crisp1 Gaba	1
+215 SNc-VTA-RAmb Foxa1 Dopa	1
+216 MB-MY Tph2 Glut-Sero	1
+218 PSV Lmx1a Trpv6 Glut	1
+221 LDT-PCG Vsx2 Lhx4 Glut	1
+224 PCG-PRNr Vsx2 Nkx6-1 Glut	1
+225 PRNc-NI-SG-RPO Vsx2 Nr4a2 Glut	1
+226 PRNc-PARN Tlx1 Glut	1
+228 PSV Pvalb Lhx2 Glut	1
+230 PRNr Otp Nfib Glut	1
+231 IPN-LDT Vsx2 Nkx6-1 Glut	1
+232 LDT Vsx2 Nkx6-1 Nfib Glut	1
+233 NLL-SOC Spp1 Glut	1
+234 MEV Ppp1r1c Glut	1
+235 PG-TRN-LRN Fat2 Glut	1
+236 IRN Vip Glut	1
+237 PRP-NI-PRNc-GRN Otp Glut	1
+238 NTS Phox2b Glut	1
+239 MARN-GRN Pyy Glut	1
+240 MDRNv Lhx4 Qrfprl Glut	1
+241 NTS Mbnl3 Glut	1
+242 PGRNd Dmbx1 Glut	1
+243 PGRN-PARN-MDRN Hoxb5 Glut	1
+244 MV-SPIV Slc6a2 Glut	1
+245 SPVI-SPVC Tlx3 Ebf3 Glut	1
+246 CU-ECU-SPVI Foxb1 Glut	1
+247 MV-SPIV Phox2b Ebf3 Lbx1 Glut	1
+248 MV-SPIV Zic4 Neurod2 Glut	1
+249 NTS Aldh1a2 Glut	1
+250 CBN Neurod2 Pvalb Glut	1
+251 NTS Dbh Glut	1
+252 DMX VII Tbx20 Chol	1
+253 IO Fgl2 Glut	1
+254 VCO Mafa Meis2 Glut	1
+255 SPVO Mafa Meis2 Glut	1
+256 SPVC Mafa Glut	1
+257 SPVC Ccdc172 Glut	1
+258 SPVC Nmu Glut	1
+259 MDRNd Bves Glut	1
+260 MDRNv Crp Glut	1
+261 HB Calcb Chol	1
+262 Pineal Crx Glut	1
+263 CS-RPO Meis2 Gaba	1
+264 PRNc Otp Gly-Gaba	1
+266 PRNc Prox1 Brs3 Gly-Gaba	1
+267 CS-PRNr-PCG Tmem163 Otp Gaba	1
+268 CS-PRNr-DR En1 Sox2 Gaba	1
+269 LDT Fgf7 Gaba	1
+270 LDT-DTN Gata3 Nfix Gaba	1
+271 NI-RPO Gata3 Nr4a2 Gaba	1
+272 LDT-PCG-CS Gata3 Lhx1 Gaba	1
+273 PDTg-PCG Pax6 Gaba	1
+274 PDTg Otp Shroom3 Gaba	1
+276 LDT-PCG St18 Gaba	1
+277 DTN-LDT-IPN Otp Pax3 Gaba	1
+278 NLL Gata3 Gly-Gaba	1
+281 POR Gata3 Gly-Gaba	1
+282 POR Spp1 Gly-Gaba	1
+283 PRP Otp Gly-Gaba	1
+284 GRN-IRN-MDRNd Ikzf1 Gly-Gaba	1
+285 MY Lhx1 Gly-Gaba	1
+286 PPY-PGRNl Vip Glyc-Gaba	1
+287 MV-SPIV-PRP Dmbx1 Gly-Gaba	1
+288 MDRN Hoxb5 Ebf2 Gly-Gaba	1
+289 MDRNd Prox1 Pax6 Gly-Gaba	1
+291 NTS-MDRNd Prox1 Zic1 Gly-Gaba	1
+292 MV Nkx6-1 Gly-Gaba	1
+293 PAS-MV Ebf2 Gly-Gaba	1
+294 MV Pax6 Gly-Gaba	1
+295 CBN Dmbx1 Gaba	1
+296 RPA Pax6 Hoxb5 Gly-Gaba	1
+298 PRP Gata3 Slc6a5 Gly-Gaba	1
+299 MARN-PPY Ngfr Gly-Gaba	1
+300 PARN-MDRNd-NTS Gbx2 Gly-Gaba	1
+301 MV Nr4a2 Gly-Gaba	1
+302 MV Xdh Gly-Gaba	1
+303 IRN Dmbx1 Pax2 Gly-Gaba	1
+304 NTS-PARN Neurod2 Gly-Gaba	1
+305 SPVI-SPVC Sall3 Nfib Gly-Gaba	1
+306 SPVI-SPVC Sall3 Lhx1 Gly-Gaba	1
+307 RO-RPA Pkd2l1 Gaba	1
+308 DCO Il22 Gly-Gaba	1
+309 CB PLI Gly-Gaba	1
+310 CBX Golgi Gly-Gaba	1
+311 CBX MLI Megf11 Gaba	1
+312 CBX MLI Cdh22 Gaba	1
+314 CB Granule Glut	1
+315 DCO UBC Glut	1
+316 Bergmann NN	1
+317 Astro-CB NN	1
+318 Astro-NT NN	1
+319 Astro-TE NN	1
+320 Astro-OLF NN	1
+322 Tanycyte NN	1
+324 Hypendymal NN	1
+325 CHOR NN	1
+328 OEC NN	1
+329 ABC NN	1
+330 VLMC NN	1
+331 Peri NN	1
+333 Endo NN	1
+335 BAM NN	1
+338 Lymphoid NN	1
+Cochlear roof cells	1
+Dark cells	1
+Hair cells	1
+POM	1
+Vestibular roof cells	1
+Vestibular supporting cells	1
+B cycling	1
+B mem	1
+B mem activated	1
+B mem exhausted	1
+Brush	1
+Cycling hillock	1
+Hillock	1
+Hillock precursor	1
+Plasma IgK	1
+Plasma IgL	1
+Transit epi 1	1
+Transit epi 2	1
+B invar	1
+B n-sw mem	1
+B n-sw mem IFN stim	1
+B naive IFN stim	1
+B sw mem	1
+Baso/Eos	1
+B1	1
+CD8AA	1
+CYCLING_B	1
+DEVELOPING_NEPHRON_I	1
+DEVELOPING_NEPHRON_II	1
+EARLY_MK	1
+HIGH_MITO	1
+IMMATURE_B	1
+INTERSTITIAL_CELLS_OF_CAJAL	1
+LARGE_PRE_B	1
+LATE_MK	1
+LATE_PRO_B	1
+LOW_QUALITY	1
+LOW_Q_INCONSISTENT	1
+MATURE_B	1
+OSTEOBLAST	1
+OSTEOCLAST	1
+PLACENTAL_CONTAMINANTS	1
+PRE_PRO_B	1
+PRO_B	1
+SKELETAL_MUSCLE	1
+SMALL_PRE_B	1
+YS_STROMA	1
+CD8AA(ENTRY)	1
+CD8AA(I)	1
+CD8AA(II)	1
+MYOFIBRE_FAST	1
+MYOFIBRE_SLOW	1
+PLATELET	1
+TEC_CILLIATED	1
+TEC_IONOCYTE	1
+TEC_MYO	1
+TEC_NEURO	1
+cTECI	1
+cTECII	1
+cTECIII	1
+mTECI	1
+mTECII	1
+mTECIII	1
+mTECI_TRANS	1
+mTEC_CULTURE	1

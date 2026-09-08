@@ -1,0 +1,5 @@
+cohort	joined	n_manual_vs_allmodels	manual_vs_allmodels_pct	n_manual_vs_context	manual_vs_context_pct	n_three_way	allmodels_vs_context_pct	median_allmodels_vote_frac	median_allmodels_entropy
+glioblastoma	2171309	1112087	79.12	1023498	57.6	1023498	53.74	0.25	2.931
+liver	8254171	5757026	60.36	4605237	50.47	4605237	54.82	0.239	2.951
+renal_cell_carcinoma	3062872	2847903	51.59	1511465	43.12	1511465	60.78	0.244	2.95
+skin	755790	714905	67.86	543126	71.48	543126	69.68	0.256	2.915

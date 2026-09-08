@@ -1,0 +1,3391 @@
+model	label	broad	rule
+Adult_COVID19_PBMC	Activated Granulocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_COVID19_PBMC	B	other	
+Adult_COVID19_PBMC	CD14 Monocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_COVID19_PBMC	CD16 Monocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_COVID19_PBMC	CD4 T	T	rule05:T
+Adult_COVID19_PBMC	CD4m T	T	rule05:T
+Adult_COVID19_PBMC	CD4n T	T	rule05:T
+Adult_COVID19_PBMC	CD8eff T	T	rule05:T
+Adult_COVID19_PBMC	CD8m T	T	rule05:T
+Adult_COVID19_PBMC	Class-switched B	other	
+Adult_COVID19_PBMC	DC	DC	rule06:DC
+Adult_COVID19_PBMC	IgA PB	plasma	rule02:plasma
+Adult_COVID19_PBMC	IgG PB	plasma	rule02:plasma
+Adult_COVID19_PBMC	NK	NK/ILC	rule04:NK/ILC
+Adult_COVID19_PBMC	Neutrophil	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_COVID19_PBMC	Platelet	other	
+Adult_COVID19_PBMC	RBC	erythroid	rule11:erythroid
+Adult_COVID19_PBMC	SC & Eosinophil	monocyte/macrophage	rule16:monocyte/macrophage
+Adult_COVID19_PBMC	gd T	T	rule05:T
+Adult_COVID19_PBMC	pDC	DC	rule06:DC
+Adult_CynomolgusMacaque_Hippocampus	Astro_1	other	
+Adult_CynomolgusMacaque_Hippocampus	Astro_2	other	
+Adult_CynomolgusMacaque_Hippocampus	Astro_3	other	
+Adult_CynomolgusMacaque_Hippocampus	Astro_4	other	
+Adult_CynomolgusMacaque_Hippocampus	Astro_im1	other	
+Adult_CynomolgusMacaque_Hippocampus	Astro_im2	other	
+Adult_CynomolgusMacaque_Hippocampus	CR	other	
+Adult_CynomolgusMacaque_Hippocampus	Endothelial	endothelial	rule09:endothelial
+Adult_CynomolgusMacaque_Hippocampus	Ependymal	neural/glial	rule14:neural/glial
+Adult_CynomolgusMacaque_Hippocampus	GABA	other	
+Adult_CynomolgusMacaque_Hippocampus	GC_1	other	
+Adult_CynomolgusMacaque_Hippocampus	GC_2	other	
+Adult_CynomolgusMacaque_Hippocampus	GC_3	other	
+Adult_CynomolgusMacaque_Hippocampus	GC_im	other	
+Adult_CynomolgusMacaque_Hippocampus	IPC_1	other	
+Adult_CynomolgusMacaque_Hippocampus	IPC_2	other	
+Adult_CynomolgusMacaque_Hippocampus	MOL	other	
+Adult_CynomolgusMacaque_Hippocampus	Microglia_1	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_CynomolgusMacaque_Hippocampus	Microglia_2	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_CynomolgusMacaque_Hippocampus	NB	other	
+Adult_CynomolgusMacaque_Hippocampus	NFOL	other	
+Adult_CynomolgusMacaque_Hippocampus	OPC_1	neural/glial	rule14:neural/glial
+Adult_CynomolgusMacaque_Hippocampus	OPC_2	neural/glial	rule14:neural/glial
+Adult_CynomolgusMacaque_Hippocampus	PVM	other	
+Adult_CynomolgusMacaque_Hippocampus	PhgMG_Pyr	other	
+Adult_CynomolgusMacaque_Hippocampus	PhgMG_RGL	other	
+Adult_CynomolgusMacaque_Hippocampus	PhgMG_cRG	other	
+Adult_CynomolgusMacaque_Hippocampus	Pre_OPC	neural/glial	rule14:neural/glial
+Adult_CynomolgusMacaque_Hippocampus	Pyr_1	other	
+Adult_CynomolgusMacaque_Hippocampus	Pyr_2	other	
+Adult_CynomolgusMacaque_Hippocampus	RGL_1	other	
+Adult_CynomolgusMacaque_Hippocampus	RGL_2	other	
+Adult_CynomolgusMacaque_Hippocampus	Unk	other	
+Adult_CynomolgusMacaque_Hippocampus	VLMC	other	
+Adult_Human_MTG	Astro_1	other	
+Adult_Human_MTG	Astro_2	other	
+Adult_Human_MTG	Astro_3	other	
+Adult_Human_MTG	Astro_4	other	
+Adult_Human_MTG	Astro_5	other	
+Adult_Human_MTG	Chandelier_1	other	
+Adult_Human_MTG	Chandelier_2	other	
+Adult_Human_MTG	Endo_1	other	
+Adult_Human_MTG	Endo_2	other	
+Adult_Human_MTG	Endo_3	other	
+Adult_Human_MTG	L2/3 IT_1	other	
+Adult_Human_MTG	L2/3 IT_10	other	
+Adult_Human_MTG	L2/3 IT_12	other	
+Adult_Human_MTG	L2/3 IT_13	other	
+Adult_Human_MTG	L2/3 IT_2	other	
+Adult_Human_MTG	L2/3 IT_3	other	
+Adult_Human_MTG	L2/3 IT_5	other	
+Adult_Human_MTG	L2/3 IT_6	other	
+Adult_Human_MTG	L2/3 IT_7	other	
+Adult_Human_MTG	L2/3 IT_8	other	
+Adult_Human_MTG	L4 IT_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L4 IT_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L4 IT_3	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L4 IT_4	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 ET_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 ET_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 IT_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 IT_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 IT_3	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 IT_5	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 IT_6	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5 IT_7	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L5/6 NP_1	other	
+Adult_Human_MTG	L5/6 NP_2	other	
+Adult_Human_MTG	L5/6 NP_3	other	
+Adult_Human_MTG	L5/6 NP_4	other	
+Adult_Human_MTG	L5/6 NP_6	other	
+Adult_Human_MTG	L6 CT_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 CT_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 CT_3	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 CT_4	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 IT Car3_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 IT Car3_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 IT Car3_3	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 IT_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6 IT_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	L6b_1	other	
+Adult_Human_MTG	L6b_2	other	
+Adult_Human_MTG	L6b_3	other	
+Adult_Human_MTG	L6b_4	other	
+Adult_Human_MTG	L6b_5	other	
+Adult_Human_MTG	L6b_6	other	
+Adult_Human_MTG	Lamp5_1	other	
+Adult_Human_MTG	Lamp5_2	other	
+Adult_Human_MTG	Lamp5_3	other	
+Adult_Human_MTG	Lamp5_4	other	
+Adult_Human_MTG	Lamp5_5	other	
+Adult_Human_MTG	Lamp5_6	other	
+Adult_Human_MTG	Lamp5_Lhx6_1	other	
+Adult_Human_MTG	Micro-PVM_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	Micro-PVM_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	OPC_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	OPC_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	Oligo_1	neural/glial	rule14:neural/glial
+Adult_Human_MTG	Oligo_2	neural/glial	rule14:neural/glial
+Adult_Human_MTG	Oligo_3	neural/glial	rule14:neural/glial
+Adult_Human_MTG	Oligo_4	neural/glial	rule14:neural/glial
+Adult_Human_MTG	Pax6_1	other	
+Adult_Human_MTG	Pax6_2	other	
+Adult_Human_MTG	Pax6_3	other	
+Adult_Human_MTG	Pax6_4	other	
+Adult_Human_MTG	Pvalb_1	other	
+Adult_Human_MTG	Pvalb_10	other	
+Adult_Human_MTG	Pvalb_12	other	
+Adult_Human_MTG	Pvalb_13	other	
+Adult_Human_MTG	Pvalb_14	other	
+Adult_Human_MTG	Pvalb_15	other	
+Adult_Human_MTG	Pvalb_2	other	
+Adult_Human_MTG	Pvalb_3	other	
+Adult_Human_MTG	Pvalb_5	other	
+Adult_Human_MTG	Pvalb_6	other	
+Adult_Human_MTG	Pvalb_7	other	
+Adult_Human_MTG	Pvalb_8	other	
+Adult_Human_MTG	Pvalb_9	other	
+Adult_Human_MTG	Sncg_1	other	
+Adult_Human_MTG	Sncg_2	other	
+Adult_Human_MTG	Sncg_3	other	
+Adult_Human_MTG	Sncg_4	other	
+Adult_Human_MTG	Sncg_5	other	
+Adult_Human_MTG	Sncg_6	other	
+Adult_Human_MTG	Sncg_8	other	
+Adult_Human_MTG	Sst Chodl_1	other	
+Adult_Human_MTG	Sst Chodl_2	other	
+Adult_Human_MTG	Sst_1	other	
+Adult_Human_MTG	Sst_10	other	
+Adult_Human_MTG	Sst_11	other	
+Adult_Human_MTG	Sst_12	other	
+Adult_Human_MTG	Sst_13	other	
+Adult_Human_MTG	Sst_19	other	
+Adult_Human_MTG	Sst_2	other	
+Adult_Human_MTG	Sst_20	other	
+Adult_Human_MTG	Sst_22	other	
+Adult_Human_MTG	Sst_23	other	
+Adult_Human_MTG	Sst_25	other	
+Adult_Human_MTG	Sst_3	other	
+Adult_Human_MTG	Sst_4	other	
+Adult_Human_MTG	Sst_5	other	
+Adult_Human_MTG	Sst_7	other	
+Adult_Human_MTG	Sst_9	other	
+Adult_Human_MTG	VLMC_1	other	
+Adult_Human_MTG	VLMC_2	other	
+Adult_Human_MTG	Vip_1	other	
+Adult_Human_MTG	Vip_11	other	
+Adult_Human_MTG	Vip_12	other	
+Adult_Human_MTG	Vip_13	other	
+Adult_Human_MTG	Vip_14	other	
+Adult_Human_MTG	Vip_15	other	
+Adult_Human_MTG	Vip_16	other	
+Adult_Human_MTG	Vip_18	other	
+Adult_Human_MTG	Vip_19	other	
+Adult_Human_MTG	Vip_2	other	
+Adult_Human_MTG	Vip_21	other	
+Adult_Human_MTG	Vip_23	other	
+Adult_Human_MTG	Vip_4	other	
+Adult_Human_MTG	Vip_5	other	
+Adult_Human_MTG	Vip_6	other	
+Adult_Human_MTG	Vip_9	other	
+Adult_Human_PancreaticIslet	PP	other	
+Adult_Human_PancreaticIslet	alpha_MHC II	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	alpha_immature	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	alpha_mature	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	alpha_stress II	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	beta_MHC/autoantigen	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	beta_immature	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	beta_mature	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	beta_mtDNA deficient	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	beta_stress I	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	beta_stress II	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PancreaticIslet	delta	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Human_PrefrontalCortex	Astro AQP4 OSMR	other	
+Adult_Human_PrefrontalCortex	Astro AQP4 SLC1A2	other	
+Adult_Human_PrefrontalCortex	Astro GFAP AQP1	other	
+Adult_Human_PrefrontalCortex	Astro GFAP FABP7	other	
+Adult_Human_PrefrontalCortex	B EBF1 IGKC	other	
+Adult_Human_PrefrontalCortex	COP GPR17 SOX4	other	
+Adult_Human_PrefrontalCortex	Endo CLDN5 DKK2	other	
+Adult_Human_PrefrontalCortex	Endo CLDN5 IL1R1	other	
+Adult_Human_PrefrontalCortex	Endo CLDN5 SLC7A5	other	
+Adult_Human_PrefrontalCortex	InN ADARB2 CADPS2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN ADARB2 CALCR	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN ADARB2 COL5A2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN ADARB2 FAM19A1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN ADARB2 PALMD	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN ADARB2 RGS10	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN ADARB2 SFRP2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LAMP5 ADAMTS20	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LAMP5 BMP7	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LAMP5 LHX6 PROX1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LAMP5 LHX6 TAC1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LAMP5 MEIS2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LAMP5 RELN	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN LHX6 HGF STON2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB ANOS1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB GRIN2C	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB HPSE	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB PDE3A	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB PIEZO2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB PRKCH	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB SNTB1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN PVALB SYT2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST ADAMTSL1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST ADRA1D	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST ANKRD33B	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST FREM1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST HGF GABRQ	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST HS3ST5	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST HTR2C	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST KLHL14	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST NPY	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST PLPP4	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST STK32A	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST THSD7B	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN SST TRPC7	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP ADAM12	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP CLSTN2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP EGF	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP EXPH5	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP FREM2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP HS3ST3B1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP MDGA1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP MEGF11 LHFP	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP PENK	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	InN VIP SCML4	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 ACVR1C INHBA	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 ACVR1C THSD7A	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 ARHGAP18	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 NTNG1 COL5A2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 NTNG1 PALMD	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 NTNG1 PLCH1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-3 CUX2 PLCXD3	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L2-4 CUX2 RORB CLMN	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB GABRG1 KCNH7	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB GABRG1 PLCH1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB GABRG1 PTPRO	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB MKX DCC	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB MKX GALR1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB MKX GRIN3A	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB MKX SCN5A	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB PCBP3 ARHGAP15	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB PCBP3 IL1RAPL2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB PCBP3 LINGO2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB TNNT2 PRRX1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L3-5 RORB TNNT2 TSHZ2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L5 FEZF2 BCL11B POU3F1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 CDH8	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 GPC5	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 GRIK1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L5-6 FEZF2 NXPH2 SORCS3	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 AMOTL1 CDH6	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 DCBLD1 MITF	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 EYA1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 HCRTR2 THSD7B	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 NPFFR2 KCNK2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 NPFFR2 TPD52L1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 CDH9	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 ERBB4	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 PTPRT	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 FEZF2 SYT6 SULF1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 ADAMTS17	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 KCND2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 SNTB1	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 OPRK1 SMYD1 TSHZ2	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	L6 OPRK1 THEMIS RGS6	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	Macro F13A1 COLEC12	monocyte/macrophage	rule16:monocyte/macrophage
+Adult_Human_PrefrontalCortex	Micro P2RY12 APBB1IP	other	
+Adult_Human_PrefrontalCortex	Micro P2RY12 CCL3	other	
+Adult_Human_PrefrontalCortex	Micro P2RY12 GLDN	other	
+Adult_Human_PrefrontalCortex	Myeloid LSP1 LYZ	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Human_PrefrontalCortex	OPC PDGFRA PCDH15	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	Oligo MOG CDH7	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	Oligo MOG FRY	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	Oligo MOG GSN	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	Oligo MOG OPALIN	neural/glial	rule14:neural/glial
+Adult_Human_PrefrontalCortex	PC P2RY14 GRM8	plasma	rule02:plasma
+Adult_Human_PrefrontalCortex	RB HBA1 HBB	other	
+Adult_Human_PrefrontalCortex	SMC ACTA2 CNN1	muscle	rule13:muscle
+Adult_Human_PrefrontalCortex	SMC ACTA2 CRISPLD2	muscle	rule13:muscle
+Adult_Human_PrefrontalCortex	SMC ACTA2 CYP1B1	muscle	rule13:muscle
+Adult_Human_PrefrontalCortex	T SKAP1 CD247	T	rule05:T
+Adult_Human_PrefrontalCortex	VLMC COL1A2 SLC13A3	other	
+Adult_Human_PrefrontalCortex	VLMC COL1A2 VLMCA8	other	
+Adult_Human_PrefrontalCortex	VLMC SLC47A1 SLC4A4	other	
+Adult_Human_Skin	DC1	DC	rule06:DC
+Adult_Human_Skin	DC2	DC	rule06:DC
+Adult_Human_Skin	Differentiated_KC	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Human_Skin	F1	other	
+Adult_Human_Skin	F2	other	
+Adult_Human_Skin	F3	other	
+Adult_Human_Skin	ILC1_3	NK/ILC	rule04:NK/ILC
+Adult_Human_Skin	ILC1_NK	NK/ILC	rule04:NK/ILC
+Adult_Human_Skin	ILC2	NK/ILC	rule04:NK/ILC
+Adult_Human_Skin	Inf_mac	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Human_Skin	LC	DC	rule06:DC
+Adult_Human_Skin	LE1	endothelial	rule09:endothelial
+Adult_Human_Skin	LE2	endothelial	rule09:endothelial
+Adult_Human_Skin	Macro_1	monocyte/macrophage	rule16:monocyte/macrophage
+Adult_Human_Skin	Macro_2	monocyte/macrophage	rule16:monocyte/macrophage
+Adult_Human_Skin	Mast_cell	mast	rule07:mast
+Adult_Human_Skin	Melanocyte	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Human_Skin	MigDC	DC	rule06:DC
+Adult_Human_Skin	Mono_mac	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Human_Skin	NK	NK/ILC	rule04:NK/ILC
+Adult_Human_Skin	Pericyte_1	muscle	rule13:muscle
+Adult_Human_Skin	Pericyte_2	muscle	rule13:muscle
+Adult_Human_Skin	Plasma	other	
+Adult_Human_Skin	Schwann_1	neural/glial	rule14:neural/glial
+Adult_Human_Skin	Schwann_2	neural/glial	rule14:neural/glial
+Adult_Human_Skin	Tc	other	
+Adult_Human_Skin	Th	T	rule05:T
+Adult_Human_Skin	Treg	T	rule05:T
+Adult_Human_Skin	Undifferentiated_KC	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Human_Skin	VE1	endothelial	rule09:endothelial
+Adult_Human_Skin	VE2	endothelial	rule09:endothelial
+Adult_Human_Skin	VE3	endothelial	rule09:endothelial
+Adult_Human_Skin	migLC	other	
+Adult_Human_Skin	moDC	DC	rule06:DC
+Adult_Human_Vascular	adip_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	aerocyte_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	aorta_coronary_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	aorta_coronary_smc	muscle	rule13:muscle
+Adult_Human_Vascular	art_ec_1	endothelial	rule09:endothelial
+Adult_Human_Vascular	art_ec_2	endothelial	rule09:endothelial
+Adult_Human_Vascular	art_smc	endothelial	rule09:endothelial
+Adult_Human_Vascular	blood_brain_barrier_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	brain_art_ec	endothelial	rule09:endothelial
+Adult_Human_Vascular	brain_art_smc	endothelial	rule09:endothelial
+Adult_Human_Vascular	brain_ven_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	bridging_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	cap_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	cap_pc	plasma	rule02:plasma
+Adult_Human_Vascular	ceiling_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	endocardial_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	endometrium_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	floor_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	glomeruli_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	kidney_art_ec	endothelial	rule09:endothelial
+Adult_Human_Vascular	kidney_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	littoral_EC	endothelial	rule17:endothelial
+Adult_Human_Vascular	myo_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	pericentral_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	perifollicular_sinus_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	periportal_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	pul_art_ec	endothelial	rule09:endothelial
+Adult_Human_Vascular	pul_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	pul_pc	plasma	rule02:plasma
+Adult_Human_Vascular	pul_smc	muscle	rule13:muscle
+Adult_Human_Vascular	pul_tip_cap_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	pul_ven_ec	endothelial	rule17:endothelial
+Adult_Human_Vascular	smc_pc_intermediate	plasma	rule02:plasma
+Adult_Human_Vascular	spleen_art_ec	endothelial	rule09:endothelial
+Adult_Human_Vascular	uterine_pc	plasma	rule02:plasma
+Adult_Human_Vascular	uterine_smc	muscle	rule13:muscle
+Adult_Human_Vascular	valve_down_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	valve_up_lec	endothelial	rule17:endothelial
+Adult_Human_Vascular	ven_ec_1	endothelial	rule17:endothelial
+Adult_Human_Vascular	ven_ec_2	endothelial	rule17:endothelial
+Adult_Human_Vascular	ven_smc	muscle	rule13:muscle
+Adult_Mouse_Gut	Activated CD4+ T cell	T	rule05:T
+Adult_Mouse_Gut	B cell	B	rule03:B
+Adult_Mouse_Gut	Basophil	monocyte/macrophage	rule16:monocyte/macrophage
+Adult_Mouse_Gut	CD4	T	rule05:T
+Adult_Mouse_Gut	CD8+ T cell	T	rule05:T
+Adult_Mouse_Gut	Ccr7 DC	DC	rule06:DC
+Adult_Mouse_Gut	Cd11c Mac	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	Cd206 Mac	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	Clec4e mono	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	D.cells	other	
+Adult_Mouse_Gut	DC	DC	rule06:DC
+Adult_Mouse_Gut	DC (CD103+ CD11+b)	DC	rule06:DC
+Adult_Mouse_Gut	DC (CD103+ CD11-b)	DC	rule06:DC
+Adult_Mouse_Gut	DC (CD103- C2)	DC	rule06:DC
+Adult_Mouse_Gut	EC.Reg4	endothelial	rule17:endothelial
+Adult_Mouse_Gut	EP	other	
+Adult_Mouse_Gut	EarlyGC_1	other	
+Adult_Mouse_Gut	EarlyGC_2	other	
+Adult_Mouse_Gut	Endocrine	other	
+Adult_Mouse_Gut	Endothelial cell	endothelial	rule09:endothelial
+Adult_Mouse_Gut	Enterocyte	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Immature.Distal	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Immature.Proximal	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Mature.Distal	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Mature.Proximal	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Progenitor	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Progenitor.Early	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.Progenitor.Late	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.dist	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enterocyte.prox	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Enteroendocrine	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Epithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Epithelial cell C1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Epithelial cell C2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	Fibroblast	fibroblast	rule15:fibroblast
+Adult_Mouse_Gut	GC B cell (DZ)	B	rule03:B
+Adult_Mouse_Gut	GC B cell (LZ)	B	rule03:B
+Adult_Mouse_Gut	Glia_1	neural/glial	rule14:neural/glial
+Adult_Mouse_Gut	Glia_2	neural/glial	rule14:neural/glial
+Adult_Mouse_Gut	Glia_3	neural/glial	rule14:neural/glial
+Adult_Mouse_Gut	Goblet	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	ILC1	NK/ILC	rule04:NK/ILC
+Adult_Mouse_Gut	ILC2	NK/ILC	rule04:NK/ILC
+Adult_Mouse_Gut	ILC3	NK/ILC	rule04:NK/ILC
+Adult_Mouse_Gut	ISC-I	other	
+Adult_Mouse_Gut	ISC-II	other	
+Adult_Mouse_Gut	ISC-III	other	
+Adult_Mouse_Gut	Inflammatory Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	K.cells	other	
+Adult_Mouse_Gut	LTi cell	other	
+Adult_Mouse_Gut	Ly6c2 Mono	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	Lymphatic endothelial-like cell	endothelial	rule09:endothelial
+Adult_Mouse_Gut	M.cell	other	
+Adult_Mouse_Gut	M.cell.Progenitor.1	other	
+Adult_Mouse_Gut	MHCII Mono	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	Macrophage	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	Macrophage (M2)	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	Mast cell	mast	rule07:mast
+Adult_Mouse_Gut	Mcell.Immature	other	
+Adult_Mouse_Gut	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	NK cell	NK/ILC	rule04:NK/ILC
+Adult_Mouse_Gut	NKT cell	NK/ILC	rule04:NK/ILC
+Adult_Mouse_Gut	Naive B cells	B	rule03:B
+Adult_Mouse_Gut	Neutrophil	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_Gut	PEMN_1	other	
+Adult_Mouse_Gut	PEMN_2	other	
+Adult_Mouse_Gut	PEMN_3	other	
+Adult_Mouse_Gut	PEMN_4	other	
+Adult_Mouse_Gut	PEMN_5	other	
+Adult_Mouse_Gut	PIMN_1	other	
+Adult_Mouse_Gut	PIMN_2	other	
+Adult_Mouse_Gut	PIMN_3	other	
+Adult_Mouse_Gut	PIMN_4	other	
+Adult_Mouse_Gut	PIMN_5	other	
+Adult_Mouse_Gut	PIMN_6	other	
+Adult_Mouse_Gut	PIMN_7	other	
+Adult_Mouse_Gut	PIN_1	other	
+Adult_Mouse_Gut	PIN_2	other	
+Adult_Mouse_Gut	PIN_3	other	
+Adult_Mouse_Gut	PSN_1	other	
+Adult_Mouse_Gut	PSN_2	other	
+Adult_Mouse_Gut	PSN_3	other	
+Adult_Mouse_Gut	PSN_4	other	
+Adult_Mouse_Gut	PSN_5	other	
+Adult_Mouse_Gut	PSVN_1	other	
+Adult_Mouse_Gut	PSVN_2	other	
+Adult_Mouse_Gut	PSVN_3	other	
+Adult_Mouse_Gut	Paneth	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Paneth.1	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Paneth.2	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Paneth.progenitor	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Plasma cell	plasma	rule02:plasma
+Adult_Mouse_Gut	PreGC	B	rule03:B
+Adult_Mouse_Gut	Resting B cell	B	rule03:B
+Adult_Mouse_Gut	Resting CD4+ T cells	T	rule05:T
+Adult_Mouse_Gut	Sirpa DC	DC	rule06:DC
+Adult_Mouse_Gut	Stem	other	
+Adult_Mouse_Gut	Stem.TA	other	
+Adult_Mouse_Gut	Stromal cell (DN)	fibroblast	rule19:fibroblast
+Adult_Mouse_Gut	T precursor-like cell	T	rule05:T
+Adult_Mouse_Gut	TA	other	
+Adult_Mouse_Gut	TA.Early	other	
+Adult_Mouse_Gut	TA.G1	other	
+Adult_Mouse_Gut	TA.G2	other	
+Adult_Mouse_Gut	Tuft	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Tuft-1	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	Tuft-2	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Adult_Mouse_Gut	artery	other	
+Adult_Mouse_Gut	capillary	endothelial	rule09:endothelial
+Adult_Mouse_Gut	capillary 1	endothelial	rule09:endothelial
+Adult_Mouse_Gut	capillary 2	endothelial	rule09:endothelial
+Adult_Mouse_Gut	capillary Aqp7+	endothelial	rule09:endothelial
+Adult_Mouse_Gut	capillary arterial	endothelial	rule09:endothelial
+Adult_Mouse_Gut	eMBC	other	
+Adult_Mouse_Gut	enterocyte of epithelium of large intestine	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	epithelial cell of large intestine	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	gdT cell (Gzma+)	T	rule05:T
+Adult_Mouse_Gut	gdT cell (Xcl1+)	T	rule05:T
+Adult_Mouse_Gut	hematopoietic stem cell	progenitor/stem	rule12:progenitor/stem
+Adult_Mouse_Gut	intestinal crypt stem cell	progenitor/stem	rule12:progenitor/stem
+Adult_Mouse_Gut	lymphatic	endothelial	rule09:endothelial
+Adult_Mouse_Gut	pDC	DC	rule06:DC
+Adult_Mouse_Gut	secretory cell	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Adult_Mouse_Gut	vein Madcam1+	other	
+Adult_Mouse_OlfactoryBulb	Astro1	other	
+Adult_Mouse_OlfactoryBulb	Astro2	other	
+Adult_Mouse_OlfactoryBulb	Astro3	other	
+Adult_Mouse_OlfactoryBulb	EC1	endothelial	rule17:endothelial
+Adult_Mouse_OlfactoryBulb	EC2	endothelial	rule17:endothelial
+Adult_Mouse_OlfactoryBulb	Mes1	fibroblast	rule15:fibroblast
+Adult_Mouse_OlfactoryBulb	Mes2	fibroblast	rule15:fibroblast
+Adult_Mouse_OlfactoryBulb	MicroG1	other	
+Adult_Mouse_OlfactoryBulb	MicroG2	other	
+Adult_Mouse_OlfactoryBulb	MicroG3	other	
+Adult_Mouse_OlfactoryBulb	Mono	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_Mouse_OlfactoryBulb	Mural1	other	
+Adult_Mouse_OlfactoryBulb	Mural2	other	
+Adult_Mouse_OlfactoryBulb	MyOligo	other	
+Adult_Mouse_OlfactoryBulb	Mφ	other	
+Adult_Mouse_OlfactoryBulb	OEC1	other	
+Adult_Mouse_OlfactoryBulb	OEC2	other	
+Adult_Mouse_OlfactoryBulb	OEC3	other	
+Adult_Mouse_OlfactoryBulb	OEC4	other	
+Adult_Mouse_OlfactoryBulb	OEC5	other	
+Adult_Mouse_OlfactoryBulb	OPC	neural/glial	rule14:neural/glial
+Adult_Mouse_OlfactoryBulb	RBCs	erythroid	rule11:erythroid
+Adult_Mouse_OlfactoryBulb	n01-OSNs	other	
+Adult_Mouse_OlfactoryBulb	n02-PGC-1	other	
+Adult_Mouse_OlfactoryBulb	n03-GC-1	other	
+Adult_Mouse_OlfactoryBulb	n04-Immature	other	
+Adult_Mouse_OlfactoryBulb	n05-PGC-2	other	
+Adult_Mouse_OlfactoryBulb	n06-Transition	other	
+Adult_Mouse_OlfactoryBulb	n07-GC-2	other	
+Adult_Mouse_OlfactoryBulb	n08-PGC-3	other	
+Adult_Mouse_OlfactoryBulb	n09-GC-3	other	
+Adult_Mouse_OlfactoryBulb	n10-GC-4	other	
+Adult_Mouse_OlfactoryBulb	n11-GC-5	other	
+Adult_Mouse_OlfactoryBulb	n12-GC-6	other	
+Adult_Mouse_OlfactoryBulb	n13-AstrocyteLike	neural/glial	rule14:neural/glial
+Adult_Mouse_OlfactoryBulb	n14-GC-7	other	
+Adult_Mouse_OlfactoryBulb	n15-M/TC-1	other	
+Adult_Mouse_OlfactoryBulb	n16-M/TC-2	other	
+Adult_Mouse_OlfactoryBulb	n17-M/TC-3	other	
+Adult_Mouse_OlfactoryBulb	n18-EPL-IN	other	
+Adult_Pig_Hippocampus	Astro	other	
+Adult_Pig_Hippocampus	CA1 Sub	other	
+Adult_Pig_Hippocampus	CA2-3	other	
+Adult_Pig_Hippocampus	GC	neural/glial	ambiguous:brain
+Adult_Pig_Hippocampus	InN	neural/glial	rule14:neural/glial
+Adult_Pig_Hippocampus	MC	neural/glial	ambiguous:brain
+Adult_Pig_Hippocampus	NB	other	
+Adult_Pig_Hippocampus	OPC	neural/glial	rule14:neural/glial
+Adult_Pig_Hippocampus	Oligo	neural/glial	rule14:neural/glial
+Adult_Pig_Hippocampus	RGL	other	
+Adult_Pig_Hippocampus	Vas	endothelial	ambiguous:any->endothelial
+Adult_Pig_Hippocampus	immune	other	
+Adult_Pig_Hippocampus	nIPC	other	
+Adult_RhesusMacaque_Hippocampus	Astro	other	
+Adult_RhesusMacaque_Hippocampus	CA1 Sub	other	
+Adult_RhesusMacaque_Hippocampus	CA2-3	other	
+Adult_RhesusMacaque_Hippocampus	CR	other	
+Adult_RhesusMacaque_Hippocampus	GC	neural/glial	ambiguous:brain
+Adult_RhesusMacaque_Hippocampus	InN	neural/glial	rule14:neural/glial
+Adult_RhesusMacaque_Hippocampus	MC	neural/glial	ambiguous:brain
+Adult_RhesusMacaque_Hippocampus	NB	other	
+Adult_RhesusMacaque_Hippocampus	OPC	neural/glial	rule14:neural/glial
+Adult_RhesusMacaque_Hippocampus	Oligo	neural/glial	rule14:neural/glial
+Adult_RhesusMacaque_Hippocampus	RGL	other	
+Adult_RhesusMacaque_Hippocampus	Vas	endothelial	ambiguous:any->endothelial
+Adult_RhesusMacaque_Hippocampus	immune	other	
+Adult_RhesusMacaque_Hippocampus	nIPC	other	
+Adult_cHSPCs_Illumina	B	other	
+Adult_cHSPCs_Illumina	BEMP	other	
+Adult_cHSPCs_Illumina	CLP	other	
+Adult_cHSPCs_Illumina	DC	DC	rule06:DC
+Adult_cHSPCs_Illumina	Doublet	unknown	NON_CALLS
+Adult_cHSPCs_Illumina	ERYP	other	
+Adult_cHSPCs_Illumina	Endothel	endothelial	rule17:endothelial
+Adult_cHSPCs_Illumina	GMP-L	progenitor/stem	rule12:progenitor/stem
+Adult_cHSPCs_Illumina	HSC_MPP	progenitor/stem	rule12:progenitor/stem
+Adult_cHSPCs_Illumina	MEBEMP-L	erythroid	rule11:erythroid
+Adult_cHSPCs_Illumina	MKP	other	
+Adult_cHSPCs_Illumina	Monocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_cHSPCs_Illumina	NK/T	NK/ILC	rule04:NK/ILC
+Adult_cHSPCs_Illumina	NKTDP	other	
+Adult_cHSPCs_Illumina	high_MPP_sig_ERYP	progenitor/stem	rule12:progenitor/stem
+Adult_cHSPCs_Illumina	mregDC	other	
+Adult_cHSPCs_Illumina	plasmablast	plasma	rule02:plasma
+Adult_cHSPCs_Illumina	pre-B?	B	rule03:B
+Adult_cHSPCs_Illumina	pro-B?	B	rule03:B
+Adult_cHSPCs_Illumina	unassigned	unknown	NON_CALLS
+Adult_cHSPCs_Ultima	B	other	
+Adult_cHSPCs_Ultima	BEMP	other	
+Adult_cHSPCs_Ultima	CLP	other	
+Adult_cHSPCs_Ultima	DC	DC	rule06:DC
+Adult_cHSPCs_Ultima	Doublet	unknown	NON_CALLS
+Adult_cHSPCs_Ultima	ERYP	other	
+Adult_cHSPCs_Ultima	Endothel	endothelial	rule17:endothelial
+Adult_cHSPCs_Ultima	GMP-L	progenitor/stem	rule12:progenitor/stem
+Adult_cHSPCs_Ultima	HSC_MPP	progenitor/stem	rule12:progenitor/stem
+Adult_cHSPCs_Ultima	MEBEMP-L	erythroid	rule11:erythroid
+Adult_cHSPCs_Ultima	MKP	other	
+Adult_cHSPCs_Ultima	Monocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Adult_cHSPCs_Ultima	NK/T	NK/ILC	rule04:NK/ILC
+Adult_cHSPCs_Ultima	NKTDP	other	
+Adult_cHSPCs_Ultima	high_MPP_sig_ERYP	progenitor/stem	rule12:progenitor/stem
+Adult_cHSPCs_Ultima	mregDC	other	
+Adult_cHSPCs_Ultima	plasmablast	plasma	rule02:plasma
+Adult_cHSPCs_Ultima	pre-B?	B	rule03:B
+Adult_cHSPCs_Ultima	pro-B?	B	rule03:B
+Adult_cHSPCs_Ultima	unassigned	unknown	NON_CALLS
+Autopsy_COVID19_Lung	AT1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Autopsy_COVID19_Lung	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Autopsy_COVID19_Lung	Artery EC	endothelial	rule17:endothelial
+Autopsy_COVID19_Lung	B cells	B	rule03:B
+Autopsy_COVID19_Lung	CD4+ T cells metabolically active	T	rule05:T
+Autopsy_COVID19_Lung	CD4+ Treg	T	rule05:T
+Autopsy_COVID19_Lung	CD8+ T cells	T	rule05:T
+Autopsy_COVID19_Lung	Capillary 1	endothelial	rule09:endothelial
+Autopsy_COVID19_Lung	Capillary 2	endothelial	rule09:endothelial
+Autopsy_COVID19_Lung	Capillary Aerocytes	endothelial	rule09:endothelial
+Autopsy_COVID19_Lung	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Autopsy_COVID19_Lung	Epithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Autopsy_COVID19_Lung	Fibroblast	fibroblast	rule15:fibroblast
+Autopsy_COVID19_Lung	Inflammatory monocytes CD14hiCD16hi	monocyte/macrophage	rule08:monocyte/macrophage
+Autopsy_COVID19_Lung	KRT8+ PATS/ADI/DATPs	other	
+Autopsy_COVID19_Lung	Lymphatic EC	endothelial	rule09:endothelial
+Autopsy_COVID19_Lung	MAST	mast	rule07:mast
+Autopsy_COVID19_Lung	Macrophage CD163hi MERTKhi	monocyte/macrophage	rule08:monocyte/macrophage
+Autopsy_COVID19_Lung	Macrophage LDB2hi OSMRhi YAP1hi	monocyte/macrophage	rule08:monocyte/macrophage
+Autopsy_COVID19_Lung	Macrophage PPARGhi CD5Lhi	monocyte/macrophage	rule08:monocyte/macrophage
+Autopsy_COVID19_Lung	Macrophage VCANhi FCN1hi	monocyte/macrophage	rule08:monocyte/macrophage
+Autopsy_COVID19_Lung	Macrophage metabolically active	monocyte/macrophage	rule08:monocyte/macrophage
+Autopsy_COVID19_Lung	Mesothelial	other	
+Autopsy_COVID19_Lung	Myofibroblast	fibroblast	rule19:fibroblast
+Autopsy_COVID19_Lung	NK cells	NK/ILC	rule04:NK/ILC
+Autopsy_COVID19_Lung	NK/NKT	NK/ILC	rule04:NK/ILC
+Autopsy_COVID19_Lung	Pericytes/ Smooth Muscle	muscle	rule13:muscle
+Autopsy_COVID19_Lung	Plasma cells PRDM1/BLIMP hi	plasma	rule02:plasma
+Autopsy_COVID19_Lung	Plasma cells PRDM1/BLIMP int	plasma	rule02:plasma
+Autopsy_COVID19_Lung	Plasmablasts	plasma	rule02:plasma
+Autopsy_COVID19_Lung	Proliferative fibroblast	fibroblast	rule15:fibroblast
+Autopsy_COVID19_Lung	RBC	erythroid	rule11:erythroid
+Autopsy_COVID19_Lung	Secretory	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Autopsy_COVID19_Lung	Vein EC	endothelial	rule17:endothelial
+COVID19_HumanChallenge_Blood	AS-DC	DC	rule06:DC
+COVID19_HumanChallenge_Blood	B Naive	other	
+COVID19_HumanChallenge_Blood	B Naive IFN stim	other	
+COVID19_HumanChallenge_Blood	B Non-Switched FCRL3+	other	
+COVID19_HumanChallenge_Blood	B Non-Switched Memory	other	
+COVID19_HumanChallenge_Blood	B Non-Switched Memory IFN stim	other	
+COVID19_HumanChallenge_Blood	B Switched FCRL3+	other	
+COVID19_HumanChallenge_Blood	B Switched Memory	other	
+COVID19_HumanChallenge_Blood	B Switched Memory IFN stim	other	
+COVID19_HumanChallenge_Blood	Eosinophil/Basophil/Mast Progenitor	mast	rule07:mast
+COVID19_HumanChallenge_Blood	Haematopoietic Progenitor CD34+/CD38+	other	
+COVID19_HumanChallenge_Blood	Haematopoietic Progenitor CD34+/CD38+ IFN stim	other	
+COVID19_HumanChallenge_Blood	Haematopoietic Progenitor CD34+/CD38-	other	
+COVID19_HumanChallenge_Blood	ILC	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	ILC IFN stim	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	Lymphoid Progenitor	other	
+COVID19_HumanChallenge_Blood	Monocyte CD14+	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	Monocyte CD14+ IFN stim	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	Monocyte CD14+ Pro-inflammatory	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	Monocyte CD16+	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	Monocyte CD16+ C1+	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	Monocyte CD16+ IFN stim	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	Myeloid Progenitor	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_HumanChallenge_Blood	NK	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	NK CD56+	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	NK CD56+ Cycling	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	NK Cycling	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	NK IFN stim	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	NKT	NK/ILC	rule04:NK/ILC
+COVID19_HumanChallenge_Blood	Plasma Cell	plasma	rule02:plasma
+COVID19_HumanChallenge_Blood	Plasmablast	plasma	rule02:plasma
+COVID19_HumanChallenge_Blood	T CD4 Activated CTL	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Activated CTL Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Activated Helper 1	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Activated Helper 1 Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 CTL	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Follicular Helper	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 0	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 0 IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 1	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 1 IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 17	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 2	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Helper 2 IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Naive	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Naive IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD4 Naive RTE	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 Activated CTL	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 Activated CTL Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 CM	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 CM IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 CTL	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 CTL Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 CTL IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 EM	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 EMRA	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 Naive	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 Naive IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T CD8 Naive RTE	T	rule05:T
+COVID19_HumanChallenge_Blood	T Double Negative	T	rule05:T
+COVID19_HumanChallenge_Blood	T Double Negative Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	T G/D CM	T	rule05:T
+COVID19_HumanChallenge_Blood	T G/D CM IFN stim	T	rule05:T
+COVID19_HumanChallenge_Blood	T G/D EM	T	rule05:T
+COVID19_HumanChallenge_Blood	T G/D Immature	T	rule05:T
+COVID19_HumanChallenge_Blood	T G/D Immature RTE	T	rule05:T
+COVID19_HumanChallenge_Blood	T G/D non-Dv2/Gv9	T	rule05:T
+COVID19_HumanChallenge_Blood	T MAI	T	rule05:T
+COVID19_HumanChallenge_Blood	T MAI Activated	T	rule05:T
+COVID19_HumanChallenge_Blood	T Reg Activated	T	rule05:T
+COVID19_HumanChallenge_Blood	T Reg Activated Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	T Reg CM	T	rule05:T
+COVID19_HumanChallenge_Blood	T Reg CM GZMK+ IFNG+	T	rule05:T
+COVID19_HumanChallenge_Blood	T Reg EM	T	rule05:T
+COVID19_HumanChallenge_Blood	T Reg EM Cycling	T	rule05:T
+COVID19_HumanChallenge_Blood	cDC1	DC	rule06:DC
+COVID19_HumanChallenge_Blood	cDC1 Cycling	DC	rule06:DC
+COVID19_HumanChallenge_Blood	cDC1 IFN stim	DC	rule06:DC
+COVID19_HumanChallenge_Blood	cDC2	DC	rule06:DC
+COVID19_HumanChallenge_Blood	cDC2 CD14+	DC	rule06:DC
+COVID19_HumanChallenge_Blood	cDC2 IFN stim	DC	rule06:DC
+COVID19_HumanChallenge_Blood	pDC	DC	rule06:DC
+COVID19_HumanChallenge_Blood	pDC IFN stim	DC	rule06:DC
+COVID19_Immune_Landscape	B_c01-TCL1A	B	rule10:B
+COVID19_Immune_Landscape	B_c02-MS4A1-CD27	B	rule10:B
+COVID19_Immune_Landscape	B_c03-CD27-AIM2	B	rule10:B
+COVID19_Immune_Landscape	B_c04-SOX5-TNFRSF1B	B	rule10:B
+COVID19_Immune_Landscape	B_c05-MZB1-XBP1	B	rule10:B
+COVID19_Immune_Landscape	B_c06-MKI67	B	rule10:B
+COVID19_Immune_Landscape	DC_c1-CLEC9A	DC	rule06:DC
+COVID19_Immune_Landscape	DC_c2-CD1C	DC	rule06:DC
+COVID19_Immune_Landscape	DC_c3-LAMP3	DC	rule06:DC
+COVID19_Immune_Landscape	DC_c4-LILRA4	DC	rule06:DC
+COVID19_Immune_Landscape	Epi-AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+COVID19_Immune_Landscape	Epi-Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+COVID19_Immune_Landscape	Epi-Secretory	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+COVID19_Immune_Landscape	Epi-Squamous	other	
+COVID19_Immune_Landscape	Macro_c1-C1QC	monocyte/macrophage	rule16:monocyte/macrophage
+COVID19_Immune_Landscape	Macro_c2-CCL3L1	monocyte/macrophage	rule16:monocyte/macrophage
+COVID19_Immune_Landscape	Macro_c3-EREG	monocyte/macrophage	rule16:monocyte/macrophage
+COVID19_Immune_Landscape	Macro_c4-DNAJB1	monocyte/macrophage	rule16:monocyte/macrophage
+COVID19_Immune_Landscape	Macro_c5-WDR74	monocyte/macrophage	rule16:monocyte/macrophage
+COVID19_Immune_Landscape	Macro_c6-VCAN	monocyte/macrophage	rule16:monocyte/macrophage
+COVID19_Immune_Landscape	Mast	mast	rule07:mast
+COVID19_Immune_Landscape	Mega	other	
+COVID19_Immune_Landscape	Mono_c1-CD14-CCL3	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_Immune_Landscape	Mono_c2-CD14-HLA-DPB1	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_Immune_Landscape	Mono_c3-CD14-VCAN	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_Immune_Landscape	Mono_c4-CD14-CD16	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_Immune_Landscape	Mono_c5-CD16	monocyte/macrophage	rule08:monocyte/macrophage
+COVID19_Immune_Landscape	NK_c01-FCGR3A	NK/ILC	rule04:NK/ILC
+COVID19_Immune_Landscape	NK_c02-NCAM1	NK/ILC	rule04:NK/ILC
+COVID19_Immune_Landscape	NK_c03-MKI67	NK/ILC	rule04:NK/ILC
+COVID19_Immune_Landscape	Neu_c1-IL1B	other	
+COVID19_Immune_Landscape	Neu_c2-CXCR4(low)	other	
+COVID19_Immune_Landscape	Neu_c3-CST7	other	
+COVID19_Immune_Landscape	Neu_c4-RSAD2	other	
+COVID19_Immune_Landscape	Neu_c5-GSTP1(high)OASL(low)	other	
+COVID19_Immune_Landscape	Neu_c6-FGF23	other	
+COVID19_Immune_Landscape	T_CD4_c01-LEF1	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c02-AQP3	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c03-ITGA4	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c04-ANXA2	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c05-FOS	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c06-NR4A2	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c07-AHNAK	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c08-GZMK-FOS_h	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c09-GZMK-FOS_l	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c10-IFNG	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c11-GNLY	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c12-FOXP3	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c13-MKI67-CCL5_l	T	rule05:T
+COVID19_Immune_Landscape	T_CD4_c14-MKI67-CCL5_h	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c01-LEF1	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c02-GPR183	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c03-GZMK	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c04-COTL1	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c05-ZNF683	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c06-TNF	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c07-TYROBP	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c08-IL2RB	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c09-SLC4A10	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c10-MKI67-GZMK	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c11-MKI67-FOS	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c12-MKI67-TYROBP	T	rule05:T
+COVID19_Immune_Landscape	T_CD8_c13-HAVCR2	T	rule05:T
+COVID19_Immune_Landscape	T_gdT_c14-TRDV2	T	rule05:T
+Cells_Adult_Breast	CD4-Tem	T	rule05:T
+Cells_Adult_Breast	CD4-Th	T	rule05:T
+Cells_Adult_Breast	CD4-Th-like	T	rule05:T
+Cells_Adult_Breast	CD4-Treg	T	rule05:T
+Cells_Adult_Breast	CD4-activated	T	rule05:T
+Cells_Adult_Breast	CD4-naive	T	rule05:T
+Cells_Adult_Breast	CD8-Tem	T	rule05:T
+Cells_Adult_Breast	CD8-Trm	T	rule05:T
+Cells_Adult_Breast	CD8-activated	T	rule05:T
+Cells_Adult_Breast	Fibro-SFRP4	fibroblast	rule15:fibroblast
+Cells_Adult_Breast	Fibro-major	fibroblast	rule15:fibroblast
+Cells_Adult_Breast	Fibro-matrix	fibroblast	rule15:fibroblast
+Cells_Adult_Breast	Fibro-prematrix	fibroblast	rule15:fibroblast
+Cells_Adult_Breast	GD	other	
+Cells_Adult_Breast	LummHR-SCGB	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	LummHR-active	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	LummHR-major	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-HLA	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-KIT	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-lac	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-major	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-myo	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lumsec-prol	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	Lymph-immune	other	
+Cells_Adult_Breast	Lymph-major	other	
+Cells_Adult_Breast	Lymph-valve1	other	
+Cells_Adult_Breast	Lymph-valve2	other	
+Cells_Adult_Breast	Macro-IFN	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Adult_Breast	Macro-lipo	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Adult_Breast	Macro-m1	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Adult_Breast	Macro-m1-CCL	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Adult_Breast	Macro-m2	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Adult_Breast	Macro-m2-CXCL	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Adult_Breast	Mast	mast	rule07:mast
+Cells_Adult_Breast	Mono-classical	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Adult_Breast	Mono-non-classical	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Adult_Breast	NK	NK/ILC	rule04:NK/ILC
+Cells_Adult_Breast	NK-ILCs	NK/ILC	rule04:NK/ILC
+Cells_Adult_Breast	NKT	NK/ILC	rule04:NK/ILC
+Cells_Adult_Breast	Neutrophil	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Adult_Breast	T_prol	T	rule05:T
+Cells_Adult_Breast	Vas-arterial	other	
+Cells_Adult_Breast	Vas-capillary	endothelial	rule09:endothelial
+Cells_Adult_Breast	Vas-venous	other	
+Cells_Adult_Breast	b_naive	B	rule10:B
+Cells_Adult_Breast	basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Adult_Breast	bmem_switched	other	
+Cells_Adult_Breast	bmem_unswitched	other	
+Cells_Adult_Breast	cDC1	DC	rule06:DC
+Cells_Adult_Breast	cDC2	DC	rule06:DC
+Cells_Adult_Breast	mDC	other	
+Cells_Adult_Breast	mye-prol	other	
+Cells_Adult_Breast	pDC	DC	rule06:DC
+Cells_Adult_Breast	pericytes	fibroblast	rule19:fibroblast
+Cells_Adult_Breast	plasma_IgA	other	
+Cells_Adult_Breast	plasma_IgG	other	
+Cells_Adult_Breast	vsmc	fibroblast	rule19:fibroblast
+Cells_Fetal_Lung	ACTC+ SMC	muscle	rule13:muscle
+Cells_Fetal_Lung	APOE+ MΦ1	other	
+Cells_Fetal_Lung	APOE+ MΦ2	other	
+Cells_Fetal_Lung	ASPN+ chondrocyte	fibroblast	rule19:fibroblast
+Cells_Fetal_Lung	AT1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	Activated NK	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	Adventitial fibro	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Aerocyte	other	
+Cells_Fetal_Lung	Airway fibro	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Alveolar fibro	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Arterial endo	other	
+Cells_Fetal_Lung	Basophil	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Fetal_Lung	CD16+ NK	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	CD4 T	T	rule05:T
+Cells_Fetal_Lung	CD5+ CCL22+ mature B	other	
+Cells_Fetal_Lung	CD5+ CCL22- mature B	other	
+Cells_Fetal_Lung	CD5- Mature B	other	
+Cells_Fetal_Lung	CD56bright NK	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	CD8 T	T	rule05:T
+Cells_Fetal_Lung	CMP	progenitor/stem	rule12:progenitor/stem
+Cells_Fetal_Lung	COL20A1+ Schwann	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	CX3CR1+ MΦ	other	
+Cells_Fetal_Lung	CXCL9+ MΦ	other	
+Cells_Fetal_Lung	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	Club	other	
+Cells_Fetal_Lung	Cycling DC	DC	rule06:DC
+Cells_Fetal_Lung	Cycling NK	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	Cycling T	T	rule05:T
+Cells_Fetal_Lung	Cycling definitive erythroblast	erythroid	rule11:erythroid
+Cells_Fetal_Lung	DC1	DC	rule06:DC
+Cells_Fetal_Lung	DC2	DC	rule06:DC
+Cells_Fetal_Lung	DC3	DC	rule06:DC
+Cells_Fetal_Lung	Definitive erythroblast	erythroid	rule11:erythroid
+Cells_Fetal_Lung	Definitive erythrocyte	erythroid	rule11:erythroid
+Cells_Fetal_Lung	Definitive reticulocyte	other	
+Cells_Fetal_Lung	Deuterosomal	other	
+Cells_Fetal_Lung	Early Schwann	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Early airway progenitor	other	
+Cells_Fetal_Lung	Early cap	other	
+Cells_Fetal_Lung	Early fibro	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Early mesothelial	other	
+Cells_Fetal_Lung	Early stalk	other	
+Cells_Fetal_Lung	Early tip	other	
+Cells_Fetal_Lung	Eosinophil	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Fetal_Lung	FGFBP2+ Neural progenitor	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	GHRL+ NE precursor	other	
+Cells_Fetal_Lung	GHRL+ neuroendocrine	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	GMP	progenitor/stem	rule12:progenitor/stem
+Cells_Fetal_Lung	GRIA2+ arterial endo	other	
+Cells_Fetal_Lung	HMOX1+ primitive erythroblast	erythroid	rule11:erythroid
+Cells_Fetal_Lung	HSC	progenitor/stem	rule12:progenitor/stem
+Cells_Fetal_Lung	HSC/ELP	progenitor/stem	rule12:progenitor/stem
+Cells_Fetal_Lung	ILC2	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	ILC3	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	ILCP	other	
+Cells_Fetal_Lung	Immature B	other	
+Cells_Fetal_Lung	Interm chondrocyte	fibroblast	rule19:fibroblast
+Cells_Fetal_Lung	Interm fibro	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Interm neuroendocrine	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Intermediate NK	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	Intermediate lymphatic endo	endothelial	rule09:endothelial
+Cells_Fetal_Lung	KCNIP4+ neuron	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Large pre-B	B	rule03:B
+Cells_Fetal_Lung	Late Schwann	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Late airway SMC	muscle	rule13:muscle
+Cells_Fetal_Lung	Late airway progenitor	other	
+Cells_Fetal_Lung	Late basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Fetal_Lung	Late cap	other	
+Cells_Fetal_Lung	Late mesothelial	other	
+Cells_Fetal_Lung	Late pre-B	B	rule03:B
+Cells_Fetal_Lung	Late pro-B	B	rule03:B
+Cells_Fetal_Lung	Late stalk	other	
+Cells_Fetal_Lung	Late tip	other	
+Cells_Fetal_Lung	Lymphatic endo	endothelial	rule09:endothelial
+Cells_Fetal_Lung	MEP	other	
+Cells_Fetal_Lung	MFNG+ DBH+ neuron	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	MUC16+ ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	MUC5AC+ ASCL1+ progenitor	other	
+Cells_Fetal_Lung	MYL4+ SMC	muscle	rule13:muscle
+Cells_Fetal_Lung	Mast	mast	rule07:mast
+Cells_Fetal_Lung	Megakaryocyte	erythroid	rule11:erythroid
+Cells_Fetal_Lung	Mesenchymal 1	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Mesenchymal 2	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Mesenchymal 3	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Mid Schwann	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Mid airway SMC 1	muscle	rule13:muscle
+Cells_Fetal_Lung	Mid airway SMC 2	muscle	rule13:muscle
+Cells_Fetal_Lung	Mid airway progenitor	other	
+Cells_Fetal_Lung	Mid basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Fetal_Lung	Mid cap	other	
+Cells_Fetal_Lung	Mid fibro	fibroblast	rule15:fibroblast
+Cells_Fetal_Lung	Mid mesothelial	other	
+Cells_Fetal_Lung	Mid stalk	other	
+Cells_Fetal_Lung	Mid tip	other	
+Cells_Fetal_Lung	Myelocyte-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	Myofibro 1	other	
+Cells_Fetal_Lung	Myofibro 2	other	
+Cells_Fetal_Lung	Myofibro 3	other	
+Cells_Fetal_Lung	NKT1	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	NKT2	NK/ILC	rule04:NK/ILC
+Cells_Fetal_Lung	Neutrophil	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	Non-cla. mono.	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	OMD+ endo	other	
+Cells_Fetal_Lung	PCP4+ neuron	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Pericyte	muscle	rule13:muscle
+Cells_Fetal_Lung	Platelet	other	
+Cells_Fetal_Lung	Primitive erythrocyte	erythroid	rule11:erythroid
+Cells_Fetal_Lung	Pro-B	B	rule03:B
+Cells_Fetal_Lung	Pro-B/Pre-B transition	B	rule03:B
+Cells_Fetal_Lung	Proliferating Schwann	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Promonocyte-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	Promyelocyte-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	Proximal basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Fetal_Lung	Proximal secretory 1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	Proximal secretory 2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	Proximal secretory 3	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	Proximal secretory progenitors	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Fetal_Lung	Pulmonary NE precursor	other	
+Cells_Fetal_Lung	Pulmonary neuroendocrine	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Resting chondrocyte	fibroblast	rule19:fibroblast
+Cells_Fetal_Lung	S100A12-hi cla. mono.	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	S100A12-lo cla. mono.	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Fetal_Lung	SCG3+ lymphatic endothelial	endothelial	rule09:endothelial
+Cells_Fetal_Lung	SMG	other	
+Cells_Fetal_Lung	SMG basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Fetal_Lung	SPP1+ MΦ	other	
+Cells_Fetal_Lung	SST+ neuron	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Schwann precursor	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Squamous	other	
+Cells_Fetal_Lung	TM4SF4+ CHODL+ neuron	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	TM4SF4+ PENK+ neuron	neural/glial	rule14:neural/glial
+Cells_Fetal_Lung	Th17	T	rule05:T
+Cells_Fetal_Lung	Treg	T	rule05:T
+Cells_Fetal_Lung	Tαβ_Entry	T	rule05:T
+Cells_Fetal_Lung	Vascular SMC 1	muscle	rule13:muscle
+Cells_Fetal_Lung	Vascular SMC 2	muscle	rule13:muscle
+Cells_Fetal_Lung	Venous endo	other	
+Cells_Fetal_Lung	aDC 1	DC	rule06:DC
+Cells_Fetal_Lung	aDC 2	DC	rule06:DC
+Cells_Fetal_Lung	pDC	DC	rule06:DC
+Cells_Fetal_Lung	pre-pDC/DC5	DC	rule06:DC
+Cells_Fetal_Lung	κ small pre-B	B	rule03:B
+Cells_Fetal_Lung	λ small pre-B	B	rule03:B
+Cells_Human_Tonsil	Basal cells	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Human_Tonsil	C1Q Slan-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	CD14+CD55+ FDC	fibroblast	rule19:fibroblast
+Cells_Human_Tonsil	CD16+CD56- NK	NK/ILC	rule04:NK/ILC
+Cells_Human_Tonsil	CD16-CD56+ NK	NK/ILC	rule04:NK/ILC
+Cells_Human_Tonsil	CD16-CD56dim NK	NK/ILC	rule04:NK/ILC
+Cells_Human_Tonsil	CD8 Tf	T	rule05:T
+Cells_Human_Tonsil	CM CD8 T	T	rule05:T
+Cells_Human_Tonsil	CM Pre-non-Tfh	T	rule00:T
+Cells_Human_Tonsil	CM PreTfh	T	rule00:T
+Cells_Human_Tonsil	COL27A1+ FDC	fibroblast	rule19:fibroblast
+Cells_Human_Tonsil	Crypt	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Human_Tonsil	Cycling	ambiguous	ambiguous:unresolved(tonsil)
+Cells_Human_Tonsil	DC recruiters CD8 T	T	rule05:T
+Cells_Human_Tonsil	DC1 mature	DC	rule06:DC
+Cells_Human_Tonsil	DC1 precursor	DC	rule06:DC
+Cells_Human_Tonsil	DC2	DC	rule06:DC
+Cells_Human_Tonsil	DC3	DC	rule06:DC
+Cells_Human_Tonsil	DC4	DC	rule06:DC
+Cells_Human_Tonsil	DC5	DC	rule06:DC
+Cells_Human_Tonsil	DN	other	
+Cells_Human_Tonsil	DZ cell cycle exit	B	rule03:B
+Cells_Human_Tonsil	DZ early G2Mphase	B	rule03:B
+Cells_Human_Tonsil	DZ early Sphase	B	rule03:B
+Cells_Human_Tonsil	DZ late G2Mphase	B	rule03:B
+Cells_Human_Tonsil	DZ late Sphase	B	rule03:B
+Cells_Human_Tonsil	DZ migratory PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	DZ non proliferative	B	rule03:B
+Cells_Human_Tonsil	DZ_LZ transition	B	rule03:B
+Cells_Human_Tonsil	EM CD8 T	T	rule05:T
+Cells_Human_Tonsil	Early GC-commited NBC	B	rule01:B
+Cells_Human_Tonsil	Early MBC	other	
+Cells_Human_Tonsil	Early PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	Eff-Tregs	T	rule05:T
+Cells_Human_Tonsil	Eff-Tregs-IL32	T	rule05:T
+Cells_Human_Tonsil	FDC	fibroblast	rule19:fibroblast
+Cells_Human_Tonsil	FDCSP epithelium	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Human_Tonsil	FRC	fibroblast	rule19:fibroblast
+Cells_Human_Tonsil	GC DZ Noproli	B	rule03:B
+Cells_Human_Tonsil	GC-Tfh-OX40	T	rule00:T
+Cells_Human_Tonsil	GC-Tfh-SAP	T	rule00:T
+Cells_Human_Tonsil	GC-commited NBC	B	rule01:B
+Cells_Human_Tonsil	IFN+ CD8 T	T	rule05:T
+Cells_Human_Tonsil	IFN1+ PDC	DC	rule06:DC
+Cells_Human_Tonsil	IL7R DC	DC	rule06:DC
+Cells_Human_Tonsil	ILC1	NK/ILC	rule04:NK/ILC
+Cells_Human_Tonsil	ITGAX Slan-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	IgD PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	IgG+ PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	IgM+ PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	IgM+ early PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	LZ	B	rule03:B
+Cells_Human_Tonsil	LZ proliferative	B	rule03:B
+Cells_Human_Tonsil	LZ_DZ reentry commitment	B	rule03:B
+Cells_Human_Tonsil	LZ_DZ transition	B	rule03:B
+Cells_Human_Tonsil	M1 Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	MAIT/CD161+TRDV2+ gd T-cells	T	rule05:T
+Cells_Human_Tonsil	MBC FCRL5+	other	
+Cells_Human_Tonsil	MBC derived IgA+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	MBC derived IgG+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	MBC derived PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	MBC derived early PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	MMP Slan-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	MRC	fibroblast	rule19:fibroblast
+Cells_Human_Tonsil	Mast	mast	rule07:mast
+Cells_Human_Tonsil	Mature IgA+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	Mature IgG+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	Mature IgM+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	NBC	B	rule01:B
+Cells_Human_Tonsil	NBC CD229+	B	rule03:B
+Cells_Human_Tonsil	NBC IFN-activated	B	rule03:B
+Cells_Human_Tonsil	NBC early activation	B	rule03:B
+Cells_Human_Tonsil	NKp44+ ILC3	NK/ILC	rule04:NK/ILC
+Cells_Human_Tonsil	NKp44- ILC3	NK/ILC	rule04:NK/ILC
+Cells_Human_Tonsil	Naive	other	
+Cells_Human_Tonsil	Naive CD8 T	T	rule05:T
+Cells_Human_Tonsil	Neutrophils	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	Outer surface	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Human_Tonsil	PB	plasma	rule02:plasma
+Cells_Human_Tonsil	PB committed early PC precursor	plasma	rule02:plasma
+Cells_Human_Tonsil	PC committed Light Zone GCBC	B	rule01:B
+Cells_Human_Tonsil	PDC	DC	rule06:DC
+Cells_Human_Tonsil	Precursor MBCs	other	
+Cells_Human_Tonsil	Proliferative NBC	B	rule01:B
+Cells_Human_Tonsil	RM CD8 T	T	rule05:T
+Cells_Human_Tonsil	RM CD8 activated T	T	rule05:T
+Cells_Human_Tonsil	Reactivated proliferative MBCs	other	
+Cells_Human_Tonsil	SCM CD8 T	T	rule05:T
+Cells_Human_Tonsil	SELENOP Slan-like	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Human_Tonsil	Short lived IgM+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	Surface epithelium	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Human_Tonsil	T-Eff-Mem	T	rule05:T
+Cells_Human_Tonsil	T-Trans-Mem	T	rule05:T
+Cells_Human_Tonsil	T-helper	T	rule05:T
+Cells_Human_Tonsil	TCRVδ+ gd T	T	rule05:T
+Cells_Human_Tonsil	Tfh T:B border	T	rule00:T
+Cells_Human_Tonsil	Tfh-LZ-GC	T	rule00:T
+Cells_Human_Tonsil	Tfh-Mem	T	rule00:T
+Cells_Human_Tonsil	Tfr	T	rule00:T
+Cells_Human_Tonsil	Transitional PB	plasma	rule02:plasma
+Cells_Human_Tonsil	VEGFA+	other	
+Cells_Human_Tonsil	ZNF683+ CD8 T	T	rule05:T
+Cells_Human_Tonsil	aDC1	DC	rule06:DC
+Cells_Human_Tonsil	aDC2	DC	rule06:DC
+Cells_Human_Tonsil	aDC3	DC	rule06:DC
+Cells_Human_Tonsil	csMBC	B	rule01:B
+Cells_Human_Tonsil	csMBC FCRL4/5+	B	rule03:B
+Cells_Human_Tonsil	cycling FDC	fibroblast	rule19:fibroblast
+Cells_Human_Tonsil	cycling T	T	rule05:T
+Cells_Human_Tonsil	ncsMBC	B	rule01:B
+Cells_Human_Tonsil	ncsMBC FCRL4/5+	B	rule03:B
+Cells_Human_Tonsil	preB	B	rule03:B
+Cells_Human_Tonsil	preGC	B	rule03:B
+Cells_Human_Tonsil	preMature IgG+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	preMature IgM+ PC	plasma	rule02:plasma
+Cells_Human_Tonsil	preT	T	rule05:T
+Cells_Intestinal_Tract	Activated CD4 T	T	rule05:T
+Cells_Intestinal_Tract	Activated CD8 T	T	rule05:T
+Cells_Intestinal_Tract	Activated T	T	rule05:T
+Cells_Intestinal_Tract	Adult Glia	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	BEST2+ Goblet cell	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Intestinal_Tract	BEST4+ epithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Intestinal_Tract	Branch A1 (iMN)	other	
+Cells_Intestinal_Tract	Branch A2 (IPAN/IN)	other	
+Cells_Intestinal_Tract	Branch A3 (IPAN/IN)	other	
+Cells_Intestinal_Tract	Branch A4 (IN)	other	
+Cells_Intestinal_Tract	Branch B1 (eMN)	other	
+Cells_Intestinal_Tract	Branch B2 (eMN)	other	
+Cells_Intestinal_Tract	Branch B3 (IPAN)	other	
+Cells_Intestinal_Tract	CD8 Tmem	T	rule05:T
+Cells_Intestinal_Tract	CLC+ Mast cell	mast	rule07:mast
+Cells_Intestinal_Tract	CLDN10+ cells	other	
+Cells_Intestinal_Tract	CLP	other	
+Cells_Intestinal_Tract	CX3CR1+ CD8 Tmem	T	rule05:T
+Cells_Intestinal_Tract	Colonocyte	other	
+Cells_Intestinal_Tract	Contractile pericyte (PLN+)	muscle	rule13:muscle
+Cells_Intestinal_Tract	Cycling B cell	B	rule03:B
+Cells_Intestinal_Tract	Cycling plasma cell	plasma	rule02:plasma
+Cells_Intestinal_Tract	D cells (SST+)	other	
+Cells_Intestinal_Tract	DZ GC cell	B	rule03:B
+Cells_Intestinal_Tract	Differentiating glia	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	Distal progenitor	other	
+Cells_Intestinal_Tract	EC cells (NPW+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	EC cells (TAC1+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	EECs	other	
+Cells_Intestinal_Tract	ENCC/glia Progenitor	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	Enterocyte	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Intestinal_Tract	FCRL4+ Memory B	B	rule03:B
+Cells_Intestinal_Tract	FDC	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Fetal arterial EC	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	Fetal venous EC	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	GC B cell	B	rule03:B
+Cells_Intestinal_Tract	Germ	other	
+Cells_Intestinal_Tract	Glia 1 (DHH+)	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	Glia 2 (ELN+)	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	Glia 3 (BCAN+)	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	Goblet cell	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Intestinal_Tract	I cells (CCK+)	other	
+Cells_Intestinal_Tract	ICC	other	
+Cells_Intestinal_Tract	ILC2	NK/ILC	rule04:NK/ILC
+Cells_Intestinal_Tract	ILC3	NK/ILC	rule04:NK/ILC
+Cells_Intestinal_Tract	ILCP	other	
+Cells_Intestinal_Tract	IgA plasma cell	plasma	rule02:plasma
+Cells_Intestinal_Tract	IgG plasma cell	plasma	rule02:plasma
+Cells_Intestinal_Tract	IgM plasma cell	plasma	rule02:plasma
+Cells_Intestinal_Tract	Immature B	other	
+Cells_Intestinal_Tract	Immature pericyte	muscle	rule13:muscle
+Cells_Intestinal_Tract	K cells (GIP+)	other	
+Cells_Intestinal_Tract	L cells (PYY+)	other	
+Cells_Intestinal_Tract	LEC1 (ACKR4+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	LEC2 (MADCAM1+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	LEC3 (ADGRG3+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	LEC4 (STAB2+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	LEC5 (CLDN11+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	LEC6 (ADAMTS4+)	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	LTi-like NCR+ ILC3	NK/ILC	rule04:NK/ILC
+Cells_Intestinal_Tract	LTi-like NCR- ILC3	NK/ILC	rule04:NK/ILC
+Cells_Intestinal_Tract	LYVE1+ Macrophage	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Intestinal_Tract	LZ GC cell	B	rule03:B
+Cells_Intestinal_Tract	Lymphoid DC	DC	rule06:DC
+Cells_Intestinal_Tract	M/X cells (MLN/GHRL+)	other	
+Cells_Intestinal_Tract	MAIT cell	T	rule05:T
+Cells_Intestinal_Tract	MMP9+ Inflammatory macrophage	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Intestinal_Tract	MPO+ mono-neutrophil	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Intestinal_Tract	Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Intestinal_Tract	Mast cell	mast	rule07:mast
+Cells_Intestinal_Tract	Mature arterial EC	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	Mature venous EC	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	Megakaryocyte	erythroid	rule11:erythroid
+Cells_Intestinal_Tract	Memory B	B	rule03:B
+Cells_Intestinal_Tract	Mesoderm 1 (HAND1+)	other	
+Cells_Intestinal_Tract	Mesoderm 2 (ZEB2+)	other	
+Cells_Intestinal_Tract	Mesothelium	other	
+Cells_Intestinal_Tract	Mesothelium (PRG4+)	other	
+Cells_Intestinal_Tract	Mesothelium (RGS5+)	other	
+Cells_Intestinal_Tract	Microfold cell	other	
+Cells_Intestinal_Tract	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Intestinal_Tract	N cells (NTS+)	other	
+Cells_Intestinal_Tract	NK T cell	NK/ILC	rule04:NK/ILC
+Cells_Intestinal_Tract	NK cell	NK/ILC	rule04:NK/ILC
+Cells_Intestinal_Tract	Naive B	B	rule03:B
+Cells_Intestinal_Tract	Neuroblast	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	Paneth	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Intestinal_Tract	Pericyte	muscle	rule13:muscle
+Cells_Intestinal_Tract	Pre-B	B	rule03:B
+Cells_Intestinal_Tract	Pro-B	B	rule03:B
+Cells_Intestinal_Tract	Progenitor (NEUROG3+)	other	
+Cells_Intestinal_Tract	Proximal progenitor	other	
+Cells_Intestinal_Tract	RBC	erythroid	rule11:erythroid
+Cells_Intestinal_Tract	SELL+ CD4 T	T	rule05:T
+Cells_Intestinal_Tract	SELL+ CD8 T	T	rule05:T
+Cells_Intestinal_Tract	SMC (PART1/CAPN3+)	muscle	rule13:muscle
+Cells_Intestinal_Tract	SMC (PLPP2+)	muscle	rule13:muscle
+Cells_Intestinal_Tract	STAT1+ Naive B	B	rule03:B
+Cells_Intestinal_Tract	Stem cells	progenitor/stem	rule12:progenitor/stem
+Cells_Intestinal_Tract	Stromal 1 (ADAMDEC1+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Stromal 1 (CCL11+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Stromal 2 (CH25H+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Stromal 2 (NPY+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Stromal 3 (C7+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Stromal 3 (KCNN3+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Stromal 4 (MMP1+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	T reticular	T	rule05:T
+Cells_Intestinal_Tract	TA	other	
+Cells_Intestinal_Tract	TRDV2/TRGV9 gdT	T	rule05:T
+Cells_Intestinal_Tract	TRGV2 gdT	T	rule05:T
+Cells_Intestinal_Tract	TRGV4 gdT	T	rule05:T
+Cells_Intestinal_Tract	TRGV5/7 gdT	T	rule05:T
+Cells_Intestinal_Tract	Tfh	T	rule00:T
+Cells_Intestinal_Tract	Th1	T	rule05:T
+Cells_Intestinal_Tract	Th17	T	rule05:T
+Cells_Intestinal_Tract	Transitional Stromal 3 (C3+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	Treg	T	rule05:T
+Cells_Intestinal_Tract	Tuft	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Intestinal_Tract	angiogenic pericyte	muscle	rule13:muscle
+Cells_Intestinal_Tract	arterial capillary	endothelial	rule09:endothelial
+Cells_Intestinal_Tract	cDC1	DC	rule06:DC
+Cells_Intestinal_Tract	cDC2	DC	rule06:DC
+Cells_Intestinal_Tract	cycling EC	endothelial	rule17:endothelial
+Cells_Intestinal_Tract	cycling ENCC/glia	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	cycling neuroblast	neural/glial	rule14:neural/glial
+Cells_Intestinal_Tract	cycling stromal	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	gdT	T	rule05:T
+Cells_Intestinal_Tract	mLN Stroma (FMO2+)	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Intestinal_Tract	mLTo	other	
+Cells_Intestinal_Tract	myofibroblast	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	myofibroblast (RSPO2+)	fibroblast	rule19:fibroblast
+Cells_Intestinal_Tract	pDC	DC	rule06:DC
+Cells_Intestinal_Tract	venous capillary	endothelial	rule09:endothelial
+Cells_Intestinal_Tract	β cells (INS+)	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	AT1 	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Lung_Airway	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Lung_Airway	B_memory	B	rule10:B
+Cells_Lung_Airway	B_naive	B	rule10:B
+Cells_Lung_Airway	B_plasma_IgA	B	rule10:B
+Cells_Lung_Airway	B_plasma_IgG	B	rule10:B
+Cells_Lung_Airway	B_plasmablast	plasma	rule02:plasma
+Cells_Lung_Airway	Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	CD4_EM/Effector	T	rule05:T
+Cells_Lung_Airway	CD4_TRM	T	rule05:T
+Cells_Lung_Airway	CD4_naive/CM	T	rule05:T
+Cells_Lung_Airway	CD8_EM	T	rule05:T
+Cells_Lung_Airway	CD8_EM/EMRA	T	rule05:T
+Cells_Lung_Airway	CD8_TRM	T	rule05:T
+Cells_Lung_Airway	CD8_TRM/EM	T	rule05:T
+Cells_Lung_Airway	Chondrocyte	fibroblast	rule19:fibroblast
+Cells_Lung_Airway	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Lung_Airway	DC_1	DC	rule06:DC
+Cells_Lung_Airway	DC_2	DC	rule06:DC
+Cells_Lung_Airway	DC_activated	DC	rule06:DC
+Cells_Lung_Airway	DC_plasmacytoid	DC	rule06:DC
+Cells_Lung_Airway	Deuterosomal	other	
+Cells_Lung_Airway	Dividing_AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Lung_Airway	Dividing_Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	Endothelia_Lymphatic	endothelial	rule09:endothelial
+Cells_Lung_Airway	Endothelia_vascular_Cap_a	endothelial	rule17:endothelial
+Cells_Lung_Airway	Endothelia_vascular_Cap_g	endothelial	rule17:endothelial
+Cells_Lung_Airway	Endothelia_vascular_arterial_pulmonary	endothelial	rule17:endothelial
+Cells_Lung_Airway	Endothelia_vascular_arterial_systemic	endothelial	rule17:endothelial
+Cells_Lung_Airway	Endothelia_vascular_venous_pulmonary	endothelial	rule17:endothelial
+Cells_Lung_Airway	Endothelia_vascular_venous_systemic	endothelial	rule17:endothelial
+Cells_Lung_Airway	Erythrocyte	erythroid	rule11:erythroid
+Cells_Lung_Airway	Fibro_adventitial	fibroblast	rule15:fibroblast
+Cells_Lung_Airway	Fibro_alveolar	fibroblast	rule15:fibroblast
+Cells_Lung_Airway	Fibro_immune_recruiting	fibroblast	rule15:fibroblast
+Cells_Lung_Airway	Fibro_myofibroblast	fibroblast	rule15:fibroblast
+Cells_Lung_Airway	Fibro_peribronchial	fibroblast	rule15:fibroblast
+Cells_Lung_Airway	ILC	NK/ILC	rule04:NK/ILC
+Cells_Lung_Airway	Ionocyte_n_Brush	other	
+Cells_Lung_Airway	MAIT	T	rule05:T
+Cells_Lung_Airway	Macro_AW_CX3CR1	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_CCL	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_CHIT1	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_alveolar	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_alveolar_metallothioneins	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_dividing	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_intermediate	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_interstitial	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Macro_intravascular	monocyte/macrophage	rule16:monocyte/macrophage
+Cells_Lung_Airway	Mast_cell 	mast	rule07:mast
+Cells_Lung_Airway	Megakaryocyte	erythroid	rule11:erythroid
+Cells_Lung_Airway	Mesothelia	other	
+Cells_Lung_Airway	Monocyte_CD14	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Lung_Airway	Monocyte_CD16	monocyte/macrophage	rule08:monocyte/macrophage
+Cells_Lung_Airway	Muscle_pericyte_pulmonary	muscle	rule13:muscle
+Cells_Lung_Airway	Muscle_pericyte_systemic	muscle	rule13:muscle
+Cells_Lung_Airway	Muscle_perivascular_immune_recruiting	other	
+Cells_Lung_Airway	Muscle_smooth_airway	other	
+Cells_Lung_Airway	Muscle_smooth_arterial_systemic	other	
+Cells_Lung_Airway	Muscle_smooth_pulmonary	other	
+Cells_Lung_Airway	NAF_endoneurial	other	
+Cells_Lung_Airway	NAF_perineurial	other	
+Cells_Lung_Airway	NKT	NK/ILC	rule04:NK/ILC
+Cells_Lung_Airway	NK_CD11d	NK/ILC	rule04:NK/ILC
+Cells_Lung_Airway	NK_CD16hi	NK/ILC	rule04:NK/ILC
+Cells_Lung_Airway	NK_CD56bright	NK/ILC	rule04:NK/ILC
+Cells_Lung_Airway	Neuroendocrine	neural/glial	rule14:neural/glial
+Cells_Lung_Airway	SMG_Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	SMG_Duct	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	SMG_Mucous	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	SMG_Serous	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Cells_Lung_Airway	Schwann_Myelinating	neural/glial	rule14:neural/glial
+Cells_Lung_Airway	Schwann_nonmyelinating	neural/glial	rule14:neural/glial
+Cells_Lung_Airway	Secretory_Club	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Lung_Airway	Secretory_Goblet	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Cells_Lung_Airway	Suprabasal	other	
+Cells_Lung_Airway	T_reg	T	rule05:T
+Cells_Lung_Airway	gdT	T	rule05:T
+Developing_Human_Brain	Brain erythrocytes	erythroid	rule11:erythroid
+Developing_Human_Brain	Brain fibroblasts	fibroblast	rule15:fibroblast
+Developing_Human_Brain	Brain immune cells	other	
+Developing_Human_Brain	Brain neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Brain neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Brain neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Brain placode cells	other	
+Developing_Human_Brain	Brain radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Brain vascular cells	endothelial	rule17:endothelial
+Developing_Human_Brain	Cerebellum glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cerebellum immune cells	other	
+Developing_Human_Brain	Cerebellum neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cerebellum neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cerebellum neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cerebellum neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cerebellum OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cerebellum radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cortex glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cortex immune cells	other	
+Developing_Human_Brain	Cortex neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cortex neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cortex neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cortex OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Cortex radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Diencephalon glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Diencephalon immune cells	other	
+Developing_Human_Brain	Diencephalon neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Diencephalon neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Diencephalon neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Diencephalon radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Dorsal midbrain glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Dorsal midbrain immune cells	other	
+Developing_Human_Brain	Dorsal midbrain neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Dorsal midbrain neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Dorsal midbrain neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Dorsal midbrain OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Dorsal midbrain radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain immune cells	other	
+Developing_Human_Brain	Forebrain neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Forebrain radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Head immune cells	other	
+Developing_Human_Brain	Head neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Head neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Head neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Head radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain immune cells	other	
+Developing_Human_Brain	Hindbrain neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hindbrain radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hippocampus glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hippocampus immune cells	other	
+Developing_Human_Brain	Hippocampus neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hippocampus neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hippocampus neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hippocampus OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hippocampus radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hypothalamus glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hypothalamus immune cells	other	
+Developing_Human_Brain	Hypothalamus neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hypothalamus neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hypothalamus neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hypothalamus OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Hypothalamus radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla immune cells	other	
+Developing_Human_Brain	Medulla neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Medulla radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain immune cells	other	
+Developing_Human_Brain	Midbrain neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Midbrain radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons immune cells	other	
+Developing_Human_Brain	Pons neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Pons radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Striatum glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Striatum immune cells	other	
+Developing_Human_Brain	Striatum neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Striatum neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Striatum neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Striatum radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex immune cells	other	
+Developing_Human_Brain	Subcortex neural crest cells	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Subcortex radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Telencephalon glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Telencephalon neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Telencephalon neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Telencephalon neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Telencephalon radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Thalamus glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Thalamus immune cells	other	
+Developing_Human_Brain	Thalamus neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Thalamus neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Thalamus neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Thalamus OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Thalamus radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Ventral midbrain glioblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Ventral midbrain immune cells	other	
+Developing_Human_Brain	Ventral midbrain neuroblast	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Ventral midbrain neuron	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Ventral midbrain neuronal IPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Ventral midbrain OPC	neural/glial	rule14:neural/glial
+Developing_Human_Brain	Ventral midbrain radial glia	neural/glial	rule14:neural/glial
+Developing_Human_Gonads	B cell	B	rule03:B
+Developing_Human_Gonads	CoelEpi_GATA2	other	
+Developing_Human_Gonads	CoelEpi_LHX9	other	
+Developing_Human_Gonads	CoelEpi_LHX9_cycling	other	
+Developing_Human_Gonads	Endothelial	endothelial	rule09:endothelial
+Developing_Human_Gonads	Epithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Gonads	Erythroid	erythroid	rule11:erythroid
+Developing_Human_Gonads	FetalLeydig	other	
+Developing_Human_Gonads	GC	ambiguous	ambiguous:unresolved(gonad)
+Developing_Human_Gonads	GC_mitotic	other	
+Developing_Human_Gonads	Gi	other	
+Developing_Human_Gonads	ILC prec	NK/ILC	rule04:NK/ILC
+Developing_Human_Gonads	MEMP	erythroid	rule11:erythroid
+Developing_Human_Gonads	Mesenchymal_GATA2	fibroblast	rule15:fibroblast
+Developing_Human_Gonads	NK	NK/ILC	rule04:NK/ILC
+Developing_Human_Gonads	NMP	other	
+Developing_Human_Gonads	Neural	neural/glial	rule14:neural/glial
+Developing_Human_Gonads	OSE	other	
+Developing_Human_Gonads	Oi	other	
+Developing_Human_Gonads	PGC	other	
+Developing_Human_Gonads	PV	other	
+Developing_Human_Gonads	SIGLEC15_ftM	other	
+Developing_Human_Gonads	SMCs	muscle	rule13:muscle
+Developing_Human_Gonads	Sertoli	other	
+Developing_Human_Gonads	TREM2_ftM	other	
+Developing_Human_Gonads	Ti	other	
+Developing_Human_Gonads	cDC1	DC	rule06:DC
+Developing_Human_Gonads	cDC2	DC	rule06:DC
+Developing_Human_Gonads	early T	T	rule05:T
+Developing_Human_Gonads	early_sPAX8	other	
+Developing_Human_Gonads	early_somatic	other	
+Developing_Human_Gonads	early_supporting	other	
+Developing_Human_Gonads	granulosa	other	
+Developing_Human_Gonads	late_sPAX8	other	
+Developing_Human_Gonads	mast	mast	rule07:mast
+Developing_Human_Gonads	mega	other	
+Developing_Human_Gonads	mono	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Gonads	mono_DC prec	DC	rule06:DC
+Developing_Human_Gonads	myeloid prog	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Gonads	neutro	other	
+Developing_Human_Gonads	oocyte	other	
+Developing_Human_Gonads	oogonia_STRA8	other	
+Developing_Human_Gonads	oogonia_meiotic	other	
+Developing_Human_Gonads	pDC prec	DC	rule06:DC
+Developing_Human_Gonads	preGC_I	B	rule03:B
+Developing_Human_Gonads	preGC_IIa	B	rule03:B
+Developing_Human_Gonads	preGC_IIb	B	rule03:B
+Developing_Human_Gonads	pre_B	other	
+Developing_Human_Gonads	pre_oocyte	other	
+Developing_Human_Gonads	pre_pro_B	other	
+Developing_Human_Gonads	pre_spermatogonia	other	
+Developing_Human_Gonads	pro_B	other	
+Developing_Human_Gonads	tissue_repair mac	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Hippocampus	Astrocyte	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	CGE_derived_InN	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	Cajal_Retzius	other	
+Developing_Human_Hippocampus	DG ExN	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	Endothelial	endothelial	rule09:endothelial
+Developing_Human_Hippocampus	Ependymal	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	MGE_derived_InN	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	Microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Hippocampus	Non-DG ExN	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	OL	other	
+Developing_Human_Hippocampus	OPC	neural/glial	rule14:neural/glial
+Developing_Human_Hippocampus	Progenitor_1	other	
+Developing_Human_Hippocampus	Progenitor_2	other	
+Developing_Human_Hippocampus	Progenitor_3	other	
+Developing_Human_Hippocampus	Progenitor_4	other	
+Developing_Human_Organs	B cell	B	rule03:B
+Developing_Human_Organs	Basal like	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Developing_Human_Organs	Chondrocyte	fibroblast	rule19:fibroblast
+Developing_Human_Organs	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Organs	Distal lung epithelium	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Organs	Endothelial	endothelial	rule09:endothelial
+Developing_Human_Organs	Enteroendocrine	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Developing_Human_Organs	Erythroblast	erythroid	rule11:erythroid
+Developing_Human_Organs	Gastrointestinal epithelium	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Organs	Hepatocyte	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Organs	Intestinal epithelium	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Organs	MUC2+ goblet	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Human_Organs	Macrophage/monocyte 1	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Organs	Macrophage/monocyte 2	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Organs	Mesenchyme subtype 1	fibroblast	rule15:fibroblast
+Developing_Human_Organs	Mesenchyme subtype 2	fibroblast	rule15:fibroblast
+Developing_Human_Organs	Mesenchyme subtype 3	fibroblast	rule15:fibroblast
+Developing_Human_Organs	Mesenchyme subtype 4	fibroblast	rule15:fibroblast
+Developing_Human_Organs	Mesenchyme subtype 5	fibroblast	rule15:fibroblast
+Developing_Human_Organs	Mesothelial cell	other	
+Developing_Human_Organs	PNS glia	neural/glial	rule14:neural/glial
+Developing_Human_Organs	PNS neuron	neural/glial	rule14:neural/glial
+Developing_Human_Organs	Pericyte	muscle	rule13:muscle
+Developing_Human_Organs	Proliferative mesenchyme	fibroblast	rule15:fibroblast
+Developing_Human_Organs	T cell/NK cell 1	NK/ILC	rule04:NK/ILC
+Developing_Human_Organs	T cell/NK cell 2	NK/ILC	rule04:NK/ILC
+Developing_Human_Organs	Undefined	other	
+Developing_Human_Thymus	B_memory	B	rule10:B
+Developing_Human_Thymus	B_naive	B	rule10:B
+Developing_Human_Thymus	B_plasma	B	rule10:B
+Developing_Human_Thymus	B_pro/pre	B	rule10:B
+Developing_Human_Thymus	CD4+CTL	T	rule05:T
+Developing_Human_Thymus	CD4+PD1	T	rule05:T
+Developing_Human_Thymus	CD4+T	T	rule05:T
+Developing_Human_Thymus	CD4+Tmem	T	rule05:T
+Developing_Human_Thymus	CD8+T	T	rule05:T
+Developing_Human_Thymus	CD8+Tmem	T	rule05:T
+Developing_Human_Thymus	CD8αα(I)	T	rule05:T
+Developing_Human_Thymus	CD8αα(II)	T	rule05:T
+Developing_Human_Thymus	DC1	DC	rule06:DC
+Developing_Human_Thymus	DC2	DC	rule06:DC
+Developing_Human_Thymus	DN(P)	other	
+Developing_Human_Thymus	DN(Q)	other	
+Developing_Human_Thymus	DN(early)	other	
+Developing_Human_Thymus	DP(P)	other	
+Developing_Human_Thymus	DP(Q)	other	
+Developing_Human_Thymus	ETP	other	
+Developing_Human_Thymus	Endo	endothelial	ambiguous:any->endothelial
+Developing_Human_Thymus	Epi_GCM2	other	
+Developing_Human_Thymus	Ery	erythroid	rule11:erythroid
+Developing_Human_Thymus	Fb_1	fibroblast	rule15:fibroblast
+Developing_Human_Thymus	Fb_2	fibroblast	rule15:fibroblast
+Developing_Human_Thymus	Fb_cycling	fibroblast	rule15:fibroblast
+Developing_Human_Thymus	ILC3	NK/ILC	rule04:NK/ILC
+Developing_Human_Thymus	Lymph	other	
+Developing_Human_Thymus	Mac	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Thymus	Mast	mast	rule07:mast
+Developing_Human_Thymus	Mgk	other	
+Developing_Human_Thymus	Mono	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Human_Thymus	NK	NK/ILC	rule04:NK/ILC
+Developing_Human_Thymus	NKT	NK/ILC	rule04:NK/ILC
+Developing_Human_Thymus	NMP	other	
+Developing_Human_Thymus	T(agonist)	T	rule05:T
+Developing_Human_Thymus	TEC(myo)	other	
+Developing_Human_Thymus	TEC(neuro)	other	
+Developing_Human_Thymus	Tfh	T	rule00:T
+Developing_Human_Thymus	Th17	T	rule05:T
+Developing_Human_Thymus	Treg	T	rule05:T
+Developing_Human_Thymus	Treg(diff)	T	rule05:T
+Developing_Human_Thymus	VSMC	fibroblast	rule19:fibroblast
+Developing_Human_Thymus	aDC1	DC	rule06:DC
+Developing_Human_Thymus	aDC2	DC	rule06:DC
+Developing_Human_Thymus	aDC3	DC	rule06:DC
+Developing_Human_Thymus	cTEC	other	
+Developing_Human_Thymus	mTEC(I)	other	
+Developing_Human_Thymus	mTEC(II)	other	
+Developing_Human_Thymus	mTEC(III)	other	
+Developing_Human_Thymus	mTEC(IV)	other	
+Developing_Human_Thymus	mcTEC	other	
+Developing_Human_Thymus	pDC	DC	rule06:DC
+Developing_Human_Thymus	αβT(entry)	T	rule05:T
+Developing_Human_Thymus	γδT	T	rule05:T
+Developing_Mouse_Brain	Bad cells: Undefined	other	
+Developing_Mouse_Brain	Blood: Erythrocyte	erythroid	rule11:erythroid
+Developing_Mouse_Brain	Blood: Erythroid progenitor	erythroid	rule11:erythroid
+Developing_Mouse_Brain	Blood: Platelet	other	
+Developing_Mouse_Brain	Blood: Undefined	other	
+Developing_Mouse_Brain	Choroid plexus: Choroid plexus	other	
+Developing_Mouse_Brain	Ectoderm: Adenohypophyseal placode	other	
+Developing_Mouse_Brain	Ectoderm: Dorsal early ectoderm	other	
+Developing_Mouse_Brain	Ectoderm: Early ectoderm	other	
+Developing_Mouse_Brain	Ectoderm: Lateral nasal pit	other	
+Developing_Mouse_Brain	Ectoderm: Lens	other	
+Developing_Mouse_Brain	Ectoderm: Olfactory epithelium	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Ectoderm: Olfactory pit	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Ectoderm: Oral ectoderm	other	
+Developing_Mouse_Brain	Ectoderm: Otic vesicle	other	
+Developing_Mouse_Brain	Ectoderm: Pharyngeal epithelium	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Mouse_Brain	Ectoderm: Surface ectoderm	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Developing_Mouse_Brain	Ectoderm: Undefined	other	
+Developing_Mouse_Brain	Endoderm: Gut	other	
+Developing_Mouse_Brain	Ependymal: Forebrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Ependymal: Mixed region	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Ependymal: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Fibroblast: Arachnoid	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Arachnoid barrier cells	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Chondrocytes	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Dura	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Early fibroblasts	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Intermediate meninges 1	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Intermediate meninges 2	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Perivascular fibroblast-like cells	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Pia 1	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Pia 2	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Pia 3	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Fibroblast: Undefined	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Gastrulation: Anterior primitive streak	other	
+Developing_Mouse_Brain	Gastrulation: Cardiac mesoderm	other	
+Developing_Mouse_Brain	Gastrulation: Definitive endoderm	other	
+Developing_Mouse_Brain	Gastrulation: Endoderm	other	
+Developing_Mouse_Brain	Gastrulation: Epiblast	other	
+Developing_Mouse_Brain	Gastrulation: Extraembryonic ectoderm	other	
+Developing_Mouse_Brain	Gastrulation: Extraembryonic endoderm	other	
+Developing_Mouse_Brain	Gastrulation: Hematoendothelial lineage	endothelial	rule09:endothelial
+Developing_Mouse_Brain	Gastrulation: Mesenchyme	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Gastrulation: Mesoderm	other	
+Developing_Mouse_Brain	Gastrulation: Nascent mesoderm	other	
+Developing_Mouse_Brain	Gastrulation: Node	other	
+Developing_Mouse_Brain	Gastrulation: Osteochondral mesoderm	other	
+Developing_Mouse_Brain	Gastrulation: Parietal endoderm	other	
+Developing_Mouse_Brain	Gastrulation: Primordial germ cells	other	
+Developing_Mouse_Brain	Gastrulation: Undefined	other	
+Developing_Mouse_Brain	Gastrulation: Visceral endoderm	other	
+Developing_Mouse_Brain	Glioblast: Forebrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Forebrain astrocyte	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Hindbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Midbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Mixed region	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Mixed region astrocytes	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: PreOPC	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Spinal cord	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Glioblast: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Immune: Axon tract-associated microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Brain	Immune: Cycling microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Brain	Immune: Cycling perivascular macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Brain	Immune: Early macrophage	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Brain	Immune: Infiltrating immune	other	
+Developing_Mouse_Brain	Immune: Non-cycling microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Brain	Immune: Non-cycling perivascular macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Brain	Immune: Undefined	other	
+Developing_Mouse_Brain	Mesenchyme: Mesenchyme	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Mesenchyme: Undefined	fibroblast	rule15:fibroblast
+Developing_Mouse_Brain	Mesoderm: Cardiac	other	
+Developing_Mouse_Brain	Mesoderm: Paraxial	other	
+Developing_Mouse_Brain	Mesoderm: Pharyngeal	other	
+Developing_Mouse_Brain	Neural crest: Neural crest	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neural tube: Anterior	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neural tube: Caudal	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neural tube: Floor plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neural tube: Neuromesodermal progenitors	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neural tube: Optic cup	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neural tube: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Cajal-Retzius	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Forebrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Forebrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Forebrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Hindbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Hindbrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Hindbrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Hindbrain glycinergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Midbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Midbrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Midbrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Mixed region	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Mixed region glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Motor neuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Neuronal intermediate progenitor	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Sensory neuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Spinal cord glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Thalamus glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuroblast: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Cajal-Retzius	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Cerebellum GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Cerebellum glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Cortical or hippocampal glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Diencephalon glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Dorsal midbrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Epithalamus glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Forebrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Forebrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Hindbrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Hindbrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Hindbrain glycinergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Hindbrain serotoninergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Hypothalamus	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Hypothalamus glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Midbrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Midbrain dopaminergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Midbrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Midbrain-hindbrain GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Mixed region	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Mixed region GABAergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Mixed region and neurotransmitter	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Mixed region glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Motor neuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Pituitary neuroendocrine	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Posterior hindbrain glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Sensory neuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Spinal cord glutamatergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Spinal cord glycinergic	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Neuron: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Olfactory ensheathing cell: Olfactory ensheathing cell	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Oligodendrocyte: Committed oligodendrocyte precursor	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Oligodendrocyte: Oligodendrocyte	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Oligodendrocyte: Oligodendrocyte precursor cell	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Oligodendrocyte: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Pineal gland: Pineal gland	other	
+Developing_Mouse_Brain	Radial glia: Anteromedial cerebral pole	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Bergmann glia	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Cortical hem	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Diencephalic roof plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Diencephalon	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Dorsal diencephalon	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Dorsal forebrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Dorsal hindbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Dorsal hindbrain and spinal cord	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Dorsal midbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Early choroid plexus	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Ependymal-like	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Forebrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Fourth-ventricle roof plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Hindbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Hindbrain floor plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Hindbrain roof plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Hypothalamic floor-plate like	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Hypothalamus	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Late isthmic organizer	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Midbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Midbrain basal plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Midbrain floor plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Midbrain-hindbrain boundary	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Mixed region	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Roof plate	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Spinal cord	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Undefined	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Ventral hindbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Ventral midbrain	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Radial glia: Zona limitans intrathalamica	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Schwann cell: Schwann cell	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Subcommissural organ: Subcommissural organ hypendymal cell	other	
+Developing_Mouse_Brain	Undefined: Sensory neuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Brain	Vascular: Angioblast	endothelial	rule17:endothelial
+Developing_Mouse_Brain	Vascular: Endothelial	endothelial	rule09:endothelial
+Developing_Mouse_Brain	Vascular: Pericyte	muscle	rule13:muscle
+Developing_Mouse_Brain	Vascular: Undefined	endothelial	rule17:endothelial
+Developing_Mouse_Brain	Vascular: Vascular smooth muscle	muscle	rule13:muscle
+Developing_Mouse_Hippocampus	Astro	other	
+Developing_Mouse_Hippocampus	ChorPlex	other	
+Developing_Mouse_Hippocampus	Ependymal	neural/glial	rule14:neural/glial
+Developing_Mouse_Hippocampus	ExciteNeuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Hippocampus	GranuleNB	other	
+Developing_Mouse_Hippocampus	InhibNeuron	neural/glial	rule14:neural/glial
+Developing_Mouse_Hippocampus	Myeloid	monocyte/macrophage	rule08:monocyte/macrophage
+Developing_Mouse_Hippocampus	NIPCs	other	
+Developing_Mouse_Hippocampus	Oligo	neural/glial	rule14:neural/glial
+Developing_Mouse_Hippocampus	RGL	other	
+Developing_Mouse_Hippocampus	Vasc	other	
+Fetal_Human_AdrenalGlands	Capsular cells	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_AdrenalGlands	Chromaffin cells	other	
+Fetal_Human_AdrenalGlands	Endothelium	endothelial	rule17:endothelial
+Fetal_Human_AdrenalGlands	Fibroblast	fibroblast	rule15:fibroblast
+Fetal_Human_AdrenalGlands	Myeloid cells	monocyte/macrophage	rule08:monocyte/macrophage
+Fetal_Human_AdrenalGlands	SCPs	neural/glial	rule14:neural/glial
+Fetal_Human_AdrenalGlands	Steroidogenic cells	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_AdrenalGlands	Sympathoblasts	other	
+Fetal_Human_AdrenalGlands	T cells	T	rule05:T
+Fetal_Human_Pancreas	Acinar cell	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pancreas	Duct	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pancreas	EP1	other	
+Fetal_Human_Pancreas	EP2	other	
+Fetal_Human_Pancreas	EP3	other	
+Fetal_Human_Pancreas	EP4	other	
+Fetal_Human_Pancreas	Endothelium	endothelial	rule17:endothelial
+Fetal_Human_Pancreas	Erythrocyte	erythroid	rule11:erythroid
+Fetal_Human_Pancreas	Immune cell	other	
+Fetal_Human_Pancreas	Mesenchyme	fibroblast	rule15:fibroblast
+Fetal_Human_Pancreas	Neuron	neural/glial	rule14:neural/glial
+Fetal_Human_Pancreas	PP	other	
+Fetal_Human_Pancreas	Tip	endothelial	ambiguous:any->endothelial
+Fetal_Human_Pancreas	Trunk	ambiguous	ambiguous:unresolved(pancreas)
+Fetal_Human_Pancreas	α	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pancreas	α/PP-Pro	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pancreas	β	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pancreas	δ	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pancreas	ε	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pituitary	CC	other	
+Fetal_Human_Pituitary	Corticotrope	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pituitary	EC	endothelial	rule17:endothelial
+Fetal_Human_Pituitary	Gonadotrope	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pituitary	Imm	ambiguous	ambiguous:unresolved(pituitary)
+Fetal_Human_Pituitary	Lactotrope	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pituitary	MC	ambiguous	ambiguous:unresolved(pituitary)
+Fetal_Human_Pituitary	PP	other	
+Fetal_Human_Pituitary	Pre.Gonado	other	
+Fetal_Human_Pituitary	Pro.PIT1	other	
+Fetal_Human_Pituitary	RBC	erythroid	rule11:erythroid
+Fetal_Human_Pituitary	Somatotrope	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Pituitary	Stem	other	
+Fetal_Human_Pituitary	Thyrotrope	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Fetal_Human_Retina	Amacrine_1	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	Amacrine_2	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	Amacrine_3	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	Bipolar_1	other	
+Fetal_Human_Retina	Bipolar_2	other	
+Fetal_Human_Retina	Blood	other	
+Fetal_Human_Retina	Fibroblast	fibroblast	rule15:fibroblast
+Fetal_Human_Retina	Horizontal_1	other	
+Fetal_Human_Retina	Horizontal_2	other	
+Fetal_Human_Retina	Microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Fetal_Human_Retina	Mu_ller	other	
+Fetal_Human_Retina	Photoreceptor_1	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	Photoreceptor_2	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	Photoreceptor_3	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	RGC_1	other	
+Fetal_Human_Retina	RGC_2	other	
+Fetal_Human_Retina	RPC_1	other	
+Fetal_Human_Retina	RPC_2	other	
+Fetal_Human_Retina	RPC_3	other	
+Fetal_Human_Retina	RPC_4	other	
+Fetal_Human_Retina	RPC_5	other	
+Fetal_Human_Retina	RPC_6	other	
+Fetal_Human_Retina	RPE_1	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	RPE_2	neural/glial	rule14:neural/glial
+Fetal_Human_Retina	RPE_3	neural/glial	rule14:neural/glial
+Fetal_Human_Skin	A_fs_KC	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Fetal_Human_Skin	B_fs_Melanocyte	B	rule10:B
+Fetal_Human_Skin	C_fs_Schwann	neural/glial	rule14:neural/glial
+Fetal_Human_Skin	D_fs_FB	fibroblast	rule15:fibroblast
+Fetal_Human_Skin	E_fs_LE	endothelial	rule09:endothelial
+Fetal_Human_Skin	F_fs_VE	endothelial	rule09:endothelial
+Fetal_Human_Skin	G_fs_Mast	mast	rule07:mast
+Fetal_Human_Skin	H_fs_NK	NK/ILC	rule04:NK/ILC
+Fetal_Human_Skin	I_fs_ILC	NK/ILC	rule04:NK/ILC
+Fetal_Human_Skin	J_fs_LC	DC	rule06:DC
+Fetal_Human_Skin	K_fs_DC1	DC	rule06:DC
+Fetal_Human_Skin	L_fs_DC2	DC	rule06:DC
+Fetal_Human_Skin	M_fs_Macro	monocyte/macrophage	rule16:monocyte/macrophage
+Fetal_Human_Skin	N_fs_pericyte	muscle	rule13:muscle
+Healthy_Adult_Heart	AVN_P_cell	other	
+Healthy_Adult_Heart	AVN_bundle_cell	other	
+Healthy_Adult_Heart	Adip1	other	
+Healthy_Adult_Heart	Adip2	other	
+Healthy_Adult_Heart	Adip3	other	
+Healthy_Adult_Heart	Adip4	other	
+Healthy_Adult_Heart	B	other	
+Healthy_Adult_Heart	B_plasma	B	rule10:B
+Healthy_Adult_Heart	CD14+Mo	monocyte/macrophage	rule16:monocyte/macrophage
+Healthy_Adult_Heart	CD16+Mo	monocyte/macrophage	rule16:monocyte/macrophage
+Healthy_Adult_Heart	CD4+T_Tfh	T	rule00:T
+Healthy_Adult_Heart	CD4+T_Th1	T	rule05:T
+Healthy_Adult_Heart	CD4+T_Th17	T	rule05:T
+Healthy_Adult_Heart	CD4+T_Th2	T	rule05:T
+Healthy_Adult_Heart	CD4+T_act	T	rule05:T
+Healthy_Adult_Heart	CD4+T_naive	T	rule05:T
+Healthy_Adult_Heart	CD4+T_reg	T	rule05:T
+Healthy_Adult_Heart	CD8+T_cytox	T	rule05:T
+Healthy_Adult_Heart	CD8+T_em	T	rule05:T
+Healthy_Adult_Heart	CD8+T_te	T	rule05:T
+Healthy_Adult_Heart	CD8+T_trans	T	rule05:T
+Healthy_Adult_Heart	DC	DC	rule06:DC
+Healthy_Adult_Heart	EC10_CMC-like	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC1_cap	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC2_cap	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC3_cap	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC4_immune	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC5_art	endothelial	rule09:endothelial
+Healthy_Adult_Heart	EC6_ven	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC7_endocardial	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC8_ln	endothelial	rule17:endothelial
+Healthy_Adult_Heart	EC9_FB-like	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	FB1	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	FB2	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	FB3	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	FB4_activated	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	FB5	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	FB6	fibroblast	rule15:fibroblast
+Healthy_Adult_Heart	ILC	NK/ILC	rule04:NK/ILC
+Healthy_Adult_Heart	LYVE1+IGF1+MP	other	
+Healthy_Adult_Heart	LYVE1+MP_cycling	other	
+Healthy_Adult_Heart	LYVE1+TIMD4+MP	other	
+Healthy_Adult_Heart	MAIT-like	T	rule05:T
+Healthy_Adult_Heart	Mast	mast	rule07:mast
+Healthy_Adult_Heart	Meso	other	
+Healthy_Adult_Heart	MoMP	other	
+Healthy_Adult_Heart	NC1_glial	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	NC2_glial_NGF+	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	NC3_glial	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	NC4_glial	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	NC5_glial	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	NC6_schwann	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	NK_CD16hi	NK/ILC	rule04:NK/ILC
+Healthy_Adult_Heart	NK_CD56hi	NK/ILC	rule04:NK/ILC
+Healthy_Adult_Heart	Neut	other	
+Healthy_Adult_Heart	PC1_vent	plasma	rule02:plasma
+Healthy_Adult_Heart	PC2_atria	plasma	rule02:plasma
+Healthy_Adult_Heart	PC3_str	plasma	rule02:plasma
+Healthy_Adult_Heart	PC4_CMC-like	plasma	rule02:plasma
+Healthy_Adult_Heart	Purkinje_cell	neural/glial	rule14:neural/glial
+Healthy_Adult_Heart	SAN_P_cell	other	
+Healthy_Adult_Heart	SMC1_basic	muscle	rule13:muscle
+Healthy_Adult_Heart	SMC2_art	endothelial	rule09:endothelial
+Healthy_Adult_Heart	T/NK_cycling	NK/ILC	rule04:NK/ILC
+Healthy_Adult_Heart	aCM1	muscle	rule13:muscle
+Healthy_Adult_Heart	aCM2	muscle	rule13:muscle
+Healthy_Adult_Heart	aCM3	muscle	rule13:muscle
+Healthy_Adult_Heart	aCM4	muscle	rule13:muscle
+Healthy_Adult_Heart	aCM5	muscle	rule13:muscle
+Healthy_Adult_Heart	gdT	T	rule05:T
+Healthy_Adult_Heart	vCM1	muscle	rule13:muscle
+Healthy_Adult_Heart	vCM2	muscle	rule13:muscle
+Healthy_Adult_Heart	vCM3_stressed	other	
+Healthy_Adult_Heart	vCM4	muscle	rule13:muscle
+Healthy_Adult_Heart	vCM5	muscle	rule13:muscle
+Healthy_COVID19_PBMC	ASDC	other	
+Healthy_COVID19_PBMC	B_exhausted	B	rule10:B
+Healthy_COVID19_PBMC	B_immature	B	rule10:B
+Healthy_COVID19_PBMC	B_malignant	B	rule10:B
+Healthy_COVID19_PBMC	B_naive	B	rule10:B
+Healthy_COVID19_PBMC	B_non-switched_memory	B	rule10:B
+Healthy_COVID19_PBMC	B_switched_memory	B	rule10:B
+Healthy_COVID19_PBMC	C1_CD16_mono	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_COVID19_PBMC	CD14_mono	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_COVID19_PBMC	CD16_mono	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_COVID19_PBMC	CD4.CM	T	rule05:T
+Healthy_COVID19_PBMC	CD4.EM	T	rule05:T
+Healthy_COVID19_PBMC	CD4.IL22	T	rule05:T
+Healthy_COVID19_PBMC	CD4.Naive	T	rule05:T
+Healthy_COVID19_PBMC	CD4.Prolif	T	rule05:T
+Healthy_COVID19_PBMC	CD4.Tfh	T	rule00:T
+Healthy_COVID19_PBMC	CD4.Th1	T	rule05:T
+Healthy_COVID19_PBMC	CD4.Th17	T	rule05:T
+Healthy_COVID19_PBMC	CD4.Th2	T	rule05:T
+Healthy_COVID19_PBMC	CD8.EM	T	rule05:T
+Healthy_COVID19_PBMC	CD8.Naive	T	rule05:T
+Healthy_COVID19_PBMC	CD8.Prolif	T	rule05:T
+Healthy_COVID19_PBMC	CD8.TE	T	rule05:T
+Healthy_COVID19_PBMC	CD83_CD14_mono	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_COVID19_PBMC	DC1	DC	rule06:DC
+Healthy_COVID19_PBMC	DC2	DC	rule06:DC
+Healthy_COVID19_PBMC	DC3	DC	rule06:DC
+Healthy_COVID19_PBMC	DC_prolif	DC	rule06:DC
+Healthy_COVID19_PBMC	HSC_CD38neg	progenitor/stem	rule12:progenitor/stem
+Healthy_COVID19_PBMC	HSC_CD38pos	progenitor/stem	rule12:progenitor/stem
+Healthy_COVID19_PBMC	HSC_MK	progenitor/stem	rule12:progenitor/stem
+Healthy_COVID19_PBMC	HSC_erythroid	erythroid	rule11:erythroid
+Healthy_COVID19_PBMC	HSC_myeloid	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_COVID19_PBMC	HSC_prolif	progenitor/stem	rule12:progenitor/stem
+Healthy_COVID19_PBMC	ILC1_3	NK/ILC	rule04:NK/ILC
+Healthy_COVID19_PBMC	ILC2	NK/ILC	rule04:NK/ILC
+Healthy_COVID19_PBMC	MAIT	T	rule05:T
+Healthy_COVID19_PBMC	Mono_prolif	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_COVID19_PBMC	NKT	NK/ILC	rule04:NK/ILC
+Healthy_COVID19_PBMC	NK_16hi	NK/ILC	rule04:NK/ILC
+Healthy_COVID19_PBMC	NK_56hi	NK/ILC	rule04:NK/ILC
+Healthy_COVID19_PBMC	NK_prolif	NK/ILC	rule04:NK/ILC
+Healthy_COVID19_PBMC	Plasma_cell_IgA	other	
+Healthy_COVID19_PBMC	Plasma_cell_IgG	other	
+Healthy_COVID19_PBMC	Plasma_cell_IgM	other	
+Healthy_COVID19_PBMC	Plasmablast	plasma	rule02:plasma
+Healthy_COVID19_PBMC	Platelets	other	
+Healthy_COVID19_PBMC	RBC	erythroid	rule11:erythroid
+Healthy_COVID19_PBMC	Treg	T	rule05:T
+Healthy_COVID19_PBMC	gdT	T	rule05:T
+Healthy_COVID19_PBMC	pDC	DC	rule06:DC
+Healthy_Human_Liver	B cells	B	rule03:B
+Healthy_Human_Liver	Basophils	monocyte/macrophage	rule16:monocyte/macrophage
+Healthy_Human_Liver	Cholangiocytes	other	
+Healthy_Human_Liver	Circulating NK/NKT	NK/ILC	rule04:NK/ILC
+Healthy_Human_Liver	Endothelial cells	endothelial	rule09:endothelial
+Healthy_Human_Liver	Fibroblasts	fibroblast	rule15:fibroblast
+Healthy_Human_Liver	Hepatocytes	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Healthy_Human_Liver	Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_Human_Liver	Mig.cDCs	DC	rule06:DC
+Healthy_Human_Liver	Mono+mono derived cells	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_Human_Liver	Neutrophils	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_Human_Liver	Plasma cells	plasma	rule02:plasma
+Healthy_Human_Liver	Resident NK	NK/ILC	rule04:NK/ILC
+Healthy_Human_Liver	T cells	T	rule05:T
+Healthy_Human_Liver	cDC1s	DC	rule06:DC
+Healthy_Human_Liver	cDC2s	DC	rule06:DC
+Healthy_Human_Liver	pDCs	DC	rule06:DC
+Healthy_Mouse_Liver	B cells	B	rule03:B
+Healthy_Mouse_Liver	Basophils	monocyte/macrophage	rule16:monocyte/macrophage
+Healthy_Mouse_Liver	Cholangiocytes	other	
+Healthy_Mouse_Liver	Endothelial cells	endothelial	rule09:endothelial
+Healthy_Mouse_Liver	Fibroblasts	fibroblast	rule15:fibroblast
+Healthy_Mouse_Liver	Hepatocytes	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Healthy_Mouse_Liver	HsPCs	progenitor/stem	rule12:progenitor/stem
+Healthy_Mouse_Liver	ILC1s	NK/ILC	rule04:NK/ILC
+Healthy_Mouse_Liver	Kupffer cells	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_Mouse_Liver	Mig. cDCs	DC	rule06:DC
+Healthy_Mouse_Liver	Monocytes & Monocyte-derived cells	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_Mouse_Liver	NK cells	NK/ILC	rule04:NK/ILC
+Healthy_Mouse_Liver	Neutrophils	monocyte/macrophage	rule08:monocyte/macrophage
+Healthy_Mouse_Liver	T cells	T	rule05:T
+Healthy_Mouse_Liver	cDC1s	DC	rule06:DC
+Healthy_Mouse_Liver	cDC2s	DC	rule06:DC
+Healthy_Mouse_Liver	pDCs	DC	rule06:DC
+Human_AdultAged_Hippocampus	Astrocytes	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	CA1_neurons	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	CA2-4_neurons	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	CA_neurons	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	Cajal-Retzius	other	
+Human_AdultAged_Hippocampus	ChoroidPlexus	other	
+Human_AdultAged_Hippocampus	Endothelial	endothelial	rule09:endothelial
+Human_AdultAged_Hippocampus	Ependymal	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	GABA_neurons	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	Microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Human_AdultAged_Hippocampus	OPCs	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	Subcul_EntorCtx_neurons	neural/glial	rule14:neural/glial
+Human_AdultAged_Hippocampus	imGC	other	
+Human_AdultAged_Hippocampus	mGC	neural/glial	ambiguous:brain
+Human_AdultAged_Hippocampus	mOli	other	
+Human_Colorectal_Cancer	CD19+CD20+ B	other	
+Human_Colorectal_Cancer	CD4+ T cells	T	rule05:T
+Human_Colorectal_Cancer	CD8+ T cells	T	rule05:T
+Human_Colorectal_Cancer	CMS1	other	
+Human_Colorectal_Cancer	CMS2	other	
+Human_Colorectal_Cancer	CMS3	other	
+Human_Colorectal_Cancer	CMS4	other	
+Human_Colorectal_Cancer	Enteric glial cells	neural/glial	rule14:neural/glial
+Human_Colorectal_Cancer	Goblet cells	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Colorectal_Cancer	IgA+ Plasma	other	
+Human_Colorectal_Cancer	IgG+ Plasma	other	
+Human_Colorectal_Cancer	Intermediate	other	
+Human_Colorectal_Cancer	Lymphatic ECs	endothelial	rule09:endothelial
+Human_Colorectal_Cancer	Mast cells	mast	rule07:mast
+Human_Colorectal_Cancer	Mature Enterocytes type 1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Colorectal_Cancer	Mature Enterocytes type 2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Colorectal_Cancer	Myofibroblasts	fibroblast	rule19:fibroblast
+Human_Colorectal_Cancer	NK cells	NK/ILC	rule04:NK/ILC
+Human_Colorectal_Cancer	Pericytes	fibroblast	rule19:fibroblast
+Human_Colorectal_Cancer	Pro-inflammatory	other	
+Human_Colorectal_Cancer	Proliferating	other	
+Human_Colorectal_Cancer	Proliferative ECs	other	
+Human_Colorectal_Cancer	Regulatory T cells	T	rule05:T
+Human_Colorectal_Cancer	SPP1+	other	
+Human_Colorectal_Cancer	Smooth muscle cells	muscle	rule13:muscle
+Human_Colorectal_Cancer	Stalk-like ECs	other	
+Human_Colorectal_Cancer	Stem-like/TA	other	
+Human_Colorectal_Cancer	Stromal 1	fibroblast	rule19:fibroblast
+Human_Colorectal_Cancer	Stromal 2	fibroblast	rule19:fibroblast
+Human_Colorectal_Cancer	Stromal 3	fibroblast	rule19:fibroblast
+Human_Colorectal_Cancer	T follicular helper cells	T	rule05:T
+Human_Colorectal_Cancer	T helper 17 cells	T	rule05:T
+Human_Colorectal_Cancer	Tip-like ECs	other	
+Human_Colorectal_Cancer	Unknown	unknown	NON_CALLS
+Human_Colorectal_Cancer	cDC	DC	rule06:DC
+Human_Colorectal_Cancer	gamma delta T cells	T	rule05:T
+Human_Developmental_Retina	AC	other	
+Human_Developmental_Retina	Bipolars	other	
+Human_Developmental_Retina	Early Glia	neural/glial	rule14:neural/glial
+Human_Developmental_Retina	Glia	neural/glial	rule14:neural/glial
+Human_Developmental_Retina	HC	other	
+Human_Developmental_Retina	Photo/Progen	neural/glial	rule14:neural/glial
+Human_Developmental_Retina	Photoreceptors	neural/glial	rule14:neural/glial
+Human_Developmental_Retina	Progenitors	progenitor/stem	ambiguous:any->progenitor/stem
+Human_Developmental_Retina	RGC	other	
+Human_Developmental_Retina	T1	T	rule05:T
+Human_Developmental_Retina	T1/RGC	T	rule05:T
+Human_Developmental_Retina	T2	T	rule05:T
+Human_Developmental_Retina	T2/T3	T	rule05:T
+Human_Developmental_Retina	T3	T	rule05:T
+Human_Developmental_Retina	imGlia	neural/glial	rule14:neural/glial
+Human_Developmental_Retina	microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	CMP	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	DC2_CYCLING	DC	rule06:DC
+Human_Embryonic_YolkSac	DEF_HSPC_1	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	DEF_HSPC_2	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	EARLY_ERYTHROID	erythroid	rule11:erythroid
+Human_Embryonic_YolkSac	ELP	other	
+Human_Embryonic_YolkSac	ENDODERM	other	
+Human_Embryonic_YolkSac	ENDOTHELIUM_AEC	endothelial	rule17:endothelial
+Human_Embryonic_YolkSac	ENDOTHELIUM_PROLIF_AEC	endothelial	rule17:endothelial
+Human_Embryonic_YolkSac	ENDOTHELIUM_PROLIF_SINUSOIDAL_EC	endothelial	rule17:endothelial
+Human_Embryonic_YolkSac	ENDOTHELIUM_SINUSOIDAL	endothelial	rule17:endothelial
+Human_Embryonic_YolkSac	ENDOTHELIUM_VWF	endothelial	rule17:endothelial
+Human_Embryonic_YolkSac	EOSINOPHIL_BASOPHIL	monocyte/macrophage	rule16:monocyte/macrophage
+Human_Embryonic_YolkSac	EO_BASO_MAST_PRECURSOR	mast	rule07:mast
+Human_Embryonic_YolkSac	ERYTHROID	erythroid	rule11:erythroid
+Human_Embryonic_YolkSac	FIBROBLAST	fibroblast	rule15:fibroblast
+Human_Embryonic_YolkSac	HE	other	
+Human_Embryonic_YolkSac	HSPC_1	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	HSPC_2	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	ILC_PRECURSOR	NK/ILC	rule04:NK/ILC
+Human_Embryonic_YolkSac	IMMATURE_ENDOTHELIUM	endothelial	rule17:endothelial
+Human_Embryonic_YolkSac	LMPP	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	LYMPHOID B LIN	other	
+Human_Embryonic_YolkSac	MAC DC2	DC	rule06:DC
+Human_Embryonic_YolkSac	MACROPHAGE_IRON_RECYCLING	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MACROPHAGE_KUPFFER_LIKE	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MACROPHAGE_LYVE1_HIGH	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MACROPHAGE_MICROGLIA	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MACROPHAGE_PRE_MAC	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MACROPHAGE_PROLIFERATING	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MAST_CELL	mast	rule07:mast
+Human_Embryonic_YolkSac	MEMP	erythroid	rule11:erythroid
+Human_Embryonic_YolkSac	MESOTHELIUM	other	
+Human_Embryonic_YolkSac	MID_ERYTHROID	erythroid	rule11:erythroid
+Human_Embryonic_YolkSac	MK	other	
+Human_Embryonic_YolkSac	MONO MAC DC2	DC	rule06:DC
+Human_Embryonic_YolkSac	MONO MAC PRE DC2	DC	rule06:DC
+Human_Embryonic_YolkSac	MONOCYTE_0	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MONOCYTE_1	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MONOCYTE_MACROPHAGE	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	MOP	other	
+Human_Embryonic_YolkSac	NEUTROPHIL_PRECURSOR	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	NK	NK/ILC	rule04:NK/ILC
+Human_Embryonic_YolkSac	PDC PRECURSOR	DC	rule06:DC
+Human_Embryonic_YolkSac	PRE DC2	DC	rule06:DC
+Human_Embryonic_YolkSac	PRIM_HSPC_1	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	PRIM_HSPC_2	progenitor/stem	rule12:progenitor/stem
+Human_Embryonic_YolkSac	PROMONOCYTE	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Embryonic_YolkSac	SMOOTH_MUSCLE	other	
+Human_Endometrium_Atlas	Arterial	other	
+Human_Endometrium_Atlas	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Endometrium_Atlas	Cycling	ambiguous	ambiguous:unresolved(endometrium)
+Human_Endometrium_Atlas	Fibroblast_basalis	fibroblast	rule15:fibroblast
+Human_Endometrium_Atlas	Glandular	other	
+Human_Endometrium_Atlas	Glandular_secretory	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Endometrium_Atlas	Glandular_secretory_FGF7	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Endometrium_Atlas	HOXA13	other	
+Human_Endometrium_Atlas	Immune_Lymphoid	other	
+Human_Endometrium_Atlas	Immune_Myeloid	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Endometrium_Atlas	KRT5	other	
+Human_Endometrium_Atlas	Luminal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Endometrium_Atlas	Lymphatic	endothelial	rule09:endothelial
+Human_Endometrium_Atlas	MUC5B	other	
+Human_Endometrium_Atlas	SOX9_basalis	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Endometrium_Atlas	SOX9_functionalis_I	other	
+Human_Endometrium_Atlas	SOX9_functionalis_II	other	
+Human_Endometrium_Atlas	SOX9_luminal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Endometrium_Atlas	Venous	other	
+Human_Endometrium_Atlas	dHormones	other	
+Human_Endometrium_Atlas	dStromal_early	fibroblast	rule19:fibroblast
+Human_Endometrium_Atlas	dStromal_late	fibroblast	rule19:fibroblast
+Human_Endometrium_Atlas	dStromal_mid	fibroblast	rule19:fibroblast
+Human_Endometrium_Atlas	eHormones	other	
+Human_Endometrium_Atlas	ePV_1a	other	
+Human_Endometrium_Atlas	ePV_1b	other	
+Human_Endometrium_Atlas	ePV_2	other	
+Human_Endometrium_Atlas	eStromal	fibroblast	rule19:fibroblast
+Human_Endometrium_Atlas	eStromal_MMPs	fibroblast	rule19:fibroblast
+Human_Endometrium_Atlas	eStromal_cycling	fibroblast	rule19:fibroblast
+Human_Endometrium_Atlas	mPV	other	
+Human_Endometrium_Atlas	preCiliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Endometrium_Atlas	preGlandular	other	
+Human_Endometrium_Atlas	preLuminal	other	
+Human_Endometrium_Atlas	sHormones	other	
+Human_Endometrium_Atlas	uSMCs	other	
+Human_IPF_Lung	ATI	other	
+Human_IPF_Lung	ATII	other	
+Human_IPF_Lung	Aberrant_Basaloid	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_IPF_Lung	B	other	
+Human_IPF_Lung	B_Plasma	B	rule10:B
+Human_IPF_Lung	Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_IPF_Lung	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_IPF_Lung	Club	other	
+Human_IPF_Lung	DC_Langerhans	DC	rule06:DC
+Human_IPF_Lung	DC_Mature	DC	rule06:DC
+Human_IPF_Lung	Fibroblast	fibroblast	rule15:fibroblast
+Human_IPF_Lung	Goblet	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_IPF_Lung	ILC_A	NK/ILC	rule04:NK/ILC
+Human_IPF_Lung	ILC_B	NK/ILC	rule04:NK/ILC
+Human_IPF_Lung	Ionocyte	other	
+Human_IPF_Lung	Lymphatic	endothelial	rule09:endothelial
+Human_IPF_Lung	Macrophage	monocyte/macrophage	rule08:monocyte/macrophage
+Human_IPF_Lung	Macrophage_Alveolar	monocyte/macrophage	rule08:monocyte/macrophage
+Human_IPF_Lung	Mast	mast	rule07:mast
+Human_IPF_Lung	Mesothelial	other	
+Human_IPF_Lung	Myofibroblast	fibroblast	rule19:fibroblast
+Human_IPF_Lung	NK	NK/ILC	rule04:NK/ILC
+Human_IPF_Lung	PNEC	other	
+Human_IPF_Lung	Pericyte	muscle	rule13:muscle
+Human_IPF_Lung	SMC	muscle	rule13:muscle
+Human_IPF_Lung	T_CD4	T	rule05:T
+Human_IPF_Lung	T_Cytotoxic	T	rule05:T
+Human_IPF_Lung	T_Regulatory	T	rule05:T
+Human_IPF_Lung	VE_Arterial	endothelial	rule09:endothelial
+Human_IPF_Lung	VE_Capillary_A	endothelial	rule09:endothelial
+Human_IPF_Lung	VE_Capillary_B	endothelial	rule09:endothelial
+Human_IPF_Lung	VE_Peribronchial	endothelial	rule09:endothelial
+Human_IPF_Lung	VE_Venous	endothelial	rule09:endothelial
+Human_IPF_Lung	cDC1	DC	rule06:DC
+Human_IPF_Lung	cDC2	DC	rule06:DC
+Human_IPF_Lung	cMonocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Human_IPF_Lung	ncMonocyte	monocyte/macrophage	rule08:monocyte/macrophage
+Human_IPF_Lung	pDC	DC	rule06:DC
+Human_Longitudinal_Hippocampus	Astro1	other	
+Human_Longitudinal_Hippocampus	Astro2	other	
+Human_Longitudinal_Hippocampus	Astro3	other	
+Human_Longitudinal_Hippocampus	Den.Gyr1	other	
+Human_Longitudinal_Hippocampus	Den.Gyr2	other	
+Human_Longitudinal_Hippocampus	Den.Gyr3	other	
+Human_Longitudinal_Hippocampus	Endo	endothelial	ambiguous:any->endothelial
+Human_Longitudinal_Hippocampus	In1	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	In2	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	In3	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Micro1	other	
+Human_Longitudinal_Hippocampus	Micro2	other	
+Human_Longitudinal_Hippocampus	Micro3	other	
+Human_Longitudinal_Hippocampus	OPC1	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	OPC2	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	OPC3	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	OPC4	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Olig1	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Olig2	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Olig3	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Olig4	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Olig5	neural/glial	rule14:neural/glial
+Human_Longitudinal_Hippocampus	Pyr1	other	
+Human_Longitudinal_Hippocampus	Pyr2	other	
+Human_Lung_Atlas	AT0	other	
+Human_Lung_Atlas	AT1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	AT2 proliferating	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	Adventitial fibroblasts	fibroblast	rule15:fibroblast
+Human_Lung_Atlas	Alveolar Mph CCL3+	other	
+Human_Lung_Atlas	Alveolar Mph MT-positive	other	
+Human_Lung_Atlas	Alveolar Mph proliferating	other	
+Human_Lung_Atlas	Alveolar fibroblasts	fibroblast	rule15:fibroblast
+Human_Lung_Atlas	Alveolar macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Lung_Atlas	B cells	B	rule03:B
+Human_Lung_Atlas	Basal resting	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Lung_Atlas	CD4 T cells	T	rule05:T
+Human_Lung_Atlas	CD8 T cells	T	rule05:T
+Human_Lung_Atlas	Classical monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Lung_Atlas	Club (nasal)	other	
+Human_Lung_Atlas	Club (non-nasal)	other	
+Human_Lung_Atlas	DC1	DC	rule06:DC
+Human_Lung_Atlas	DC2	DC	rule06:DC
+Human_Lung_Atlas	Deuterosomal	other	
+Human_Lung_Atlas	EC aerocyte capillary	endothelial	rule09:endothelial
+Human_Lung_Atlas	EC arterial	endothelial	rule17:endothelial
+Human_Lung_Atlas	EC general capillary	endothelial	rule09:endothelial
+Human_Lung_Atlas	EC venous pulmonary	endothelial	rule17:endothelial
+Human_Lung_Atlas	EC venous systemic	endothelial	rule17:endothelial
+Human_Lung_Atlas	Goblet (bronchial)	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	Goblet (nasal)	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	Goblet (subsegmental)	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	Hematopoietic stem cells	progenitor/stem	rule12:progenitor/stem
+Human_Lung_Atlas	Hillock-like	other	
+Human_Lung_Atlas	Interstitial Mph perivascular	other	
+Human_Lung_Atlas	Ionocyte	other	
+Human_Lung_Atlas	Lymphatic EC differentiating	endothelial	rule09:endothelial
+Human_Lung_Atlas	Lymphatic EC mature	endothelial	rule09:endothelial
+Human_Lung_Atlas	Lymphatic EC proliferating	endothelial	rule09:endothelial
+Human_Lung_Atlas	Mast cells	mast	rule07:mast
+Human_Lung_Atlas	Mesothelium	other	
+Human_Lung_Atlas	Migratory DCs	DC	rule06:DC
+Human_Lung_Atlas	Monocyte-derived Mph	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Lung_Atlas	Multiciliated (nasal)	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	Multiciliated (non-nasal)	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_Lung_Atlas	Myofibroblasts	fibroblast	rule19:fibroblast
+Human_Lung_Atlas	NK cells	NK/ILC	rule04:NK/ILC
+Human_Lung_Atlas	Neuroendocrine	neural/glial	rule14:neural/glial
+Human_Lung_Atlas	Non-classical monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Lung_Atlas	Peribronchial fibroblasts	fibroblast	rule15:fibroblast
+Human_Lung_Atlas	Pericytes	fibroblast	rule19:fibroblast
+Human_Lung_Atlas	Plasma cells	plasma	rule02:plasma
+Human_Lung_Atlas	Plasmacytoid DCs	DC	rule06:DC
+Human_Lung_Atlas	SM activated stress response	other	
+Human_Lung_Atlas	SMG duct	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Lung_Atlas	SMG mucous	other	
+Human_Lung_Atlas	SMG serous (bronchial)	other	
+Human_Lung_Atlas	SMG serous (nasal)	other	
+Human_Lung_Atlas	Smooth muscle	muscle	rule13:muscle
+Human_Lung_Atlas	Smooth muscle FAM83D+	muscle	rule13:muscle
+Human_Lung_Atlas	Subpleural fibroblasts	fibroblast	rule15:fibroblast
+Human_Lung_Atlas	Suprabasal	other	
+Human_Lung_Atlas	T cells proliferating	T	rule05:T
+Human_Lung_Atlas	Tuft	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Lung_Atlas	pre-TB secretory	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	AT1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	B Cells	B	rule03:B
+Human_PF_Lung	Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_PF_Lung	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	Differentiating Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	Endothelial Cells	endothelial	rule09:endothelial
+Human_PF_Lung	Fibroblasts	fibroblast	rule15:fibroblast
+Human_PF_Lung	HAS1 High Fibroblasts	fibroblast	rule15:fibroblast
+Human_PF_Lung	KRT5-/KRT17+	other	
+Human_PF_Lung	Lymphatic Endothelial Cells	endothelial	rule09:endothelial
+Human_PF_Lung	MUC5AC+ High	other	
+Human_PF_Lung	MUC5B+	other	
+Human_PF_Lung	Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Human_PF_Lung	Mast Cells	mast	rule07:mast
+Human_PF_Lung	Mesothelial Cells	other	
+Human_PF_Lung	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Human_PF_Lung	Myofibroblasts	fibroblast	rule19:fibroblast
+Human_PF_Lung	NK Cells	NK/ILC	rule04:NK/ILC
+Human_PF_Lung	PLIN2+ Fibroblasts	fibroblast	rule15:fibroblast
+Human_PF_Lung	Plasma Cells	plasma	rule02:plasma
+Human_PF_Lung	Proliferating Epithelial Cells	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	Proliferating Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Human_PF_Lung	Proliferating T Cells	T	rule05:T
+Human_PF_Lung	SCGB3A2+	other	
+Human_PF_Lung	SCGB3A2+ SCGB1A1+	other	
+Human_PF_Lung	Smooth Muscle Cells	muscle	rule13:muscle
+Human_PF_Lung	T Cells	T	rule05:T
+Human_PF_Lung	Transitional AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Human_PF_Lung	cDCs	DC	rule06:DC
+Human_PF_Lung	pDCs	DC	rule06:DC
+Human_Placenta_Decidua	DC1	DC	rule06:DC
+Human_Placenta_Decidua	DC2	DC	rule06:DC
+Human_Placenta_Decidua	EVT	other	
+Human_Placenta_Decidua	Endo (f)	other	
+Human_Placenta_Decidua	Endo (m)	other	
+Human_Placenta_Decidua	Endo L	other	
+Human_Placenta_Decidua	Epi1	other	
+Human_Placenta_Decidua	Epi2	other	
+Human_Placenta_Decidua	Granulocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Human_Placenta_Decidua	HB	other	
+Human_Placenta_Decidua	ILC3	NK/ILC	rule04:NK/ILC
+Human_Placenta_Decidua	MO	monocyte/macrophage	rule16:monocyte/macrophage
+Human_Placenta_Decidua	NK CD16+	NK/ILC	rule04:NK/ILC
+Human_Placenta_Decidua	NK CD16-	NK/ILC	rule04:NK/ILC
+Human_Placenta_Decidua	Plasma	other	
+Human_Placenta_Decidua	SCT	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Placenta_Decidua	Tcells	T	rule05:T
+Human_Placenta_Decidua	VCT	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Human_Placenta_Decidua	dM1	other	
+Human_Placenta_Decidua	dM2	other	
+Human_Placenta_Decidua	dM3	other	
+Human_Placenta_Decidua	dNK p	other	
+Human_Placenta_Decidua	dNK1	other	
+Human_Placenta_Decidua	dNK2	other	
+Human_Placenta_Decidua	dNK3	other	
+Human_Placenta_Decidua	dP1	other	
+Human_Placenta_Decidua	dP2	other	
+Human_Placenta_Decidua	dS1	other	
+Human_Placenta_Decidua	dS2	other	
+Human_Placenta_Decidua	dS3	other	
+Human_Placenta_Decidua	fFB1	other	
+Human_Placenta_Decidua	fFB2	other	
+Immune_All_High	B cells	B	rule03:B
+Immune_All_High	B-cell lineage	B	rule03:B
+Immune_All_High	Cycling cells	other	
+Immune_All_High	DC	DC	rule06:DC
+Immune_All_High	DC precursor	DC	rule06:DC
+Immune_All_High	Double-negative thymocytes	T	rule05:T
+Immune_All_High	Double-positive thymocytes	T	rule05:T
+Immune_All_High	ETP	other	
+Immune_All_High	Early MK	other	
+Immune_All_High	Endothelial cells	endothelial	rule09:endothelial
+Immune_All_High	Epithelial cells	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Immune_All_High	Erythrocytes	erythroid	rule11:erythroid
+Immune_All_High	Erythroid	erythroid	rule11:erythroid
+Immune_All_High	Fibroblasts	fibroblast	rule15:fibroblast
+Immune_All_High	Granulocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	HSC/MPP	progenitor/stem	rule12:progenitor/stem
+Immune_All_High	ILC	NK/ILC	rule04:NK/ILC
+Immune_All_High	ILC precursor	NK/ILC	rule04:NK/ILC
+Immune_All_High	MNP	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	Mast cells	mast	rule07:mast
+Immune_All_High	Megakaryocyte precursor	erythroid	rule11:erythroid
+Immune_All_High	Megakaryocytes/platelets	erythroid	rule11:erythroid
+Immune_All_High	Mono-mac	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	Monocyte precursor	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	Myelocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	Plasma cells	plasma	rule02:plasma
+Immune_All_High	Promyelocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_High	T cells	T	rule05:T
+Immune_All_High	pDC	DC	rule06:DC
+Immune_All_High	pDC precursor	DC	rule06:DC
+Immune_All_Low	Age-associated B cells	B	rule03:B
+Immune_All_Low	Alveolar macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	B cells	B	rule03:B
+Immune_All_Low	CD16+ NK cells	NK/ILC	rule04:NK/ILC
+Immune_All_Low	CD16- NK cells	NK/ILC	rule04:NK/ILC
+Immune_All_Low	CD8a/a	other	
+Immune_All_Low	CD8a/b(entry)	other	
+Immune_All_Low	CMP	progenitor/stem	rule12:progenitor/stem
+Immune_All_Low	CRTAM+ gamma-delta T cells	T	rule05:T
+Immune_All_Low	Classical monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Cycling B cells	B	rule03:B
+Immune_All_Low	Cycling DCs	DC	rule06:DC
+Immune_All_Low	Cycling NK cells	NK/ILC	rule04:NK/ILC
+Immune_All_Low	Cycling T cells	T	rule05:T
+Immune_All_Low	Cycling gamma-delta T cells	T	rule05:T
+Immune_All_Low	Cycling monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	DC	DC	rule06:DC
+Immune_All_Low	DC precursor	DC	rule06:DC
+Immune_All_Low	DC1	DC	rule06:DC
+Immune_All_Low	DC2	DC	rule06:DC
+Immune_All_Low	DC3	DC	rule06:DC
+Immune_All_Low	Double-negative thymocytes	T	rule05:T
+Immune_All_Low	Double-positive thymocytes	T	rule05:T
+Immune_All_Low	ELP	other	
+Immune_All_Low	ETP	other	
+Immune_All_Low	Early MK	other	
+Immune_All_Low	Early erythroid	erythroid	rule11:erythroid
+Immune_All_Low	Early lymphoid/T lymphoid	T	rule05:T
+Immune_All_Low	Endothelial cells	endothelial	rule09:endothelial
+Immune_All_Low	Epithelial cells	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Immune_All_Low	Erythrocytes	erythroid	rule11:erythroid
+Immune_All_Low	Erythrophagocytic macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Fibroblasts	fibroblast	rule15:fibroblast
+Immune_All_Low	Follicular B cells	B	rule03:B
+Immune_All_Low	Follicular helper T cells	T	rule05:T
+Immune_All_Low	GMP	progenitor/stem	rule12:progenitor/stem
+Immune_All_Low	Germinal center B cells	B	rule03:B
+Immune_All_Low	Granulocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	HSC/MPP	progenitor/stem	rule12:progenitor/stem
+Immune_All_Low	Hofbauer cells	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	ILC	NK/ILC	rule04:NK/ILC
+Immune_All_Low	ILC precursor	NK/ILC	rule04:NK/ILC
+Immune_All_Low	ILC1	NK/ILC	rule04:NK/ILC
+Immune_All_Low	ILC2	NK/ILC	rule04:NK/ILC
+Immune_All_Low	ILC3	NK/ILC	rule04:NK/ILC
+Immune_All_Low	Intermediate macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Intestinal macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Kidney-resident macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Kupffer cells	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Large pre-B cells	B	rule03:B
+Immune_All_Low	Late erythroid	erythroid	rule11:erythroid
+Immune_All_Low	MAIT cells	T	rule05:T
+Immune_All_Low	MEMP	erythroid	rule11:erythroid
+Immune_All_Low	MNP	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Mast cells	mast	rule07:mast
+Immune_All_Low	Megakaryocyte precursor	erythroid	rule11:erythroid
+Immune_All_Low	Megakaryocyte-erythroid-mast cell progenitor	mast	rule07:mast
+Immune_All_Low	Megakaryocytes/platelets	erythroid	rule11:erythroid
+Immune_All_Low	Memory B cells	B	rule03:B
+Immune_All_Low	Memory CD4+ cytotoxic T cells	T	rule05:T
+Immune_All_Low	Mid erythroid	erythroid	rule11:erythroid
+Immune_All_Low	Migratory DCs	DC	rule06:DC
+Immune_All_Low	Mono-mac	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Monocyte precursor	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Myelocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	NK cells	NK/ILC	rule04:NK/ILC
+Immune_All_Low	NKT cells	NK/ILC	rule04:NK/ILC
+Immune_All_Low	Naive B cells	B	rule03:B
+Immune_All_Low	Neutrophil-myeloid progenitor	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Neutrophils	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Non-classical monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Plasma cells	plasma	rule02:plasma
+Immune_All_Low	Plasmablasts	plasma	rule02:plasma
+Immune_All_Low	Pre-pro-B cells	B	rule03:B
+Immune_All_Low	Pro-B cells	B	rule03:B
+Immune_All_Low	Proliferative germinal center B cells	B	rule03:B
+Immune_All_Low	Promyelocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Immune_All_Low	Regulatory T cells	T	rule05:T
+Immune_All_Low	Small pre-B cells	B	rule03:B
+Immune_All_Low	T(agonist)	T	rule05:T
+Immune_All_Low	Tcm/Naive cytotoxic T cells	T	rule05:T
+Immune_All_Low	Tcm/Naive helper T cells	T	rule05:T
+Immune_All_Low	Tem/Effector helper T cells	T	rule05:T
+Immune_All_Low	Tem/Effector helper T cells PD1+	T	rule05:T
+Immune_All_Low	Tem/Temra cytotoxic T cells	T	rule05:T
+Immune_All_Low	Tem/Trm cytotoxic T cells	T	rule05:T
+Immune_All_Low	Transitional B cells	B	rule03:B
+Immune_All_Low	Transitional DC	DC	rule06:DC
+Immune_All_Low	Transitional NK	NK/ILC	rule04:NK/ILC
+Immune_All_Low	Treg(diff)	T	rule05:T
+Immune_All_Low	Trm cytotoxic T cells	T	rule05:T
+Immune_All_Low	Type 1 helper T cells	T	rule05:T
+Immune_All_Low	Type 17 helper T cells	T	rule05:T
+Immune_All_Low	gamma-delta T cells	T	rule05:T
+Immune_All_Low	pDC	DC	rule06:DC
+Immune_All_Low	pDC precursor	DC	rule06:DC
+Lethal_COVID19_Lung	AT1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Lethal_COVID19_Lung	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Lethal_COVID19_Lung	Activated B cells	B	rule03:B
+Lethal_COVID19_Lung	Adventitial FB	fibroblast	rule15:fibroblast
+Lethal_COVID19_Lung	Airway basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Lethal_COVID19_Lung	Airway ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Lethal_COVID19_Lung	Airway club	other	
+Lethal_COVID19_Lung	Airway goblet	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Lethal_COVID19_Lung	Airway mucous	other	
+Lethal_COVID19_Lung	Airway smooth muscle	muscle	rule13:muscle
+Lethal_COVID19_Lung	Alveolar FB	fibroblast	rule15:fibroblast
+Lethal_COVID19_Lung	Alveolar macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Lethal_COVID19_Lung	Arterial endothelial cells	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	B cells	B	rule03:B
+Lethal_COVID19_Lung	CD4+ T cells	T	rule05:T
+Lethal_COVID19_Lung	CD8+ T cells	T	rule05:T
+Lethal_COVID19_Lung	Capillary endothelial cells	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	Cycling NK/T cells	NK/ILC	rule04:NK/ILC
+Lethal_COVID19_Lung	Cycling epithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Lethal_COVID19_Lung	Dendritic cells	DC	rule06:DC
+Lethal_COVID19_Lung	ECM-high epithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Lethal_COVID19_Lung	Endothelial cells (general)	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	Endothelial cells (other)	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	Inflamed endothelial cells	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	Intermediate pathological FB	fibroblast	rule15:fibroblast
+Lethal_COVID19_Lung	Mast cells	mast	rule07:mast
+Lethal_COVID19_Lung	Mesothelial FB	fibroblast	rule15:fibroblast
+Lethal_COVID19_Lung	Monocyte-derived macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Lethal_COVID19_Lung	Monocytes	monocyte/macrophage	rule08:monocyte/macrophage
+Lethal_COVID19_Lung	NK cells	NK/ILC	rule04:NK/ILC
+Lethal_COVID19_Lung	Neuronal cells	neural/glial	rule14:neural/glial
+Lethal_COVID19_Lung	Other FB	fibroblast	rule15:fibroblast
+Lethal_COVID19_Lung	Pathological FB	fibroblast	rule15:fibroblast
+Lethal_COVID19_Lung	Pericytes	fibroblast	rule19:fibroblast
+Lethal_COVID19_Lung	Plasma cells	plasma	rule02:plasma
+Lethal_COVID19_Lung	Pulmonary venous endothelial cells	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	Systemic venous endothelial cells	endothelial	rule09:endothelial
+Lethal_COVID19_Lung	Transitioning MDM	monocyte/macrophage	rule16:monocyte/macrophage
+Lethal_COVID19_Lung	Tregs	T	rule05:T
+Lethal_COVID19_Lung	Tuft-like	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Lethal_COVID19_Lung	Vascular smooth muscle	muscle	rule13:muscle
+Mouse_Dendritic_Subtypes	DC3	DC	rule06:DC
+Mouse_Dendritic_Subtypes	cDC1	DC	rule06:DC
+Mouse_Dendritic_Subtypes	cDC2A	DC	rule06:DC
+Mouse_Dendritic_Subtypes	cDC2B	DC	rule06:DC
+Mouse_Dendritic_Subtypes	pDC	DC	rule06:DC
+Mouse_Dendritic_Subtypes	pre-cDC1	DC	rule06:DC
+Mouse_Dendritic_Subtypes	pre-cDC2A	DC	rule06:DC
+Mouse_Dendritic_Subtypes	pre-cDC2B	DC	rule06:DC
+Mouse_Dendritic_Subtypes	pro-DC3	DC	rule06:DC
+Mouse_Dendritic_Subtypes	tDC	other	
+Mouse_Dentate_Gyrus	Astro-adult	other	
+Mouse_Dentate_Gyrus	Astro-juv	other	
+Mouse_Dentate_Gyrus	CA3-Pyr	other	
+Mouse_Dentate_Gyrus	Cajal-Retzius	other	
+Mouse_Dentate_Gyrus	Endothelial	endothelial	rule09:endothelial
+Mouse_Dentate_Gyrus	Ependymal	neural/glial	rule14:neural/glial
+Mouse_Dentate_Gyrus	GABA	other	
+Mouse_Dentate_Gyrus	GC-adult	other	
+Mouse_Dentate_Gyrus	GC-juv	other	
+Mouse_Dentate_Gyrus	Immature-Astro	other	
+Mouse_Dentate_Gyrus	Immature-GABA	other	
+Mouse_Dentate_Gyrus	Immature-GC	other	
+Mouse_Dentate_Gyrus	Immature-Pyr	other	
+Mouse_Dentate_Gyrus	MOL	other	
+Mouse_Dentate_Gyrus	MiCajal-Retziusoglia	other	
+Mouse_Dentate_Gyrus	NFOL	other	
+Mouse_Dentate_Gyrus	Neuroblast	neural/glial	rule14:neural/glial
+Mouse_Dentate_Gyrus	OPC	neural/glial	rule14:neural/glial
+Mouse_Dentate_Gyrus	PVM	other	
+Mouse_Dentate_Gyrus	RGL	other	
+Mouse_Dentate_Gyrus	RGL_young	other	
+Mouse_Dentate_Gyrus	VLMC	other	
+Mouse_Dentate_Gyrus	nIPC	other	
+Mouse_Dentate_Gyrus	nIPC-perin	other	
+Mouse_Isocortex_Hippocampus	Astro	other	
+Mouse_Isocortex_Hippocampus	CA1-ProS	other	
+Mouse_Isocortex_Hippocampus	CA2-IG-FC	other	
+Mouse_Isocortex_Hippocampus	CA3	other	
+Mouse_Isocortex_Hippocampus	CR	other	
+Mouse_Isocortex_Hippocampus	CT SUB	other	
+Mouse_Isocortex_Hippocampus	Car3	other	
+Mouse_Isocortex_Hippocampus	DG	other	
+Mouse_Isocortex_Hippocampus	Endo	endothelial	ambiguous:any->endothelial
+Mouse_Isocortex_Hippocampus	L2 IT ENTl	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L2 IT ENTm	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L2/3 IT CTX	other	
+Mouse_Isocortex_Hippocampus	L2/3 IT ENTl	other	
+Mouse_Isocortex_Hippocampus	L2/3 IT PPP	other	
+Mouse_Isocortex_Hippocampus	L2/3 IT RHP	other	
+Mouse_Isocortex_Hippocampus	L3 IT ENT	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L4 RSP-ACA	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L4/5 IT CTX	other	
+Mouse_Isocortex_Hippocampus	L5 IT CTX	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L5 PPP	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L5 PT CTX	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L5/6 IT TPE-ENT	other	
+Mouse_Isocortex_Hippocampus	L5/6 NP CTX	other	
+Mouse_Isocortex_Hippocampus	L6 CT CTX	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L6 IT CTX	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L6 IT ENTl	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	L6b CTX	other	
+Mouse_Isocortex_Hippocampus	L6b/CT ENT	other	
+Mouse_Isocortex_Hippocampus	Lamp5	other	
+Mouse_Isocortex_Hippocampus	Meis2	other	
+Mouse_Isocortex_Hippocampus	Micro-PVM	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	NP PPP	other	
+Mouse_Isocortex_Hippocampus	NP SUB	other	
+Mouse_Isocortex_Hippocampus	Oligo	neural/glial	rule14:neural/glial
+Mouse_Isocortex_Hippocampus	Pvalb	other	
+Mouse_Isocortex_Hippocampus	SMC-Peri	muscle	rule13:muscle
+Mouse_Isocortex_Hippocampus	SUB-ProS	other	
+Mouse_Isocortex_Hippocampus	Sncg	other	
+Mouse_Isocortex_Hippocampus	Sst	other	
+Mouse_Isocortex_Hippocampus	Sst Chodl	other	
+Mouse_Isocortex_Hippocampus	VLMC	other	
+Mouse_Isocortex_Hippocampus	Vip	other	
+Mouse_Postnatal_DentateGyrus	Astrocytes	neural/glial	rule14:neural/glial
+Mouse_Postnatal_DentateGyrus	Cajal-Retzius	other	
+Mouse_Postnatal_DentateGyrus	Cck-Tox	other	
+Mouse_Postnatal_DentateGyrus	Endothelial	endothelial	rule09:endothelial
+Mouse_Postnatal_DentateGyrus	GABA-Cnr1	other	
+Mouse_Postnatal_DentateGyrus	GABA-Lhx6	other	
+Mouse_Postnatal_DentateGyrus	Granule-immature	other	
+Mouse_Postnatal_DentateGyrus	Granule-mature	other	
+Mouse_Postnatal_DentateGyrus	Microglia	monocyte/macrophage	rule08:monocyte/macrophage
+Mouse_Postnatal_DentateGyrus	Mossy-Adcyap1	other	
+Mouse_Postnatal_DentateGyrus	Mossy-Cyp26b1	other	
+Mouse_Postnatal_DentateGyrus	Mossy-Klk8	other	
+Mouse_Postnatal_DentateGyrus	NFOL	other	
+Mouse_Postnatal_DentateGyrus	Neuroblast_1	neural/glial	rule14:neural/glial
+Mouse_Postnatal_DentateGyrus	Neuroblast_2	neural/glial	rule14:neural/glial
+Mouse_Postnatal_DentateGyrus	OL	other	
+Mouse_Postnatal_DentateGyrus	OPC	neural/glial	rule14:neural/glial
+Mouse_Postnatal_DentateGyrus	PVM	other	
+Mouse_Postnatal_DentateGyrus	Pericytes	fibroblast	rule19:fibroblast
+Mouse_Postnatal_DentateGyrus	Radial_Glia-like	neural/glial	rule14:neural/glial
+Mouse_Postnatal_DentateGyrus	VLMC	other	
+Mouse_Postnatal_DentateGyrus	nIPC	other	
+Mouse_Whole_Brain	001 CLA-EPd-CTX Car3 Glut	other	
+Mouse_Whole_Brain	002 IT EP-CLA Glut	other	
+Mouse_Whole_Brain	003 L5/6 IT TPE-ENT Glut	other	
+Mouse_Whole_Brain	004 L6 IT CTX Glut	other	
+Mouse_Whole_Brain	005 L5 IT CTX Glut	other	
+Mouse_Whole_Brain	006 L4/5 IT CTX Glut	other	
+Mouse_Whole_Brain	007 L2/3 IT CTX Glut	other	
+Mouse_Whole_Brain	008 L2/3 IT ENT Glut	other	
+Mouse_Whole_Brain	009 L2/3 IT PIR-ENTl Glut	other	
+Mouse_Whole_Brain	010 IT AON-TT-DP Glut	other	
+Mouse_Whole_Brain	011 L2 IT ENT-po Glut	other	
+Mouse_Whole_Brain	012 MEA Slc17a7 Glut	other	
+Mouse_Whole_Brain	013 COAp Grxcr2 Glut	other	
+Mouse_Whole_Brain	014 LA-BLA-BMA-PA Glut	other	
+Mouse_Whole_Brain	015 ENTmv-PA-COAp Glut	other	
+Mouse_Whole_Brain	016 CA1-ProS Glut	other	
+Mouse_Whole_Brain	017 CA3 Glut	other	
+Mouse_Whole_Brain	018 L2 IT PPP-APr Glut	other	
+Mouse_Whole_Brain	019 L2/3 IT PPP Glut	other	
+Mouse_Whole_Brain	020 L2/3 IT RSP Glut	other	
+Mouse_Whole_Brain	021 L4 RSP-ACA Glut	other	
+Mouse_Whole_Brain	022 L5 ET CTX Glut	other	
+Mouse_Whole_Brain	023 SUB-ProS Glut	other	
+Mouse_Whole_Brain	024 L5 PPP Glut	other	
+Mouse_Whole_Brain	025 CA2-FC-IG Glut	other	
+Mouse_Whole_Brain	026 NLOT Rho Glut	other	
+Mouse_Whole_Brain	027 L6b EPd Glut	other	
+Mouse_Whole_Brain	028 L6b/CT ENT Glut	other	
+Mouse_Whole_Brain	029 L6b CTX Glut	other	
+Mouse_Whole_Brain	030 L6 CT CTX Glut	other	
+Mouse_Whole_Brain	031 CT SUB Glut	other	
+Mouse_Whole_Brain	032 L5 NP CTX Glut	other	
+Mouse_Whole_Brain	033 NP SUB Glut	other	
+Mouse_Whole_Brain	034 NP PPP Glut	other	
+Mouse_Whole_Brain	035 OB Eomes Ms4a15 Glut	other	
+Mouse_Whole_Brain	036 HPF CR Glut	other	
+Mouse_Whole_Brain	037 DG Glut	other	
+Mouse_Whole_Brain	038 DG-PIR Ex IMN	other	
+Mouse_Whole_Brain	039 OB Meis2 Thsd7b Gaba	other	
+Mouse_Whole_Brain	040 OB Trdn Gaba	other	
+Mouse_Whole_Brain	041 OB-in Frmd7 Gaba	other	
+Mouse_Whole_Brain	042 OB-out Frmd7 Gaba	other	
+Mouse_Whole_Brain	043 OB-mi Frmd7 Gaba	other	
+Mouse_Whole_Brain	044 OB Dopa-Gaba	other	
+Mouse_Whole_Brain	045 OB-STR-CTX Inh IMN	other	
+Mouse_Whole_Brain	046 Vip Gaba	other	
+Mouse_Whole_Brain	047 Sncg Gaba	other	
+Mouse_Whole_Brain	048 RHP-COA Ndnf Gaba	other	
+Mouse_Whole_Brain	049 Lamp5 Gaba	other	
+Mouse_Whole_Brain	050 Lamp5 Lhx6 Gaba	other	
+Mouse_Whole_Brain	051 Pvalb chandelier Gaba	other	
+Mouse_Whole_Brain	052 Pvalb Gaba	other	
+Mouse_Whole_Brain	053 Sst Gaba	other	
+Mouse_Whole_Brain	054 STR Prox1 Lhx6 Gaba	other	
+Mouse_Whole_Brain	055 STR Lhx8 Gaba	other	
+Mouse_Whole_Brain	056 Sst Chodl Gaba	other	
+Mouse_Whole_Brain	057 NDB-SI-MA-STRv Lhx8 Gaba	other	
+Mouse_Whole_Brain	058 PAL-STR Gaba-Chol	other	
+Mouse_Whole_Brain	059 GPe-SI Sox6 Cyp26b1 Gaba	other	
+Mouse_Whole_Brain	060 OT D3 Folh1 Gaba	other	
+Mouse_Whole_Brain	061 STR D1 Gaba	other	
+Mouse_Whole_Brain	062 STR D2 Gaba	other	
+Mouse_Whole_Brain	063 STR D1 Sema5a Gaba	other	
+Mouse_Whole_Brain	064 STR-PAL Chst9 Gaba	other	
+Mouse_Whole_Brain	065 IA Mgp Gaba	other	
+Mouse_Whole_Brain	066 NDB-SI-ant Prdm12 Gaba	other	
+Mouse_Whole_Brain	067 LSX Sall3 Pax6 Gaba	other	
+Mouse_Whole_Brain	068 LSX Otx2 Gaba	other	
+Mouse_Whole_Brain	069 LSX Nkx2-1 Gaba	other	
+Mouse_Whole_Brain	070 LSX Prdm12 Slit2 Gaba	other	
+Mouse_Whole_Brain	071 LSX Prdm12 Zeb2 Gaba	other	
+Mouse_Whole_Brain	072 LSX Sall3 Lmo1 Gaba	monocyte/macrophage	rule16:monocyte/macrophage
+Mouse_Whole_Brain	073 MEA-BST Sox6 Gaba	other	
+Mouse_Whole_Brain	074 MEA-BST Lhx6 Sp9 Gaba	other	
+Mouse_Whole_Brain	075 MEA-BST Lhx6 Nr2e1 Gaba	other	
+Mouse_Whole_Brain	076 MEA-BST Lhx6 Nfib Gaba	other	
+Mouse_Whole_Brain	077 CEA-BST Gal Avp Gaba	other	
+Mouse_Whole_Brain	078 SI-MA-ACB Ebf1 Bnc2 Gaba	other	
+Mouse_Whole_Brain	079 CEA-BST Six3 Cyp26b1 Gaba	other	
+Mouse_Whole_Brain	080 CEA-AAA-BST Six3 Sp9 Gaba	other	
+Mouse_Whole_Brain	081 ACB-BST-FS D1 Gaba	other	
+Mouse_Whole_Brain	082 CEA-BST Ebf1 Pdyn Gaba	other	
+Mouse_Whole_Brain	083 CEA-BST Rai14 Pdyn Crh Gaba	other	
+Mouse_Whole_Brain	084 BST-SI-AAA Six3 Slc22a3 Gaba	other	
+Mouse_Whole_Brain	085 SI-MPO-LPO Lhx8 Gaba	other	
+Mouse_Whole_Brain	086 MPO-ADP Lhx8 Gaba	other	
+Mouse_Whole_Brain	087 MPN-MPO-LPO Lhx6 Zfhx3 Gaba	other	
+Mouse_Whole_Brain	088 BST Tac2 Gaba	other	
+Mouse_Whole_Brain	089 PVR Six3 Sox3 Gaba	other	
+Mouse_Whole_Brain	090 BST-MPN Six3 Nrgn Gaba	other	
+Mouse_Whole_Brain	091 ARH-PVi Six6 Dopa-Gaba	other	
+Mouse_Whole_Brain	092 TMv-PMv Tbx3 Hist-Gaba	other	
+Mouse_Whole_Brain	093 RT-ZI Gnb3 Gaba	other	
+Mouse_Whole_Brain	094 SCH Six6 Cdc14a Gaba	DC	rule06:DC
+Mouse_Whole_Brain	095 DMH Prdm13 Gaba	other	
+Mouse_Whole_Brain	096 PVHd Gsc Gaba	other	
+Mouse_Whole_Brain	097 PVHd-SBPV Six3 Prox1 Gaba	other	
+Mouse_Whole_Brain	098 AHN-SBPV-PVHd Pdrm12 Gaba	other	
+Mouse_Whole_Brain	099 SBPV-PVa Six6 Satb2 Gaba	other	
+Mouse_Whole_Brain	100 AHN Onecut3 Gaba	other	
+Mouse_Whole_Brain	101 ZI Pax6 Gaba	other	
+Mouse_Whole_Brain	102 DMH-LHA Gsx1 Gaba	other	
+Mouse_Whole_Brain	103 PVHd-DMH Lhx6 Gaba	other	
+Mouse_Whole_Brain	104 TU-ARH Otp Six6 Gaba	other	
+Mouse_Whole_Brain	105 TMd-DMH Foxd2 Gaba	other	
+Mouse_Whole_Brain	106 PVpo-VMPO-MPN Hmx2 Gaba	other	
+Mouse_Whole_Brain	107 DMH Hmx2 Gaba	other	
+Mouse_Whole_Brain	108 ARH-PVp Tbx3 Gaba	other	
+Mouse_Whole_Brain	109 LGv-ZI Otx2 Gaba	other	
+Mouse_Whole_Brain	110 BST-po Iigp1 Glut	other	
+Mouse_Whole_Brain	111 TRS-BAC Sln Glut	other	
+Mouse_Whole_Brain	112 GPi Tbr1 Cngb3 Gaba-Glut	other	
+Mouse_Whole_Brain	113 MEA-COA-BMA Ccdc42 Glut	other	
+Mouse_Whole_Brain	114 COAa-PAA-MEA Barhl2 Glut	other	
+Mouse_Whole_Brain	115 MS-SF Bsx Glut	other	
+Mouse_Whole_Brain	116 AVPV-MEPO-SFO Tbr1 Glut	other	
+Mouse_Whole_Brain	117 LHA Barhl2 Glut	other	
+Mouse_Whole_Brain	118 ADP-MPO Trp73 Glut	other	
+Mouse_Whole_Brain	119 SI-MA-LPO-LHA Skor1 Glut	other	
+Mouse_Whole_Brain	120 MEA Otp Foxp2 Glut	other	
+Mouse_Whole_Brain	121 MEA-BST Otp Zic2 Glut	other	
+Mouse_Whole_Brain	122 LHA-MEA Otp Glut	other	
+Mouse_Whole_Brain	123 DMH Nkx2-4 Glut	other	
+Mouse_Whole_Brain	124 MPN-MPO-PVpo Hmx2 Glut	other	
+Mouse_Whole_Brain	125 DMH Hmx2 Glut	other	
+Mouse_Whole_Brain	126 ARH-PVp Tbx3 Glut	other	
+Mouse_Whole_Brain	127 DMH-LHA Vgll2 Glut	other	
+Mouse_Whole_Brain	128 VMH Fezf1 Glut	other	
+Mouse_Whole_Brain	129 VMH Nr5a1 Glut	other	
+Mouse_Whole_Brain	130 LHA Pmch Glut	other	
+Mouse_Whole_Brain	131 LHA-AHN-PVH Otp Trh Glut	other	
+Mouse_Whole_Brain	132 AHN-RCH-LHA Otp Fezf1 Glut	other	
+Mouse_Whole_Brain	133 PVH-SO-PVa Otp Glut	other	
+Mouse_Whole_Brain	134 PH-ant-LHA Otp Bsx Glut	other	
+Mouse_Whole_Brain	135 STN-PSTN Pitx2 Glut	other	
+Mouse_Whole_Brain	136 PMv-TMv Pitx2 Glut	other	
+Mouse_Whole_Brain	137 PH-an Pitx2 Glut	other	
+Mouse_Whole_Brain	138 PH Pitx2 Glut	other	
+Mouse_Whole_Brain	139 PH-LHA Foxb1 Glut	other	
+Mouse_Whole_Brain	140 PMd-LHA Foxb1 Glut	other	
+Mouse_Whole_Brain	141 PH-SUM Foxa1 Glut	other	
+Mouse_Whole_Brain	142 HY Gnrh1 Glut	other	
+Mouse_Whole_Brain	143 MM-ant Foxb1 Glut	other	
+Mouse_Whole_Brain	144 MM Foxb1 Glut	other	
+Mouse_Whole_Brain	145 MH Tac2 Glut	other	
+Mouse_Whole_Brain	146 LH Pou4f1 Sox1 Glut	other	
+Mouse_Whole_Brain	147 AD Serpinb7 Glut	other	
+Mouse_Whole_Brain	148 AV Col27a1 Glut	other	
+Mouse_Whole_Brain	149 PVT-PT Ntrk1 Glut	other	
+Mouse_Whole_Brain	150 CM-IAD-CL-PCN Sema5b Glut	other	
+Mouse_Whole_Brain	151 TH Prkcd Grin2c Glut	T	rule05:T
+Mouse_Whole_Brain	152 RE-Xi Nox4 Glut	other	
+Mouse_Whole_Brain	153 MG-POL-SGN Nts Glut	other	
+Mouse_Whole_Brain	154 PF Fzd5 Glut	other	
+Mouse_Whole_Brain	155 PRC-PAG Pax6 Glut	other	
+Mouse_Whole_Brain	156 MB-ant-ve Dmrta2 Glut	endothelial	rule09:endothelial
+Mouse_Whole_Brain	158 MRN-PAG Nkx6-1 Glut	other	
+Mouse_Whole_Brain	159 IF-RL-CLI-PAG Foxa1 Glut	other	
+Mouse_Whole_Brain	160 PAG-SC Neurod2 Meis2 Glut	other	
+Mouse_Whole_Brain	161 PAG Pou4f3 Glut	other	
+Mouse_Whole_Brain	162 CUN Evx2 Lhx2 Glut	other	
+Mouse_Whole_Brain	163 APN C1ql2 Glut	other	
+Mouse_Whole_Brain	164 APN C1ql4 Glut	other	
+Mouse_Whole_Brain	165 PAG-MRN Pou3f1 Glut	other	
+Mouse_Whole_Brain	166 MRN Pou3f1 C1ql4 Glut	other	
+Mouse_Whole_Brain	167 PRC-PAG Tcf7l2 Irx2 Glut	other	
+Mouse_Whole_Brain	168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut	other	
+Mouse_Whole_Brain	169 PAG-SC Pou4f1 Zic1 Glut	other	
+Mouse_Whole_Brain	170 PAG-MRN Tfap2b Glut	other	
+Mouse_Whole_Brain	171 PAG Pou4f1 Bnc2 Glut	other	
+Mouse_Whole_Brain	172 PAG Pou4f1 Ebf2 Glut	other	
+Mouse_Whole_Brain	173 PAG Pou4f2 Glut	other	
+Mouse_Whole_Brain	174 PAG Pou4f2 Mesi2 Glut	other	
+Mouse_Whole_Brain	175 SC Bnc2 Glut	other	
+Mouse_Whole_Brain	176 SCig Foxb1 Glut	other	
+Mouse_Whole_Brain	177 SCig-an-PPT Foxb1 Glut	other	
+Mouse_Whole_Brain	178 SCig Foxb1 Otx2 Glut	other	
+Mouse_Whole_Brain	179 SCdg-PAG Tfap2b Glut	other	
+Mouse_Whole_Brain	180 SCiw Pitx2 Glut	other	
+Mouse_Whole_Brain	181 IC Tfap2d Maf Glut	other	
+Mouse_Whole_Brain	182 CUN-PPN Evx2 Meis2 Glut	other	
+Mouse_Whole_Brain	183 PBG Mtnr1a Glut-Chol	other	
+Mouse_Whole_Brain	184 PAG Tcf24 Glut	other	
+Mouse_Whole_Brain	185 SCig Tfap2b Chrnb3 Glut	other	
+Mouse_Whole_Brain	186 SCop Pou4f2 Neurod2 Glut	other	
+Mouse_Whole_Brain	187 SCsg Pde5a Glut	other	
+Mouse_Whole_Brain	188 SCop Sln Glut	other	
+Mouse_Whole_Brain	189 PAG Ucn Glut	other	
+Mouse_Whole_Brain	190 ND-INC Foxd2 Glut	other	
+Mouse_Whole_Brain	191 PAG-MRN Rln3 Gaba	other	
+Mouse_Whole_Brain	192 PPN-CUN-PCG Otp En1 Gaba	other	
+Mouse_Whole_Brain	193 MRN-PPN-CUN Pax8 Gaba	other	
+Mouse_Whole_Brain	194 MRN-VTN-PPN Pax5 Cdh23 Gaba	other	
+Mouse_Whole_Brain	195 SNr-VTA Pax5 Npas1 Gaba	other	
+Mouse_Whole_Brain	196 PAG-PPN Pax5 Sox21 Gaba	other	
+Mouse_Whole_Brain	197 SNr Six3 Gaba	other	
+Mouse_Whole_Brain	198 IC Six3 En2 Gaba	other	
+Mouse_Whole_Brain	199 PAG-MRN-RN Foxa2 Gaba	other	
+Mouse_Whole_Brain	200 PAG-ND-PCG Onecut1 Gaba	other	
+Mouse_Whole_Brain	201 PAG-RN Nkx2-2 Otx1 Gaba	other	
+Mouse_Whole_Brain	202 PRT Tcf7l2 Gaba	other	
+Mouse_Whole_Brain	203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba	other	
+Mouse_Whole_Brain	204 SC Otx2 Gcnt4 Gaba	other	
+Mouse_Whole_Brain	205 SC-PAG Lef1 Emx2 Gaba	other	
+Mouse_Whole_Brain	206 SCm-PAG Cdh23 Gaba	other	
+Mouse_Whole_Brain	207 SCs Dmbx1 Gaba	other	
+Mouse_Whole_Brain	208 SC Lef1 Otx2 Gaba	other	
+Mouse_Whole_Brain	209 SCs Pax7 Nfia Gaba	other	
+Mouse_Whole_Brain	210 PRT Mecom Gaba	other	
+Mouse_Whole_Brain	211 SC Tnnt1 Gli3 Gaba	other	
+Mouse_Whole_Brain	212 SCs Lef1 Gli3 Gaba	other	
+Mouse_Whole_Brain	213 SCsg Gabrr2 Gaba	other	
+Mouse_Whole_Brain	214 IPN Otp Crisp1 Gaba	other	
+Mouse_Whole_Brain	215 SNc-VTA-RAmb Foxa1 Dopa	other	
+Mouse_Whole_Brain	216 MB-MY Tph2 Glut-Sero	other	
+Mouse_Whole_Brain	217 PB Lmx1a Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	218 PSV Lmx1a Trpv6 Glut	other	
+Mouse_Whole_Brain	219 PB-SUT Tlx3 Lhx2 Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	220 PB Pax5 Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	221 LDT-PCG Vsx2 Lhx4 Glut	other	
+Mouse_Whole_Brain	222 PB Evx2 Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	223 B-PB Nr4a2 Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	224 PCG-PRNr Vsx2 Nkx6-1 Glut	other	
+Mouse_Whole_Brain	225 PRNc-NI-SG-RPO Vsx2 Nr4a2 Glut	other	
+Mouse_Whole_Brain	226 PRNc-PARN Tlx1 Glut	other	
+Mouse_Whole_Brain	227 PB-PSV Phox2b Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	228 PSV Pvalb Lhx2 Glut	other	
+Mouse_Whole_Brain	229 PB-NTS Phox2b Ebf3 Lmx1b Glut	plasma	rule02:plasma
+Mouse_Whole_Brain	230 PRNr Otp Nfib Glut	other	
+Mouse_Whole_Brain	231 IPN-LDT Vsx2 Nkx6-1 Glut	other	
+Mouse_Whole_Brain	232 LDT Vsx2 Nkx6-1 Nfib Glut	other	
+Mouse_Whole_Brain	233 NLL-SOC Spp1 Glut	other	
+Mouse_Whole_Brain	234 MEV Ppp1r1c Glut	other	
+Mouse_Whole_Brain	235 PG-TRN-LRN Fat2 Glut	other	
+Mouse_Whole_Brain	236 IRN Vip Glut	other	
+Mouse_Whole_Brain	237 PRP-NI-PRNc-GRN Otp Glut	other	
+Mouse_Whole_Brain	238 NTS Phox2b Glut	other	
+Mouse_Whole_Brain	239 MARN-GRN Pyy Glut	other	
+Mouse_Whole_Brain	240 MDRNv Lhx4 Qrfprl Glut	other	
+Mouse_Whole_Brain	241 NTS Mbnl3 Glut	other	
+Mouse_Whole_Brain	242 PGRNd Dmbx1 Glut	other	
+Mouse_Whole_Brain	243 PGRN-PARN-MDRN Hoxb5 Glut	other	
+Mouse_Whole_Brain	244 MV-SPIV Slc6a2 Glut	other	
+Mouse_Whole_Brain	245 SPVI-SPVC Tlx3 Ebf3 Glut	other	
+Mouse_Whole_Brain	246 CU-ECU-SPVI Foxb1 Glut	other	
+Mouse_Whole_Brain	247 MV-SPIV Phox2b Ebf3 Lbx1 Glut	other	
+Mouse_Whole_Brain	248 MV-SPIV Zic4 Neurod2 Glut	other	
+Mouse_Whole_Brain	249 NTS Aldh1a2 Glut	other	
+Mouse_Whole_Brain	250 CBN Neurod2 Pvalb Glut	other	
+Mouse_Whole_Brain	251 NTS Dbh Glut	other	
+Mouse_Whole_Brain	252 DMX VII Tbx20 Chol	other	
+Mouse_Whole_Brain	253 IO Fgl2 Glut	other	
+Mouse_Whole_Brain	254 VCO Mafa Meis2 Glut	other	
+Mouse_Whole_Brain	255 SPVO Mafa Meis2 Glut	other	
+Mouse_Whole_Brain	256 SPVC Mafa Glut	other	
+Mouse_Whole_Brain	257 SPVC Ccdc172 Glut	other	
+Mouse_Whole_Brain	258 SPVC Nmu Glut	other	
+Mouse_Whole_Brain	259 MDRNd Bves Glut	other	
+Mouse_Whole_Brain	260 MDRNv Crp Glut	other	
+Mouse_Whole_Brain	261 HB Calcb Chol	other	
+Mouse_Whole_Brain	262 Pineal Crx Glut	other	
+Mouse_Whole_Brain	263 CS-RPO Meis2 Gaba	other	
+Mouse_Whole_Brain	264 PRNc Otp Gly-Gaba	other	
+Mouse_Whole_Brain	265 PB Sst Gly-Gaba	plasma	rule02:plasma
+Mouse_Whole_Brain	266 PRNc Prox1 Brs3 Gly-Gaba	other	
+Mouse_Whole_Brain	267 CS-PRNr-PCG Tmem163 Otp Gaba	other	
+Mouse_Whole_Brain	268 CS-PRNr-DR En1 Sox2 Gaba	other	
+Mouse_Whole_Brain	269 LDT Fgf7 Gaba	other	
+Mouse_Whole_Brain	270 LDT-DTN Gata3 Nfix Gaba	other	
+Mouse_Whole_Brain	271 NI-RPO Gata3 Nr4a2 Gaba	other	
+Mouse_Whole_Brain	272 LDT-PCG-CS Gata3 Lhx1 Gaba	other	
+Mouse_Whole_Brain	273 PDTg-PCG Pax6 Gaba	other	
+Mouse_Whole_Brain	274 PDTg Otp Shroom3 Gaba	other	
+Mouse_Whole_Brain	275 PDTg Otp Olig3 Gaba	neural/glial	rule14:neural/glial
+Mouse_Whole_Brain	276 LDT-PCG St18 Gaba	other	
+Mouse_Whole_Brain	277 DTN-LDT-IPN Otp Pax3 Gaba	other	
+Mouse_Whole_Brain	278 NLL Gata3 Gly-Gaba	other	
+Mouse_Whole_Brain	281 POR Gata3 Gly-Gaba	other	
+Mouse_Whole_Brain	282 POR Spp1 Gly-Gaba	other	
+Mouse_Whole_Brain	283 PRP Otp Gly-Gaba	other	
+Mouse_Whole_Brain	284 GRN-IRN-MDRNd Ikzf1 Gly-Gaba	other	
+Mouse_Whole_Brain	285 MY Lhx1 Gly-Gaba	other	
+Mouse_Whole_Brain	286 PPY-PGRNl Vip Glyc-Gaba	other	
+Mouse_Whole_Brain	287 MV-SPIV-PRP Dmbx1 Gly-Gaba	other	
+Mouse_Whole_Brain	288 MDRN Hoxb5 Ebf2 Gly-Gaba	other	
+Mouse_Whole_Brain	289 MDRNd Prox1 Pax6 Gly-Gaba	other	
+Mouse_Whole_Brain	290 MY Prox1 Lmo7 Gly-Gaba	monocyte/macrophage	rule16:monocyte/macrophage
+Mouse_Whole_Brain	291 NTS-MDRNd Prox1 Zic1 Gly-Gaba	other	
+Mouse_Whole_Brain	292 MV Nkx6-1 Gly-Gaba	other	
+Mouse_Whole_Brain	293 PAS-MV Ebf2 Gly-Gaba	other	
+Mouse_Whole_Brain	294 MV Pax6 Gly-Gaba	other	
+Mouse_Whole_Brain	295 CBN Dmbx1 Gaba	other	
+Mouse_Whole_Brain	296 RPA Pax6 Hoxb5 Gly-Gaba	other	
+Mouse_Whole_Brain	298 PRP Gata3 Slc6a5 Gly-Gaba	other	
+Mouse_Whole_Brain	299 MARN-PPY Ngfr Gly-Gaba	other	
+Mouse_Whole_Brain	300 PARN-MDRNd-NTS Gbx2 Gly-Gaba	other	
+Mouse_Whole_Brain	301 MV Nr4a2 Gly-Gaba	other	
+Mouse_Whole_Brain	302 MV Xdh Gly-Gaba	other	
+Mouse_Whole_Brain	303 IRN Dmbx1 Pax2 Gly-Gaba	other	
+Mouse_Whole_Brain	304 NTS-PARN Neurod2 Gly-Gaba	other	
+Mouse_Whole_Brain	305 SPVI-SPVC Sall3 Nfib Gly-Gaba	other	
+Mouse_Whole_Brain	306 SPVI-SPVC Sall3 Lhx1 Gly-Gaba	other	
+Mouse_Whole_Brain	307 RO-RPA Pkd2l1 Gaba	other	
+Mouse_Whole_Brain	308 DCO Il22 Gly-Gaba	other	
+Mouse_Whole_Brain	309 CB PLI Gly-Gaba	other	
+Mouse_Whole_Brain	310 CBX Golgi Gly-Gaba	other	
+Mouse_Whole_Brain	311 CBX MLI Megf11 Gaba	other	
+Mouse_Whole_Brain	312 CBX MLI Cdh22 Gaba	other	
+Mouse_Whole_Brain	313 CBX Purkinje Gaba	neural/glial	rule14:neural/glial
+Mouse_Whole_Brain	314 CB Granule Glut	other	
+Mouse_Whole_Brain	315 DCO UBC Glut	other	
+Mouse_Whole_Brain	316 Bergmann NN	other	
+Mouse_Whole_Brain	317 Astro-CB NN	other	
+Mouse_Whole_Brain	318 Astro-NT NN	other	
+Mouse_Whole_Brain	319 Astro-TE NN	other	
+Mouse_Whole_Brain	320 Astro-OLF NN	other	
+Mouse_Whole_Brain	321 Astroependymal NN	neural/glial	rule14:neural/glial
+Mouse_Whole_Brain	322 Tanycyte NN	other	
+Mouse_Whole_Brain	323 Ependymal NN	neural/glial	rule14:neural/glial
+Mouse_Whole_Brain	324 Hypendymal NN	other	
+Mouse_Whole_Brain	325 CHOR NN	other	
+Mouse_Whole_Brain	326 OPC NN	neural/glial	rule14:neural/glial
+Mouse_Whole_Brain	327 Oligo NN	neural/glial	rule14:neural/glial
+Mouse_Whole_Brain	328 OEC NN	other	
+Mouse_Whole_Brain	329 ABC NN	other	
+Mouse_Whole_Brain	330 VLMC NN	other	
+Mouse_Whole_Brain	331 Peri NN	other	
+Mouse_Whole_Brain	332 SMC NN	muscle	rule13:muscle
+Mouse_Whole_Brain	333 Endo NN	other	
+Mouse_Whole_Brain	334 Microglia NN	monocyte/macrophage	rule08:monocyte/macrophage
+Mouse_Whole_Brain	335 BAM NN	other	
+Mouse_Whole_Brain	336 Monocytes NN	monocyte/macrophage	rule08:monocyte/macrophage
+Mouse_Whole_Brain	337 DC NN	DC	rule06:DC
+Mouse_Whole_Brain	338 Lymphoid NN	other	
+Nuclei_Human_InnerEar	Chondrocytes	fibroblast	rule19:fibroblast
+Nuclei_Human_InnerEar	Cochlear duct floor lateral	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Human_InnerEar	Cochlear duct floor medial	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Human_InnerEar	Cochlear duct floor prosensory	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Human_InnerEar	Cochlear roof cells	other	
+Nuclei_Human_InnerEar	Cycling cells	other	
+Nuclei_Human_InnerEar	Dark cells	other	
+Nuclei_Human_InnerEar	Endothelial cells	endothelial	rule09:endothelial
+Nuclei_Human_InnerEar	Glial cells	neural/glial	rule14:neural/glial
+Nuclei_Human_InnerEar	Hair cells	other	
+Nuclei_Human_InnerEar	Macrophages	monocyte/macrophage	rule08:monocyte/macrophage
+Nuclei_Human_InnerEar	Melanocytes	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Human_InnerEar	Neurons	neural/glial	rule14:neural/glial
+Nuclei_Human_InnerEar	POM	other	
+Nuclei_Human_InnerEar	Transitional or endolymphatic cells	endothelial	rule09:endothelial
+Nuclei_Human_InnerEar	Vestibular epithelial cells	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Human_InnerEar	Vestibular roof cells	other	
+Nuclei_Human_InnerEar	Vestibular supporting cells	other	
+Nuclei_Lung_Airway	AT1 	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	B_memory	B	rule10:B
+Nuclei_Lung_Airway	B_naive	B	rule10:B
+Nuclei_Lung_Airway	B_plasma_IgA	B	rule10:B
+Nuclei_Lung_Airway	B_plasma_IgG	B	rule10:B
+Nuclei_Lung_Airway	B_plasmablast	plasma	rule02:plasma
+Nuclei_Lung_Airway	Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Lung_Airway	CD4_EM/Effector	T	rule05:T
+Nuclei_Lung_Airway	CD4_TRM	T	rule05:T
+Nuclei_Lung_Airway	CD4_naive/CM	T	rule05:T
+Nuclei_Lung_Airway	CD8_EM	T	rule05:T
+Nuclei_Lung_Airway	CD8_EM/EMRA	T	rule05:T
+Nuclei_Lung_Airway	CD8_TRM	T	rule05:T
+Nuclei_Lung_Airway	CD8_TRM/EM	T	rule05:T
+Nuclei_Lung_Airway	Chondrocyte	fibroblast	rule19:fibroblast
+Nuclei_Lung_Airway	Ciliated	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	DC_1	DC	rule06:DC
+Nuclei_Lung_Airway	DC_2	DC	rule06:DC
+Nuclei_Lung_Airway	DC_activated	DC	rule06:DC
+Nuclei_Lung_Airway	DC_plasmacytoid	DC	rule06:DC
+Nuclei_Lung_Airway	Deuterosomal	other	
+Nuclei_Lung_Airway	Dividing_AT2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	Dividing_Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Lung_Airway	Endothelia_Lymphatic	endothelial	rule09:endothelial
+Nuclei_Lung_Airway	Endothelia_vascular_Cap_a	endothelial	rule17:endothelial
+Nuclei_Lung_Airway	Endothelia_vascular_Cap_g	endothelial	rule17:endothelial
+Nuclei_Lung_Airway	Endothelia_vascular_arterial_pulmonary	endothelial	rule17:endothelial
+Nuclei_Lung_Airway	Endothelia_vascular_arterial_systemic	endothelial	rule17:endothelial
+Nuclei_Lung_Airway	Endothelia_vascular_venous_pulmonary	endothelial	rule17:endothelial
+Nuclei_Lung_Airway	Endothelia_vascular_venous_systemic	endothelial	rule17:endothelial
+Nuclei_Lung_Airway	Fibro_adventitial	fibroblast	rule15:fibroblast
+Nuclei_Lung_Airway	Fibro_alveolar	fibroblast	rule15:fibroblast
+Nuclei_Lung_Airway	Fibro_myofibroblast	fibroblast	rule15:fibroblast
+Nuclei_Lung_Airway	Fibro_peribronchial	fibroblast	rule15:fibroblast
+Nuclei_Lung_Airway	Fibro_perichondrial	fibroblast	rule15:fibroblast
+Nuclei_Lung_Airway	ILC	NK/ILC	rule04:NK/ILC
+Nuclei_Lung_Airway	Ionocyte_n_Brush	other	
+Nuclei_Lung_Airway	MAIT	T	rule05:T
+Nuclei_Lung_Airway	Macro_AW_CX3CR1	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_CCL	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_CHIT1	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_alveolar	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_alveolar_metallothioneins	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_dividing	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_intermediate	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_interstitial	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Macro_intravascular	monocyte/macrophage	rule16:monocyte/macrophage
+Nuclei_Lung_Airway	Mast_cell 	mast	rule07:mast
+Nuclei_Lung_Airway	Megakaryocyte	erythroid	rule11:erythroid
+Nuclei_Lung_Airway	Mesothelia	other	
+Nuclei_Lung_Airway	Monocyte_CD14	monocyte/macrophage	rule08:monocyte/macrophage
+Nuclei_Lung_Airway	Monocyte_CD16	monocyte/macrophage	rule08:monocyte/macrophage
+Nuclei_Lung_Airway	Muscle_pericyte_pulmonary	muscle	rule13:muscle
+Nuclei_Lung_Airway	Muscle_pericyte_systemic	muscle	rule13:muscle
+Nuclei_Lung_Airway	Muscle_perivascular_immune_recruiting	other	
+Nuclei_Lung_Airway	Muscle_smooth_airway	other	
+Nuclei_Lung_Airway	Muscle_smooth_arterial_systemic	other	
+Nuclei_Lung_Airway	Muscle_smooth_pulmonary	other	
+Nuclei_Lung_Airway	Myoepithelial	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	NAF_endoneurial	other	
+Nuclei_Lung_Airway	NAF_perineurial	other	
+Nuclei_Lung_Airway	NKT	NK/ILC	rule04:NK/ILC
+Nuclei_Lung_Airway	NK_CD11d	NK/ILC	rule04:NK/ILC
+Nuclei_Lung_Airway	NK_CD16hi	NK/ILC	rule04:NK/ILC
+Nuclei_Lung_Airway	NK_CD56bright	NK/ILC	rule04:NK/ILC
+Nuclei_Lung_Airway	Neuroendocrine	neural/glial	rule14:neural/glial
+Nuclei_Lung_Airway	SMG_Basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Lung_Airway	SMG_Duct	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Lung_Airway	SMG_Mucous	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Lung_Airway	SMG_Serous	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Nuclei_Lung_Airway	Schwann_Myelinating	neural/glial	rule14:neural/glial
+Nuclei_Lung_Airway	Schwann_nonmyelinating	neural/glial	rule14:neural/glial
+Nuclei_Lung_Airway	Secretory_Club	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	Secretory_Goblet	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Nuclei_Lung_Airway	Suprabasal	other	
+Nuclei_Lung_Airway	T_reg	T	rule05:T
+Nuclei_Lung_Airway	gdT	T	rule05:T
+PaediatricAdult_COVID19_Airway	B cycling	other	
+PaediatricAdult_COVID19_Airway	B mem	other	
+PaediatricAdult_COVID19_Airway	B mem activated	other	
+PaediatricAdult_COVID19_Airway	B mem exhausted	other	
+PaediatricAdult_COVID19_Airway	B naive	other	
+PaediatricAdult_COVID19_Airway	Basal 1	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Basal 1 KHDRBS2+	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Basal 2	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Brush	other	
+PaediatricAdult_COVID19_Airway	Ciliated 1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Ciliated 2	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Club	other	
+PaediatricAdult_COVID19_Airway	Cycling basal	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Cycling hillock	other	
+PaediatricAdult_COVID19_Airway	Deuterosomal	other	
+PaediatricAdult_COVID19_Airway	Duct	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Goblet 1	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Goblet 2 BPIFA2+	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Goblet 2 PLAU+	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Goblet 2 inflammatory	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Hillock	other	
+PaediatricAdult_COVID19_Airway	Hillock precursor	other	
+PaediatricAdult_COVID19_Airway	ILC	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_Airway	Ionocyte	other	
+PaediatricAdult_COVID19_Airway	LC	DC	rule06:DC
+PaediatricAdult_COVID19_Airway	MAIT	T	rule05:T
+PaediatricAdult_COVID19_Airway	Mac	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_Airway	Mac activated	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_Airway	Mast	mast	rule07:mast
+PaediatricAdult_COVID19_Airway	Melanocyte	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Mono CXCL10+	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_Airway	Mono GPBAR1+	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_Airway	Mono IL6+	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_Airway	NK cd56hi	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_Airway	NK cd56lo	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_Airway	NKT	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_Airway	Neuroendocrine	neural/glial	rule14:neural/glial
+PaediatricAdult_COVID19_Airway	Neut	other	
+PaediatricAdult_COVID19_Airway	Plasma IgK	other	
+PaediatricAdult_COVID19_Airway	Plasma IgL	other	
+PaediatricAdult_COVID19_Airway	Secretory	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Secretory GALNT4+	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+PaediatricAdult_COVID19_Airway	Squamous	other	
+PaediatricAdult_COVID19_Airway	T CD4 CCR4+	T	rule05:T
+PaediatricAdult_COVID19_Airway	T CD4 mem	T	rule05:T
+PaediatricAdult_COVID19_Airway	T CD8 exhausted	T	rule05:T
+PaediatricAdult_COVID19_Airway	T CD8 mem 1	T	rule05:T
+PaediatricAdult_COVID19_Airway	T CD8 mem 2	T	rule05:T
+PaediatricAdult_COVID19_Airway	T CD8 mem 3	T	rule05:T
+PaediatricAdult_COVID19_Airway	T cycling	T	rule05:T
+PaediatricAdult_COVID19_Airway	T fh	T	rule05:T
+PaediatricAdult_COVID19_Airway	T gd	T	rule05:T
+PaediatricAdult_COVID19_Airway	T naive	T	rule05:T
+PaediatricAdult_COVID19_Airway	T reg	T	rule05:T
+PaediatricAdult_COVID19_Airway	Transit epi 1	other	
+PaediatricAdult_COVID19_Airway	Transit epi 2	other	
+PaediatricAdult_COVID19_Airway	cDC activated	DC	rule06:DC
+PaediatricAdult_COVID19_Airway	fDC	fibroblast	rule19:fibroblast
+PaediatricAdult_COVID19_Airway	pDC	DC	rule06:DC
+PaediatricAdult_COVID19_PBMC	AS-DC	DC	rule06:DC
+PaediatricAdult_COVID19_PBMC	B invar	other	
+PaediatricAdult_COVID19_PBMC	B n-sw mem	other	
+PaediatricAdult_COVID19_PBMC	B n-sw mem IFN stim	other	
+PaediatricAdult_COVID19_PBMC	B naive	other	
+PaediatricAdult_COVID19_PBMC	B naive IFN stim	other	
+PaediatricAdult_COVID19_PBMC	B sw mem	other	
+PaediatricAdult_COVID19_PBMC	Baso/Eos	other	
+PaediatricAdult_COVID19_PBMC	Cycling	ambiguous	ambiguous:unresolved(blood/PBMC)
+PaediatricAdult_COVID19_PBMC	HPC	progenitor/stem	rule12:progenitor/stem
+PaediatricAdult_COVID19_PBMC	HPC IFN stim	progenitor/stem	rule12:progenitor/stem
+PaediatricAdult_COVID19_PBMC	ILC	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_PBMC	MAIT	T	rule05:T
+PaediatricAdult_COVID19_PBMC	Monocyte CD14	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_PBMC	Monocyte CD14 IFN stim	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_PBMC	Monocyte CD14 IL6	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_PBMC	Monocyte CD16	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_PBMC	Monocyte CD16 IFN stim	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_PBMC	Monocyte CD16+C1	monocyte/macrophage	rule08:monocyte/macrophage
+PaediatricAdult_COVID19_PBMC	NK	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_PBMC	NK CD56	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_PBMC	NK IFN stim	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_PBMC	NKT	NK/ILC	rule04:NK/ILC
+PaediatricAdult_COVID19_PBMC	Plasma cells	plasma	rule02:plasma
+PaediatricAdult_COVID19_PBMC	Plasmablasts	plasma	rule02:plasma
+PaediatricAdult_COVID19_PBMC	Platelets	other	
+PaediatricAdult_COVID19_PBMC	RBC	erythroid	rule11:erythroid
+PaediatricAdult_COVID19_PBMC	T CD4 CTL	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD4 helper	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD4 naive	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD4 naive IFN stim	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD8 CM	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD8 CTL	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD8 CTL IFN stim	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD8 EM	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD8 EMRA	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T CD8 naive	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T g/d	T	rule05:T
+PaediatricAdult_COVID19_PBMC	T reg	T	rule05:T
+PaediatricAdult_COVID19_PBMC	cDC1	DC	rule06:DC
+PaediatricAdult_COVID19_PBMC	cDC2	DC	rule06:DC
+PaediatricAdult_COVID19_PBMC	pDC	DC	rule06:DC
+Pan_Fetal_Human	ABT(ENTRY)	other	
+Pan_Fetal_Human	AS_DC	DC	rule06:DC
+Pan_Fetal_Human	B1	other	
+Pan_Fetal_Human	CD4+T	T	rule05:T
+Pan_Fetal_Human	CD8+T	T	rule05:T
+Pan_Fetal_Human	CD8AA	other	
+Pan_Fetal_Human	CHONDROCYTE	fibroblast	rule19:fibroblast
+Pan_Fetal_Human	CMP	progenitor/stem	rule12:progenitor/stem
+Pan_Fetal_Human	CYCLING_B	other	
+Pan_Fetal_Human	CYCLING_DC	DC	rule06:DC
+Pan_Fetal_Human	CYCLING_EPITHELIUM	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	CYCLING_FIBROBLAST_I	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	CYCLING_FIBROBLAST_II	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	CYCLING_ILC	NK/ILC	rule04:NK/ILC
+Pan_Fetal_Human	CYCLING_MEMP	erythroid	rule11:erythroid
+Pan_Fetal_Human	CYCLING_MPP	progenitor/stem	rule12:progenitor/stem
+Pan_Fetal_Human	CYCLING_NK	NK/ILC	rule04:NK/ILC
+Pan_Fetal_Human	CYCLING_PDC	DC	rule06:DC
+Pan_Fetal_Human	CYCLING_T	T	rule05:T
+Pan_Fetal_Human	CYCLING_YS_ERY	erythroid	rule11:erythroid
+Pan_Fetal_Human	DC1	DC	rule06:DC
+Pan_Fetal_Human	DC2	DC	rule06:DC
+Pan_Fetal_Human	DC_PROGENITOR	DC	rule06:DC
+Pan_Fetal_Human	DEVELOPING_NEPHRON_I	other	
+Pan_Fetal_Human	DEVELOPING_NEPHRON_II	other	
+Pan_Fetal_Human	DN(P)_T	T	rule05:T
+Pan_Fetal_Human	DN(Q)_T	T	rule05:T
+Pan_Fetal_Human	DN(early)_T	T	rule05:T
+Pan_Fetal_Human	DOUBLET	unknown	NON_CALLS
+Pan_Fetal_Human	DOUBLETS_FIBRO_ERY	unknown	NON_CALLS
+Pan_Fetal_Human	DOUBLET_ENDOTHELIUM_ERYTHROCYTE	unknown	NON_CALLS
+Pan_Fetal_Human	DOUBLET_ERY_B	unknown	NON_CALLS
+Pan_Fetal_Human	DOUBLET_IMMUNE_FIBROBLAST	unknown	NON_CALLS
+Pan_Fetal_Human	DOUBLET_LYMPHOID_MACROPHAGE	unknown	NON_CALLS
+Pan_Fetal_Human	DOUBLET_VSMC_ERYTHROCYTE	unknown	NON_CALLS
+Pan_Fetal_Human	DP(P)_T	T	rule05:T
+Pan_Fetal_Human	DP(Q)_T	T	rule05:T
+Pan_Fetal_Human	EARLY_ERY	erythroid	rule11:erythroid
+Pan_Fetal_Human	EARLY_MK	other	
+Pan_Fetal_Human	ENDOTHELIUM_I	endothelial	rule17:endothelial
+Pan_Fetal_Human	ENDOTHELIUM_II	endothelial	rule17:endothelial
+Pan_Fetal_Human	ENDOTHELIUM_III	endothelial	rule17:endothelial
+Pan_Fetal_Human	ENDOTHELIUM_IV	endothelial	rule17:endothelial
+Pan_Fetal_Human	ENDOTHELIUM_V	endothelial	rule17:endothelial
+Pan_Fetal_Human	ENTEROENDOCRINE_I	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Pan_Fetal_Human	ENTEROENDOCRINE_II	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Pan_Fetal_Human	EOSINOPHIL_BASOPHIL	monocyte/macrophage	rule16:monocyte/macrophage
+Pan_Fetal_Human	EPITHELIUM_I	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	EPITHELIUM_II	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	FIBROBLAST_I	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_II	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_III	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_IV	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_IX	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_V	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_VI	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_VII	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_VIII	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_X	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XI	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XII	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XIII	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XIV	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XV	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XVI	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	FIBROBLAST_XVII	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	GLIAL	neural/glial	rule14:neural/glial
+Pan_Fetal_Human	GMP	progenitor/stem	rule12:progenitor/stem
+Pan_Fetal_Human	HEPATOCYTE-LIKE	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	HEPATOCYTE_I	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	HEPATOCYTE_II	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	HIGH_MITO	other	
+Pan_Fetal_Human	HSC_MPP	progenitor/stem	rule12:progenitor/stem
+Pan_Fetal_Human	ILC2	NK/ILC	rule04:NK/ILC
+Pan_Fetal_Human	ILC3	NK/ILC	rule04:NK/ILC
+Pan_Fetal_Human	IMMATURE_B	other	
+Pan_Fetal_Human	INTERSTITIAL_CELLS_OF_CAJAL	other	
+Pan_Fetal_Human	KERATINOCYTE	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	LANGERHANS_CELLS	DC	rule06:DC
+Pan_Fetal_Human	LARGE_PRE_B	other	
+Pan_Fetal_Human	LATE_ERY	erythroid	rule11:erythroid
+Pan_Fetal_Human	LATE_MK	other	
+Pan_Fetal_Human	LATE_PRO_B	other	
+Pan_Fetal_Human	LMPP_MLP	progenitor/stem	rule12:progenitor/stem
+Pan_Fetal_Human	LOW_QUALITY	other	
+Pan_Fetal_Human	LOW_QUALITY_MACROPHAGE	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	LOW_QUALITY_MID_ERY_(HIGH_RIBO)	erythroid	rule11:erythroid
+Pan_Fetal_Human	LOW_Q_INCONSISTENT	other	
+Pan_Fetal_Human	MACROPHAGE_ERY	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_IRON_RECYCLING	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_KUPFFER_LIKE	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_LYVE1_HIGH	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_MHCII_HIGH	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_PERI	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_PROLIFERATING	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MACROPHAGE_TREM2	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MAST_CELL	mast	rule07:mast
+Pan_Fetal_Human	MATURE_B	other	
+Pan_Fetal_Human	MELANOCYTE	epithelial/keratinocyte	rule20:epithelial/keratinocyte
+Pan_Fetal_Human	MEMP	erythroid	rule11:erythroid
+Pan_Fetal_Human	MEP	other	
+Pan_Fetal_Human	MESENCHYMAL_LYMPHOID_TISSUE_ORGANISER	fibroblast	rule15:fibroblast
+Pan_Fetal_Human	MESOTHELIUM	other	
+Pan_Fetal_Human	MID_ERY	erythroid	rule11:erythroid
+Pan_Fetal_Human	MIGRATORY_DC	DC	rule06:DC
+Pan_Fetal_Human	MONOCYTE_III_IL1B	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MONOCYTE_II_CCR2	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MONOCYTE_I_CXCR4	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MOP	other	
+Pan_Fetal_Human	MUSCLE_SATELLITE	other	
+Pan_Fetal_Human	MYELOCYTE	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	MYOFIBROBLAST	fibroblast	rule19:fibroblast
+Pan_Fetal_Human	MYOFIBROBLAST_I	fibroblast	rule19:fibroblast
+Pan_Fetal_Human	NEURON	neural/glial	rule14:neural/glial
+Pan_Fetal_Human	NEUTROPHIL	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	NK	NK/ILC	rule04:NK/ILC
+Pan_Fetal_Human	OSTEOBLAST	other	
+Pan_Fetal_Human	OSTEOCLAST	other	
+Pan_Fetal_Human	PDC	DC	rule06:DC
+Pan_Fetal_Human	PLACENTAL_CONTAMINANTS	other	
+Pan_Fetal_Human	PLASMA_B	other	
+Pan_Fetal_Human	PRE_DC2	DC	rule06:DC
+Pan_Fetal_Human	PRE_PRO_B	other	
+Pan_Fetal_Human	PROMONOCYTE	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	PROMYELOCYTE	monocyte/macrophage	rule08:monocyte/macrophage
+Pan_Fetal_Human	PRO_B	other	
+Pan_Fetal_Human	SKELETAL_MUSCLE	other	
+Pan_Fetal_Human	SMALL_PRE_B	other	
+Pan_Fetal_Human	SMOOTH_MUSCLE	other	
+Pan_Fetal_Human	TREG	T	rule05:T
+Pan_Fetal_Human	TYPE_1_INNATE_T	T	rule05:T
+Pan_Fetal_Human	TYPE_3_INNATE_T	T	rule05:T
+Pan_Fetal_Human	VSMC_PERICYTE	muscle	rule13:muscle
+Pan_Fetal_Human	VSMC_PERICYTE_I	muscle	rule13:muscle
+Pan_Fetal_Human	VSMC_PERICYTE_II	muscle	rule13:muscle
+Pan_Fetal_Human	VSMC_PERICYTE_III	muscle	rule13:muscle
+Pan_Fetal_Human	YS_ERY	erythroid	rule11:erythroid
+Pan_Fetal_Human	YS_STROMA	other	
+Thymus_Allograft_PBMC	ABT(ENTRY)	other	
+Thymus_Allograft_PBMC	B_MEM	B	rule10:B
+Thymus_Allograft_PBMC	B_MEM_ATYPICAL	B	rule10:B
+Thymus_Allograft_PBMC	B_NAIVE	B	rule10:B
+Thymus_Allograft_PBMC	B_PROGENITOR	B	rule10:B
+Thymus_Allograft_PBMC	B_THYMIC	B	rule10:B
+Thymus_Allograft_PBMC	B_T_PROGENITOR	T	rule05:T
+Thymus_Allograft_PBMC	CD4+T_CTL	T	rule05:T
+Thymus_Allograft_PBMC	CD4+T_HELPER	T	rule05:T
+Thymus_Allograft_PBMC	CD4+T_NAIVE	T	rule05:T
+Thymus_Allograft_PBMC	CD8+T_CTL	T	rule05:T
+Thymus_Allograft_PBMC	CD8+T_CYCLING	T	rule05:T
+Thymus_Allograft_PBMC	CD8+T_MEM	T	rule05:T
+Thymus_Allograft_PBMC	CD8+T_NAIVE	T	rule05:T
+Thymus_Allograft_PBMC	CD8AA(ENTRY)	other	
+Thymus_Allograft_PBMC	CD8AA(I)	other	
+Thymus_Allograft_PBMC	CD8AA(II)	other	
+Thymus_Allograft_PBMC	DC1	DC	rule06:DC
+Thymus_Allograft_PBMC	DC2	DC	rule06:DC
+Thymus_Allograft_PBMC	DN(EARLY)_T	T	rule05:T
+Thymus_Allograft_PBMC	DN(P)_T	T	rule05:T
+Thymus_Allograft_PBMC	DN(Q)_T	T	rule05:T
+Thymus_Allograft_PBMC	DP(P)_T	T	rule05:T
+Thymus_Allograft_PBMC	DP(Q)_T	T	rule05:T
+Thymus_Allograft_PBMC	EARLY_ERY	erythroid	rule11:erythroid
+Thymus_Allograft_PBMC	ENDOTHELIUM_ARTERIAL	endothelial	rule17:endothelial
+Thymus_Allograft_PBMC	ENDOTHELIUM_CAPILLARY	endothelial	rule09:endothelial
+Thymus_Allograft_PBMC	ENDOTHELIUM_CAPILLARY_CYCLING	endothelial	rule09:endothelial
+Thymus_Allograft_PBMC	ENDOTHELIUM_LYMPHATIC	endothelial	rule09:endothelial
+Thymus_Allograft_PBMC	ENDOTHELIUM_VENOUS	endothelial	rule17:endothelial
+Thymus_Allograft_PBMC	ERYTHROCYTE	erythroid	rule11:erythroid
+Thymus_Allograft_PBMC	FIBROBLAST_CYCLING	fibroblast	rule15:fibroblast
+Thymus_Allograft_PBMC	FIBROBLAST_FETAL_CCL21	fibroblast	rule15:fibroblast
+Thymus_Allograft_PBMC	FIBROBLAST_FETAL_RSPO2	fibroblast	rule15:fibroblast
+Thymus_Allograft_PBMC	FIBROBLAST_INTERLOBULAR	fibroblast	rule15:fibroblast
+Thymus_Allograft_PBMC	FIBROBLAST_MEDULLARY	fibroblast	rule15:fibroblast
+Thymus_Allograft_PBMC	FIBROBLAST_PERILOBULAR	fibroblast	rule15:fibroblast
+Thymus_Allograft_PBMC	GDT	T	rule05:T
+Thymus_Allograft_PBMC	GDT_CTL	T	rule05:T
+Thymus_Allograft_PBMC	GLIAL	neural/glial	rule14:neural/glial
+Thymus_Allograft_PBMC	HPC_CIRCULATING	progenitor/stem	rule12:progenitor/stem
+Thymus_Allograft_PBMC	ILC3	NK/ILC	rule04:NK/ILC
+Thymus_Allograft_PBMC	MACROPHAGE	monocyte/macrophage	rule08:monocyte/macrophage
+Thymus_Allograft_PBMC	MAIT	T	rule05:T
+Thymus_Allograft_PBMC	MAST_CELL	mast	rule07:mast
+Thymus_Allograft_PBMC	MESOTHELIUM	other	
+Thymus_Allograft_PBMC	MIGRATORY_DC	DC	rule06:DC
+Thymus_Allograft_PBMC	MONOCYTE_CD14	monocyte/macrophage	rule08:monocyte/macrophage
+Thymus_Allograft_PBMC	MONOCYTE_CD16	monocyte/macrophage	rule08:monocyte/macrophage
+Thymus_Allograft_PBMC	MONOCYTE_THYMIC	monocyte/macrophage	rule08:monocyte/macrophage
+Thymus_Allograft_PBMC	MUSCLE_SATELLITE	other	
+Thymus_Allograft_PBMC	MYELOID_PROGENITOR	monocyte/macrophage	rule08:monocyte/macrophage
+Thymus_Allograft_PBMC	MYOFIBRE_FAST	other	
+Thymus_Allograft_PBMC	MYOFIBRE_SLOW	other	
+Thymus_Allograft_PBMC	MYOFIBROBLAST	fibroblast	rule19:fibroblast
+Thymus_Allograft_PBMC	NEUTROPHIL	monocyte/macrophage	rule08:monocyte/macrophage
+Thymus_Allograft_PBMC	NK_CIRCULATING_CD56bright	NK/ILC	rule04:NK/ILC
+Thymus_Allograft_PBMC	NK_CIRCULATING_CD56dim	NK/ILC	rule04:NK/ILC
+Thymus_Allograft_PBMC	NK_THYMIC	NK/ILC	rule04:NK/ILC
+Thymus_Allograft_PBMC	PERICYTE	muscle	rule13:muscle
+Thymus_Allograft_PBMC	PLASMA_B	other	
+Thymus_Allograft_PBMC	PLATELET	other	
+Thymus_Allograft_PBMC	T(AGONIST)	T	rule05:T
+Thymus_Allograft_PBMC	TEC_CILLIATED	other	
+Thymus_Allograft_PBMC	TEC_IONOCYTE	other	
+Thymus_Allograft_PBMC	TEC_MYO	other	
+Thymus_Allograft_PBMC	TEC_NEURO	other	
+Thymus_Allograft_PBMC	TEC_TUFT	epithelial/keratinocyte	rule18:epithelial/keratinocyte
+Thymus_Allograft_PBMC	TREG	T	rule05:T
+Thymus_Allograft_PBMC	TREG_CIRCULATING	T	rule05:T
+Thymus_Allograft_PBMC	TREG_RESIDENT_THYMIC	T	rule05:T
+Thymus_Allograft_PBMC	VSMC	fibroblast	rule19:fibroblast
+Thymus_Allograft_PBMC	cTECI	other	
+Thymus_Allograft_PBMC	cTECII	other	
+Thymus_Allograft_PBMC	cTECIII	other	
+Thymus_Allograft_PBMC	mTECI	other	
+Thymus_Allograft_PBMC	mTECII	other	
+Thymus_Allograft_PBMC	mTECIII	other	
+Thymus_Allograft_PBMC	mTECI_TRANS	other	
+Thymus_Allograft_PBMC	mTEC_CULTURE	other	
+Thymus_Allograft_PBMC	mcTEC	other	
+Thymus_Allograft_PBMC	pDC	DC	rule06:DC
