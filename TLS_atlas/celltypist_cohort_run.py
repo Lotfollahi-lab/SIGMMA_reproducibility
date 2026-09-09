@@ -87,6 +87,11 @@ def main():
     p.add_argument("--chunk", type=int, default=C.CHUNK)
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--max-files", type=int, default=0)
+    p.add_argument("--models", default="",
+                   help="override the cohort's model list. 'all_human' uses every human model "
+                        "in CELLTYPIST_MODELS.tsv; or a comma-separated list of names.")
+    p.add_argument("--models-tsv",
+                   default="/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/docs/CELLTYPIST_MODELS.tsv")
     a = p.parse_args()
 
     spec = C.COHORTS[a.cohort]
@@ -94,8 +99,20 @@ def main():
     ct_models.models_path = C.MODEL_DIR
     available = ct_models.get_all_models()
 
+    if a.models == "all_human":
+        # every human model. The 13 non-human ones are excluded by species, which is detected
+        # from the model name and vocabulary in celltypist_ontology.py, not hand-listed.
+        import csv as _csv
+        want_names = [r["model"] for r in _csv.DictReader(open(a.models_tsv), delimiter="\t")
+                      if r["species"] == "human"]
+        print(f"  --models all_human: {len(want_names)} models", flush=True)
+    elif a.models:
+        want_names = [x.strip() for x in a.models.split(",") if x.strip()]
+    else:
+        want_names = spec["models"]
+
     wanted = []
-    for m in spec["models"]:
+    for m in want_names:
         r = cfg.resolve_model(m, available)
         if r is None:
             print(f"  MODEL MISSING, skipped: {m}", flush=True)
