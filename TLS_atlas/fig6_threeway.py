@@ -50,6 +50,11 @@ for f in files:
                                     "celltypist_allmodels_entropy",
                                     "annotation_comparison_group"])
     m = d[["manual_broad", "celltypist_allmodels_broad", "celltypist_context_broad"]].notna().all(axis=1)
+    if int(m.sum()) == 0:
+        # a cohort with no usable manual annotation (lung) has nothing to compare against, and
+        # would otherwise draw an empty row plus a legend entry with no line
+        print(f"  skipped {c}: no cell has all three annotations")
+        continue
     dat[c] = d[m]
 coh = sorted(dat, key=lambda c: -len(dat[c]))
 
@@ -68,7 +73,7 @@ for i, c in zip(y, coh):
     ax.barh(i - h/2, b, height=h, color=CTX)
     ax.text(a + 1, i + h/2, f"{a:.1f}", va="center", fontsize=5.9, color=MUTE)
     ax.text(b + 1, i - h/2, f"{b:.1f}", va="center", fontsize=5.9, color=CTX)
-    ax.text(max(a, b) + 9.5, i, f"n={len(d):,}", va="center", fontsize=5.5, color=MUTE)
+    ax.text(max(a, b) + 12.5, i, f"n={len(d):,}", va="center", fontsize=5.5, color=MUTE)
 ax.set_yticks(y); ax.set_yticklabels([NICE.get(c, c) for c in coh])
 ax.set_xlim(0, 118); ax.set_xlabel("Agreement with manual (%)")
 ax.set_xticks([0, 20, 40, 60, 80, 100]); ax.spines["bottom"].set_bounds(0, 100)

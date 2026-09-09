@@ -13,7 +13,7 @@ Three independent annotation methods exist for parts of this corpus. The scienti
 | | name | what it is |
 |---|---|---|
 | A | manual | human/curated annotation, per cohort, different vocabulary each |
-| B | naive all-model | mode over 49 CellTypist models, after ontology mapping |
+| B | naive all-model | mode over all models after ontology mapping: 49 from am74's run where it covers our cells, or 48 human models run locally (CTCL) |
 | C | context-aware | strict majority of models *eligible* for each category |
 
 **Answer: B beats C in three of four cohorts and ties in the fourth.** Details in §6.
@@ -121,18 +121,27 @@ keratinocyte.
 
 ## 6. Result — the section 20 answer
 
-`celltypist_threeway.py`, on **14,244,142 cells**, all three annotations on identical cells:
+`celltypist_threeway.py`, on **18.0M cells across five cohorts**, all three annotations on
+identical cells. CTCL was added by running all 48 human models ourselves
+(`--models all_human`), which is the only way to get it: am74's run contains zero CTCL cells.
 
-| cohort | B: naive 49 | C: context-aware | winner |
-|---|---|---|---|
-| glioblastoma | **79.2%** | 57.6% | naive +21.6 |
-| liver | **62.3%** | 50.5% | naive +11.8 |
-| renal cell carcinoma | **55.6%** | 43.1% | naive +12.5 |
-| skin | 71.1% | **71.5%** | tie |
+| cohort | tissue model available to the context rule | B: naive | C: context | margin |
+|---|---|---|---|---|
+| glioblastoma | `Developing_Human_Brain`, only **389 genes matched** | **79.2%** | 57.6% | naive +21.6 |
+| renal cell carcinoma | **none exists** | **55.6%** | 43.1% | naive +12.5 |
+| liver | `Healthy_Human_Liver`, only **17 labels** | **62.3%** | 50.5% | naive +11.8 |
+| CTCL | `Adult_Human_Skin`, 34 labels, 4,994-gene panel | **65.5%** | 63.9% | naive +1.6 |
+| skin | `Adult_Human_Skin`, same | 71.1% | **71.5%** | context +0.4 |
 
-**Blind averaging over 49 models matches the manual annotation better than a curated 3-model
-consensus.** Model diversity beat model selection. Glioblastoma is the sharpest case and it is
-the one the eligibility rule was designed to fix.
+**The conclusion is not "diversity beats selection". It is that context-aware selection is only
+as good as the tissue model available.** The margin tracks tissue-model quality almost
+monotonically: it ties or loses narrowly where a genuinely good tissue model exists (skin,
+CTCL, both `Adult_Human_Skin`), and loses badly where the model is gene-poor (glioblastoma,
+389 genes), shallow (liver, 17 labels), or absent (ccRCC). For most tissues no good model
+exists, which is why naive wins in aggregate.
+
+Sanity check on the CTCL run: the naive vote, from 48 models never told what tissue they were
+looking at, calls **1,610,141 cells T** — 42% of a T-cell lymphoma at broad level.
 
 **But the naive vote is diffuse and well calibrated.** Median vote fraction 0.24–0.26, median
 entropy ~2.9 bits, yet agreement rises from ~27% at vote fraction 0.15 to **>95% above 0.5**.
@@ -155,9 +164,24 @@ Built by `build_consensus_sets.py` →
 
 | set | definition | cells |
 |---|---|---|
-| **`CONSENSUS_CORE`** | 3 annotations present, ≥2 agree | 6,536,643 (20.9%) |
-| **`CONSENSUS_EXTENDED`** | ≥2 annotations present, ≥2 agree (strict superset) | 12,212,003 (39.0%) |
-| **`CONSENSUS_USABLE`** | every cell with a manual label, plus every cell with no manual label where the two CellTypist methods agree | 17,715,419 (56.5%) |
+| **`CONSENSUS_CORE`** | 3 annotations present, ≥2 agree | 9,079,190 (29.0%) |
+| **`CONSENSUS_EXTENDED`** | ≥2 annotations present, ≥2 agree (strict superset) | 13,578,043 (43.3%) |
+| **`CONSENSUS_USABLE`** | every cell with a manual label, plus every cell with no manual label where the two CellTypist methods agree | 17,754,750 (56.6%) |
+
+Per cohort (after CTCL's 48-model run):
+
+| cohort | CORE | EXTENDED | USABLE |
+|---|---|---|---|
+| CTCL | 2,542,547 (**67.1%**) | 3,121,958 (82.4%) | 3,746,177 (98.9%) |
+| liver | 3,806,676 (36.5%) | 5,574,378 (53.4%) | 7,746,239 (74.2%) |
+| renal cell carcinoma | 1,258,235 (40.7%) | 1,947,259 (63.0%) | 2,932,363 (94.8%) |
+| glioblastoma | 982,711 (32.1%) | 1,787,219 (58.4%) | 1,990,524 (65.1%) |
+| skin | 489,021 (53.7%) | 634,720 (69.7%) | 826,938 (90.8%) |
+| lung | 0 | 512,509 (31.0%) | 512,509 (31.0%) |
+| adrenocortical, ovary | 0 | 0 | 0 |
+
+CTCL has the highest core rate in the corpus at 67.1%, because it is the only cohort whose
+naive annotation was produced on our own cells with no join loss at all.
 
 `CORE` and `EXTENDED` measure agreement. **`USABLE` is the deliverable**: the working
 annotation. Manual is taken as given and never overwritten; CellTypist only fills gaps. A cell

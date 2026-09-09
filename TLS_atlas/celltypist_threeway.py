@@ -15,6 +15,12 @@ from __future__ import annotations
 import argparse, glob, os, sys
 import numpy as np, pandas as pd
 
+# Cohorts whose manual annotation is NOT of our cells. Kept in sync with the same set in
+# build_consensus_sets.py. Without this, lung's 390 chance cell_id collisions out of 1.65M
+# survive into the summary as "manual vs all-models 13.95%" over n=258, which reads as a
+# result and is noise.
+MANUAL_NOT_OURS = {"lung"}
+
 CTX = "celltypist_context_broad"
 ALL = "celltypist_allmodels_broad"
 MAN = "manual_broad"
@@ -54,6 +60,10 @@ def main():
 
         for c in (MAN, ALL, CTX):
             d[c] = d[c].where(~d[c].isin(BAD))
+        if cohort in MANUAL_NOT_OURS:
+            d[MAN] = pd.Series(pd.NA, index=d.index, dtype="object")
+            print(f"   manual dropped: {cohort}'s labels are of different physical sections",
+                  flush=True)
 
         d["manual_vs_allmodels_agree"] = d[MAN] == d[ALL]
         d["manual_vs_context_agree"] = d[MAN] == d[CTX]
@@ -63,6 +73,10 @@ def main():
         mA = d[[MAN, ALL]].notna().all(axis=1)
         mC = d[[MAN, CTX]].notna().all(axis=1)
         both = d[[MAN, ALL, CTX]].notna().all(axis=1)
+        # the two CellTypist methods can be compared without a manual label, and for a cohort
+        # with no usable manual (lung) that is the only comparison there is. Requiring all
+        # three here threw away a valid number on 1.4M cells.
+        mAC = d[[ALL, CTX]].notna().all(axis=1)
         rows.append(dict(
             cohort=cohort, joined=len(d),
             n_manual_vs_allmodels=int(mA.sum()),
@@ -70,7 +84,8 @@ def main():
             n_manual_vs_context=int(mC.sum()),
             manual_vs_context_pct=round(100 * (d.loc[mC, MAN] == d.loc[mC, CTX]).mean(), 2) if mC.any() else np.nan,
             n_three_way=int(both.sum()),
-            allmodels_vs_context_pct=round(100 * (d.loc[both, ALL] == d.loc[both, CTX]).mean(), 2) if both.any() else np.nan,
+            n_allmodels_vs_context=int(mAC.sum()),
+            allmodels_vs_context_pct=round(100 * (d.loc[mAC, ALL] == d.loc[mAC, CTX]).mean(), 2) if mAC.any() else np.nan,
             median_allmodels_vote_frac=round(float(d["celltypist_allmodels_vote_fraction"].median()), 3),
             median_allmodels_entropy=round(float(d["celltypist_allmodels_entropy"].median()), 3),
         ))
@@ -82,7 +97,8 @@ def main():
         print(f"== {cohort}: {len(d):,} joined")
         print(f"   manual vs all-models  {rows[-1]['manual_vs_allmodels_pct']}%  (n={int(mA.sum()):,})")
         print(f"   manual vs context     {rows[-1]['manual_vs_context_pct']}%  (n={int(mC.sum()):,})")
-        print(f"   all-models vs context {rows[-1]['allmodels_vs_context_pct']}%")
+        print(f"   all-models vs context {rows[-1]['allmodels_vs_context_pct']}%  "
+              f"(n={int(mAC.sum()):,}, no manual needed)")
         print("   " + " | ".join(f"{k} {100*v/both.sum():.1f}%" for k, v in vc.items()), flush=True)
 
     if rows:
