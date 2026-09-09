@@ -186,7 +186,83 @@ undefined with a single opinion.
 
 ---
 
-## 8. Paths
+---
+
+## 8. Figures
+
+All in `docs/figures/`, PNG and vector PDF (Type 42 fonts, editable text). The producing
+script is named for each. Every number in them is measured; none is illustrative.
+
+### Figure 1 — corpus size and manual annotation
+`annot_figures.py` → `fig1_manual_annotation.pdf`
+
+![Figure 1](figures/fig1_manual_annotation.png)
+
+One bar per cohort: bar length is corpus size, the filled part is the annotated fraction.
+`≥100%` marks cohorts whose annotation object is not nested in our corpus. Panels B and C
+separate two things that get conflated: skin has the deepest vocabulary in the corpus
+(92 labels) and 80 B cells, while liver has 28 labels and a real B compartment.
+
+### Figure 2 — the CellTypist landscape
+`annot_figures.py` → `fig2_celltypist.pdf`
+
+![Figure 2](figures/fig2_celltypist.png)
+
+Panel A is am74's inherited run, hatched because the labels do not decode. Panel C is the
+model-to-cohort assignment by role, and carries two findings: **no kidney model exists** among
+the installed models, so ccRCC has no tissue reference, and the four HEST cohorts are marked
+`†` for panels below the 4,000-gene threshold.
+
+### Figure 3 — where the two annotation sets overlap
+`annot_figures.py` → `fig3_overlap.pdf`
+
+![Figure 3](figures/fig3_overlap.png)
+
+Manual, CellTypist and the intersection, per cohort, with the reason each failure occurred
+(instrument-run names, anonymous batch names, absent from the run, public 10x sample).
+**Superseded in part**: the section-name parser was later fixed and the true overlap is 100
+sections / 20,632,810 cells, not the 45 / 4.7M shown here. Kept because the failure taxonomy
+is still correct.
+
+### Figure 5 — all-vote versus eligibility-aware
+`fig5_agreement.py` → `fig5_agreement.pdf`
+
+![Figure 5](figures/fig5_agreement.png)
+
+Two voting rules on identical cells, one fixed denominator throughout (every cell in the
+cohort), which is what makes the panels readable against each other. Panel B is the cost of
+the eligibility fix: **66% of glioblastoma's calls rest on a single model** matching only 389
+genes.
+
+### Figure 6 — does averaging 49 models help? (the section 20 answer)
+`fig6_threeway.py` → `fig6_threeway.pdf`
+
+![Figure 6](figures/fig6_threeway.png)
+
+The main scientific output. Panel A is the head-to-head on identical cells; panel D is the
+one to read first, showing that the naive vote's confidence is **well calibrated** even though
+it is biologically blind — agreement climbs from ~27% at vote fraction 0.15 to above 95% past
+0.5. That makes `celltypist_allmodels_vote_fraction` a usable filter.
+
+### The three cell sets
+`fig_consensus_sets.py` → three files.
+
+![CONSENSUS_CORE](figures/fig_consensus_core.png)
+
+![CONSENSUS_EXTENDED](figures/fig_consensus_extended.png)
+
+![CONSENSUS_USABLE](figures/fig_consensus_usable.png)
+
+`CORE` and `EXTENDED` split panel A by agreement; `USABLE` splits it by **source**, because it
+answers a different question: not "do the methods concur" but "what annotation do we have to
+work with". Panel B of each is the cell-type composition, and doubles as a sanity check —
+glioblastoma's core is 78% neural/glial, CTCL's is 41% T, lung's carries 13% plasma cells.
+
+**Not generated:** `fig4_annotation_state.py` exists but was never run. It was written before
+the agreement analysis and superseded by figures 5 and 6; it is left in the tree rather than
+deleted, but there is no `fig4` output and none is expected.
+
+## 9. Paths
 
 **Code** (all in `~/SIGMMA_reproducibility/TLS_atlas/`, mirrored on the farm at
 `/lustre/scratch126/cellgen/lotfollahi/ss69/TLS/`):
@@ -213,7 +289,7 @@ undefined with a single opinion.
 
 ---
 
-## 9. Known problems
+## 10. Known problems
 
 1. **Lung's manual annotation is of different physical sections.** Duy's cellassign labels join
    to 390 of 1,654,988 cells (chance level). Spatial registration over all 8 dihedral
@@ -275,7 +351,7 @@ undefined with a single opinion.
 
 ---
 
-## 10. Not done
+## 11. Not done
 
 - Marker-based sanity checks (spec §17)
 - Disagreement/review table (spec §18)
