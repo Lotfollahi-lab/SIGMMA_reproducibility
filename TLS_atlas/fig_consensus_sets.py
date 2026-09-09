@@ -130,3 +130,81 @@ draw("CONSENSUS_CORE", "core",
 draw("CONSENSUS_EXTENDED", "extended",
      "CONSENSUS_EXTENDED  ·  at least two annotations present, at least two agree",
      "fig_consensus_extended", split_core=True)
+
+
+# ---------------------------------------------------------------- CONSENSUS_USABLE
+# Different question from CORE/EXTENDED: not "do the methods agree" but "what annotation do we
+# actually have to work with". Panel A therefore splits by SOURCE (manual vs CellTypist fill),
+# not by agreement.
+fig = plt.figure(figsize=(7.2, 4.6))
+gs = fig.add_gridspec(1, 2, width_ratios=[1.18, 1.0], wspace=0.30)
+MAN_C, CT_C = "#2f6f4e", "#e8a33d"
+
+ax = fig.add_subplot(gs[0])
+y = np.arange(len(s))[::-1]
+for i, r in zip(y, s.itertuples()):
+    n = r.cells
+    a, b = r.usable_manual, r.usable_celltypist
+    rest = n - a - b
+    x = 0.0
+    for v, c in ((100*a/n, MAN_C), (100*b/n, CT_C), (100*rest/n, OUTC)):
+        if v > 0:
+            ax.barh(i, v, left=x, height=0.62, color=c, edgecolor="none")
+            if v >= 10:
+                ax.text(x + v/2, i, f"{v:.0f}", va="center", ha="center", fontsize=5.9,
+                        color="white" if c is not OUTC else MUTE)
+            x += v
+    ax.text(101.5, i, f"{a+b:,}", va="center", fontsize=5.9,
+            color=INK if (a+b) else MUTE)
+ax.set_yticks(y); ax.set_yticklabels([NICE.get(c, c) for c in s["cohort"]])
+ax.set_ylim(-0.7, len(s) - 0.3)
+ax.set_xlim(0, 100); ax.set_xlabel("Percentage of cells in cohort")
+ax.tick_params(axis="y", length=0)
+ax.text(101.5, len(s) - 0.35, "cells in set", fontsize=6.2, color=INK, va="center")
+ax.set_title("CONSENSUS_USABLE: coverage and source", loc="left", pad=6)
+hh = [Rectangle((0,0),1,1, fc=c, ec="none") for c in (MAN_C, CT_C, OUTC)]
+ax.legend(hh, ["manual annotation, taken as given",
+               "no manual, filled by CellTypist agreement",
+               "no usable annotation"],
+          frameon=False, loc="upper center", ncol=1, bbox_to_anchor=(0.42, -0.12),
+          handlelength=1.1, handleheight=0.9)
+ax.text(-0.40, 1.05, "A", transform=ax.transAxes, fontsize=9.5, fontweight="bold", ha="right")
+
+ax = fig.add_subplot(gs[1])
+cc = comp[comp["set"] == "usable"]
+piv = cc.pivot_table(index="cohort", columns="broad", values="cells", aggfunc="sum").fillna(0)
+piv = piv.reindex(s["cohort"].tolist()).fillna(0.0)
+order = piv.sum(axis=0).sort_values(ascending=False).index.tolist()
+piv = piv[order]
+tot = piv.sum(axis=1)
+pct = piv.div(tot.where(tot > 0, 1), axis=0) * 100
+yy = np.arange(len(pct))[::-1]
+for i, (cname, row) in zip(yy, pct.iterrows()):
+    if tot[cname] == 0:
+        ax.text(50, i, "not in this set", va="center", ha="center", fontsize=5.8, color=MUTE)
+        continue
+    x = 0.0
+    for b in order:
+        v = row[b]
+        if v <= 0: continue
+        ax.barh(i, v, left=x, height=0.62, color=PAL.get(b, "#c9ccd1"), edgecolor="none")
+        if v >= 12:
+            ax.text(x + v/2, i, f"{v:.0f}", va="center", ha="center", fontsize=5.6, color="white")
+        x += v
+ax.set_yticks(yy); ax.set_yticklabels([])
+ax.set_ylim(-0.7, len(pct) - 0.3)
+ax.set_xlim(0, 100); ax.set_xlabel("Composition of the set (%)")
+ax.tick_params(axis="y", length=0)
+ax.set_title("Cell types in the set", loc="left", pad=6)
+hh = [Rectangle((0,0),1,1, fc=PAL.get(b, "#c9ccd1"), ec="none") for b in order[:10]]
+ax.legend(hh, order[:10], frameon=False, loc="upper center", ncol=2,
+          bbox_to_anchor=(0.5, -0.12), handlelength=1.0, handleheight=0.9,
+          columnspacing=0.9, labelspacing=0.28, fontsize=6.0)
+ax.text(-0.08, 1.05, "B", transform=ax.transAxes, fontsize=9.5, fontweight="bold", ha="right")
+
+fig.suptitle("CONSENSUS_USABLE  \u00b7  every manually annotated cell, plus every cell "
+             "CellTypist is confident about", x=0.09, ha="left", fontsize=9, y=1.02)
+fig.savefig(f"{OUT}/fig_consensus_usable.pdf")
+fig.savefig(f"{OUT}/fig_consensus_usable.png")
+plt.close(fig)
+print("wrote fig_consensus_usable")

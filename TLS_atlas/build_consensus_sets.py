@@ -1,4 +1,4 @@
-"""Build the two named, reusable cell sets.
+"""Build the three named, reusable cell sets.
 
   CONSENSUS_CORE      3 annotations present, >= 2 of them agree on the broad class.
                       The high-confidence set. Manual, naive-49 and context-aware all present.
@@ -8,7 +8,17 @@
                       CTCL (absent from am74's run, proven by fingerprint) and lung (its
                       manual annotation is of different physical sections).
 
-Both carry `consensus_broad`, the agreed label, so they are directly usable downstream.
+  CONSENSUS_USABLE    the WORKING annotation, not an agreement measure: every cell that has a
+                      manual label, PLUS every cell with no manual label where the CellTypist
+                      methods agree with each other. Manual is taken as given and never
+                      overwritten, per the workflow spec; CellTypist only fills the gaps manual
+                      leaves. A cell whose manual label DISAGREES with CellTypist is still
+                      included on its manual label - disagreement is a reason to flag a cell,
+                      which annotation_comparison_group already does, not to discard a human
+                      annotation. This is the set to feed a pipeline.
+                      Carries `usable_label` and `usable_source` (manual / celltypist_agreement).
+
+CORE and EXTENDED carry `consensus_broad`, the agreed label, so they are usable directly.
 A cell in neither set is one where nothing agreed; it is kept in the per-cohort output with
 set_membership = 'none' rather than dropped, so the denominators stay honest.
 
@@ -108,6 +118,16 @@ def main():
         d["in_consensus_core"] = core
         d["in_consensus_extended"] = ext
         d["set_membership"] = np.where(core, "core", np.where(ext, "extended_only", "none"))
+
+        has_manual = d[MAN].notna().to_numpy()
+        ct_agree = (~has_manual) & (d[ALL].notna() & d[CTX].notna() &
+                                    (d[ALL] == d[CTX])).to_numpy()
+        usable = has_manual | ct_agree
+        d["in_consensus_usable"] = usable
+        d["usable_label"] = np.where(has_manual, d[MAN].astype(object),
+                                     np.where(ct_agree, d[CTX].astype(object), None))
+        d["usable_source"] = np.where(has_manual, "manual",
+                                      np.where(ct_agree, "celltypist_agreement", "none"))
         d.to_parquet(os.path.join(OUT, f"{cohort}.parquet"), index=False)
 
         which = []
@@ -122,16 +142,27 @@ def main():
                          extended_only=int((ext & ~core).sum()),
                          neither=int((~ext).sum()),
                          core_pct=round(100 * core.mean(), 2),
-                         extended_pct=round(100 * ext.mean(), 2)))
+                         extended_pct=round(100 * ext.mean(), 2),
+                         usable=int(usable.sum()),
+                         usable_manual=int(has_manual.sum()),
+                         usable_celltypist=int(ct_agree.sum()),
+                         usable_pct=round(100 * usable.mean(), 2)))
         print(f"== {cohort:26s} {len(d):>10,} cells | {';'.join(which)}")
         print(f"   CORE     {int(core.sum()):>10,}  {100*core.mean():5.1f}%")
-        print(f"   EXTENDED {int(ext.sum()):>10,}  {100*ext.mean():5.1f}%", flush=True)
+        print(f"   EXTENDED {int(ext.sum()):>10,}  {100*ext.mean():5.1f}%")
+        print(f"   USABLE   {int(usable.sum()):>10,}  {100*usable.mean():5.1f}%"
+              f"   (manual {int(has_manual.sum()):,} + celltypist {int(ct_agree.sum()):,})",
+              flush=True)
 
     s = pd.DataFrame(rows)
     s.to_csv(os.path.join(OUT, "consensus_sets_summary.tsv"), sep="\t", index=False)
     tot_c, tot_e, tot = s["core"].sum(), s["extended"].sum(), s["cells"].sum()
+    tot_u = s["usable"].sum()
     print(f"\nTOTAL cells {tot:,} | CONSENSUS_CORE {tot_c:,} ({100*tot_c/tot:.1f}%) "
-          f"| CONSENSUS_EXTENDED {tot_e:,} ({100*tot_e/tot:.1f}%)")
+          f"| CONSENSUS_EXTENDED {tot_e:,} ({100*tot_e/tot:.1f}%) "
+          f"| CONSENSUS_USABLE {tot_u:,} ({100*tot_u/tot:.1f}%)")
+    print(f"  USABLE = {s['usable_manual'].sum():,} manual "
+          f"+ {s['usable_celltypist'].sum():,} filled by CellTypist agreement")
     print("\n", s.to_string(index=False))
 
     comp = []
@@ -140,8 +171,11 @@ def main():
         if not os.path.exists(p): continue
         d = pd.read_parquet(p, columns=["cohort", "consensus_broad", "in_consensus_core",
                                         "in_consensus_extended"])
-        for setname, m in (("core", d["in_consensus_core"]), ("extended", d["in_consensus_extended"])):
-            vc = d.loc[m, "consensus_broad"].value_counts()
+        d2 = pd.read_parquet(p, columns=["in_consensus_usable", "usable_label"])
+        for setname, m, lab in (("core", d["in_consensus_core"], d["consensus_broad"]),
+                                ("extended", d["in_consensus_extended"], d["consensus_broad"]),
+                                ("usable", d2["in_consensus_usable"], d2["usable_label"])):
+            vc = lab[m].value_counts()
             for k, v in vc.items():
                 comp.append(dict(cohort=cohort, set=setname, broad=k, cells=int(v)))
     pd.DataFrame(comp).to_csv(os.path.join(OUT, "consensus_composition.tsv"), sep="\t", index=False)
