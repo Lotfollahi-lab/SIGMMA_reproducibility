@@ -282,6 +282,38 @@ answers a different question: not "do the methods concur" but "what annotation d
 work with". Panel B of each is the cell-type composition, and doubles as a sanity check —
 glioblastoma's core is 78% neural/glial, CTCL's is 41% T, lung's carries 13% plasma cells.
 
+### Figure 7 — every dataset, and why each is or is not usable
+`fig7_dataset_decisions.py` → `fig7_dataset_decisions.pdf`
+
+![Figure 7](figures/fig7_dataset_decisions.png)
+
+All 14 datasets, which of the three annotations exist for each, what fraction reaches each
+consensus set, and the specific reason when none is reached. The right-hand column is the
+point: every exclusion is a measured cause, and the causes differ from each other — a missing
+annotation, a broken join, a gene panel too small, cells absent from the inherited run, or a
+data embargo. Six datasets were never run at all.
+
+### Figure 8 — gene panel per section
+`panel_probe_all.py` → `panel_sizes.json` → `fig8_gene_panels.py` → `fig8_gene_panels.pdf`
+
+![Figure 8](figures/fig8_gene_panels.png)
+
+One dot per section, so within-cohort splits stay visible instead of being averaged away. Three
+cohorts are split: lung is 4,949 genes in 2 sections and 289 in 14; glioblastoma is 4,949 in 4
+and **431 in 15**; CTCL is ≥4,000 in 60 of 78. Four cohorts are uniformly small: pediatric
+ovary at 477 across all 55 sections, and the four HEST sets at 272–470.
+
+**The threshold is ours and it applies to CellTypist, not to annotation in general.** CellTypist
+models are built on ~2,000-feature scRNA references and degrade when only 200–300 of those
+features are on the panel — that is what produced the ovary result where 69% of the tissue was
+called macrophage. A 400-gene Xenium panel is a normal panel and a person annotating from
+markers can use it perfectly well. Conflating "our pipeline cannot use this" with "this is not
+annotatable" would be wrong, and would have wasted a collaborator's offer to help.
+
+Cells on a ≥4,000-gene panel, by cohort: pancreas, liver, whole embryo, ccRCC and
+adrenocortical 100%; skin 96%; CTCL 88%; glioblastoma 29%; lung 13%; ovary and all four HEST
+sets 0%.
+
 **Not generated:** `fig4_annotation_state.py` exists but was never run. It was written before
 the agreement analysis and superseded by figures 5 and 6; it is left in the tree rather than
 deleted, but there is no `fig4` output and none is expected.
