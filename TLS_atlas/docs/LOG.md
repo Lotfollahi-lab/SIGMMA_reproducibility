@@ -143,3 +143,74 @@ on zh4's NFS venv.
 | Jonas | liver annotations | — | — |
 | Marta | pancreas annotations | — | — |
 | Adam | RCC annotations | — | — |
+
+---
+
+# 2026-09-14
+
+## 15:35 — Meeting with Mo and Dabin: what they asked for
+
+**Recorded from Shadi's account of the meeting, not from a transcript.** Where Dabin's
+suggestion is only half-remembered it is marked as such rather than guessed at.
+
+**Asked for, in order:**
+
+1. **Check whether the crop tiles come up in the first ranks.** Partly answered already —
+   `tls_top_hits.py --reference annotated` ranks every tile of the other annotated slides and
+   reports precision@k plus the rank of each other patient's first crop tile. Every one of the
+   6 queries puts another patient's confirmed TLS tile in the top 16; 4 of 6 in the top 5.
+2. **A spatial figure: the query image, then 6 images, with the tiles that appear in the
+   top N marked on them.** Dabin's version used **N = 50**. Carlo added: draw the TLS
+   annotation (red) and overlay where the retrieval lands. NOT YET BUILT.
+3. **A comparison against UNI** — Mo. **Dabin disagreed**: it should be against a model
+   trained on *both* image and gene expression, not an image-only model. She named something
+   specific; **the name was not captured and must be asked again.** This matters — it changes
+   what the baseline is and therefore what the claim can be.
+4. **A second figure: tiles in the ranking that come from OTHER cohorts, showing whether they
+   are similar molecularly or TLS-wise.** NOT YET BUILT.
+5. **Explore the retrieved tiles molecularly.** Needs Carlo.
+
+**Where the analysis already stands, relevant to the above**
+
+- Tile level, reference = other annotated slides (every tile labelled), label = inside
+  Carlo's crop. `notebooks/tls_retrieval_house.ipynb` section 9, job 249318:
+
+  | query | P@10 | P@100 | lift@100 | best other-patient rank |
+  |---|---|---|---|---|
+  | crop | 0.27 | 0.32 | 1.9x | 3-16 |
+  | detector | **0.53** | **0.47** | **2.8x** | 1-6 |
+
+  Detector queries beat crop queries on every tile-level measure. Base rate 0.15-0.19.
+- Slide level, all 449 corpus slides (`crop_ranks.py`): the 30 ordered pairs of Carlo's
+  6 slides have median rank **26 of 449**, 27 of 30 inside the top 50. CV7<->CV9 is #3/#2 and
+  CV1-FO-1<->CV5 is #3/#2, both reciprocal.
+- **Concentration caveat, from section 9:** `top100_dominant_share` is 0.89-1.00 for four of
+  the six crop queries. The top 100 is usually ONE slide. So precision@100 is substantially
+  "found the right slide", not "found the right tiles across patients". Any figure built for
+  request 2 should show this rather than hide it.
+- **The crop label is sparse, and that biases every precision number downward.**
+  `CV7-KID-0-FT-1-s3` has 73 detector calls and NO crop; CV7-FO-1 has 147 and CV7-FT-3-S3 has
+  107, all unannotated. Carlo boxed one clear example per patient, not every TLS. So tiles
+  outside a crop are UNKNOWN, not negative, and the reported precision is a floor.
+
+**Next**
+
+1. Build the spatial figure (request 2): query slide + 6 panels, crop outline in red,
+   top-50 retrieved tiles overlaid. `run9_detector_only.ipynb` Figure 11 already draws a
+   section with crops and detector calls — extend that rather than start again.
+2. **Ask Dabin for the name of the image+GE baseline model** she proposed instead of UNI.
+   Blocking for request 3.
+3. Ask Carlo (a) exact crop outlines -- `docs/TLS_CROPS.tsv` is still `provisional=1` and now
+   feeds the query, the label and three separate numbers; (b) whether the top unannotated hits
+   (CV3-KID-0-FT-2-s3, CV8-KID-0-FT-1-s3, CV7-KID-0-FT-1-s3) are TLS.
+4. Cross-cohort figure (request 4) on top of `tls_cohort_bars.py`, which already ranks all
+   450 slides across 14 cohorts.
+
+**Commands / provenance**
+
+```bash
+bsub < top_hits.sh        # tile level, both reference definitions
+bsub < top_hits_det.sh    # detector queries
+bsub < nb_house.sh        # the notebook, sections 1-9   (job 249318, 0 errors, 6 figures)
+python crop_ranks.py      # slide-level rank of Carlo's 6 among all 449
+```
