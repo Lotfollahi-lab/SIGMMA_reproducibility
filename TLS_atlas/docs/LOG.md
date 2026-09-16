@@ -214,3 +214,73 @@ bsub < top_hits_det.sh    # detector queries
 bsub < nb_house.sh        # the notebook, sections 1-9   (job 249318, 0 errors, 6 figures)
 python crop_ranks.py      # slide-level rank of Carlo's 6 among all 449
 ```
+
+---
+
+# 2026-09-16
+
+## 13:58 — Meeting with Carlo: retrieve with cell-type rules, then check what comes back
+
+**From Shadi's account, not a transcript.** Four short points; the interpretation below is
+mine and the ambiguity in point 1 is flagged rather than resolved.
+
+**Asked for**
+
+1. **Focus on the interesting one.** >>> AMBIGUOUS, ASK HIM. <<< Could be the interesting
+   *slide* (CV1-FT-2, the only crop that concentrates his named states — IFN+ 3.6x, LAG3+
+   3.4x), the interesting *hits* (CV3-FT-2-s3 / CV8-FT-1-s3 / CV7-FT-1-s3 keep ranking top and
+   have no crop), or the interesting *state* (the crops actually concentrate ZNF683+ 2.14x and
+   CD4+ LGMN+ Treg 2.09x, both above LAG3+ 1.66x and IFN+ 1.37x). Different work follows from
+   each.
+2. **Use different cell types and categories to retrieve better** — the query becomes a
+   cell-type rule instead of the crop box or the detector. `ccrcc_cell_states.parquet` has
+   `terminal_label` (28 types) and `annotation_merged` (16 states), so one query set per rule.
+   This is Run 3's `tls_retrieval_rule.py` machinery pointed at a wider label set.
+3. **Some measurement** — no new metric needed. recall@k% (chance = k% exactly, so it is the
+   one that travels across reference scopes), MRR with its chance level, precision@k, lift@k,
+   and the per-patient first-hit rank. All already in `tls_tile_retrieval.py`.
+4. **Check the cell-type distribution of the retrieved tiles** — the new piece. For the tiles
+   a rule retrieves, compute composition vs background. This closes the loop: if a rule
+   retrieves well but the returned tiles do not look like the query compositionally, the
+   retrieval is keying on something other than cell content.
+
+**Next**
+
+1. One question to Carlo to resolve point 1. Send it with the three other outstanding
+   questions (below) rather than separately.
+2. Per-rule query sets over both label columns, measured with the existing metric set. One
+   table: rule x metric.
+3. Composition of the retrieved tiles vs background for the best few rules, with a figure.
+
+**Questions identified and NOT yet sent — worth sending together**
+
+| Who | What | Since |
+|---|---|---|
+| Dabin | the name of the image+GE baseline she proposed instead of UNI — **blocking the baseline comparison** | 2026-09-14 |
+| Carlo | exact crop outlines; `TLS_CROPS.tsv` is still `provisional=1` and defines query AND label | ongoing |
+| Carlo / h5ad owner | which slice does the CV9 H&E correspond to? 57% of CV9's cells in the h5ad fall outside its own image (two stacked slices) | 2026-09-15 |
+| Carlo | are the top unannotated hits TLS? CV3-FT-2-s3, CV8-FT-1-s3, CV7-FT-1-s3 | 2026-09-14 |
+
+**Shipped since the last entry**
+
+- `docs/CROP_MARKERS.html` — all 6 slides, TLS-associated cells vs each crop, per-state
+  enrichment, suggested boxes in microns. Run 13 / Figure 15 in `RETRIEVAL.md`.
+- `docs/SPATIAL_RETRIEVAL.html` — 36 spatial figures (3 scales x 6 queries x 5%/10%), plus
+  `docs/SPATIAL_RETRIEVAL_unfiltered.html` for comparison. Answers Mo's 2026-09-14 ask.
+- Dabin's low-cell-tile filter adopted (`MIN_CELLS=10`, her code in the notebook, counts
+  cross-checked 100% against `tile_cell_counts.py`). Measured effect on our image-only
+  numbers: **none** to three decimals at every scope.
+- `notebooks/tls_figures.ipynb` — one notebook generating all three figure families by calling
+  `tls_call_check.build()`, `crop_markers.build()` and `tls_spatial_fig.figure()`. The spatial
+  figure moved out of the notebook into `tls_spatial_fig.py` so there is one implementation.
+- **CV9 frame mismatch found** by an assertion that existed for exactly this: its cells span
+  two stacked slices. Included with in-frame cells only plus a diagnostic panel, never clipped.
+
+**Commands**
+
+```bash
+bsub < crop_markers.sh      # 6 figures + 3 csvs   (job 454409, 37 s, 646 MB)
+bsub < nb_figures.sh        # the combined notebook (job 456079, 19 figures, 1,598 MB)
+python crop_markers_report.py     # docs/CROP_MARKERS.html
+python spatial_report.py          # docs/SPATIAL_RETRIEVAL.html
+```
