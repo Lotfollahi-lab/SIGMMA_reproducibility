@@ -1,0 +1,35 @@
+{
+  "hooknet_tls": {
+    "repository": "https://github.com/DIAGNijmegen/pathology-hooknet-tls",
+    "commit": "573680a5b962b1acae88cdeb6f8b1c9597570539"
+  },
+  "hooknet": {
+    "repository": "https://github.com/DIAGNijmegen/pathology-hooknet",
+    "commit": "3f2a28a4e91c7d4e70502ee11a50fb10c798ef65"
+  },
+  "whole_slide_data": {
+    "repository": "https://github.com/DIAGNijmegen/pathology-whole-slide-data",
+    "commit": "78dd18bae9cc0ff59e572d30c18555794e2ef1b6"
+  },
+  "weights": {
+    "url": "https://zenodo.org/records/10614942/files/weights.h5",
+    "sha256": "1c1344bb8bd74e948bf1996f38467bed93db371f88c5190fc5466da4457fd042"
+  },
+  "ASAP": {
+    "release": "ASAP-2.1-(Nightly)",
+    "asset": "ASAP-2.1-Ubuntu2004.deb",
+    "sha256": "5336119c28039c4e0d175e6a8fad02407d1ffe619ea4ad60e18f763a44507120"
+  },
+  "base_image": "tensorflow/tensorflow:2.9.3-gpu",
+  "base_image_is_digest_pinned": false,
+  "scientific_settings": {
+    "model_and_postprocessing_unchanged": true,
+    "input_patch_shape": [1244, 1244, 3],
+    "input_spacings_um": [0.5, 2.0],
+    "tls_filter": {"confidence_value": 210, "confidence_count": 147},
+    "gc_filter": {"confidence_value": 245, "confidence_count": 60},
+    "stain_normalisation": false
+  },
+  "lab_zarr_writer_source": "TLS_atlas/context_review_2026-11-04/final_results/code/prepare_he_input.py",
+  "scope": "Portable packaging of the lab inference method. A fresh container recipe, not a copy of the historic lab container or a claim of bit-for-bit environment identity."
+}

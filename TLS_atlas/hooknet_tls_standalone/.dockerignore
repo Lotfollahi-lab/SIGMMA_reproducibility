@@ -1,0 +1,10 @@
+weights
+prepared*
+predictions*
+tests
+__pycache__
+*.sif
+*.tar
+*.download
+.venv
+.git

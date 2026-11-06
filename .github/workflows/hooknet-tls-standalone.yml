@@ -1,0 +1,40 @@
+name: HookNet-TLS standalone runtime
+
+on:
+  push:
+    branches: [main, codex/hooknet-tls-standalone]
+    paths:
+      - TLS_atlas/hooknet_tls_standalone/**
+      - .github/workflows/hooknet-tls-standalone.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hooknet-tls-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  container-smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: TLS_atlas/hooknet_tls_standalone
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the independent Linux runtime and check imports
+        run: docker build --tag hooknet-tls-standalone:tf2.9.3 .
+      - name: Check input geometry, TIFF writers, launcher and failure reporting
+        run: >-
+          docker run --rm
+          --mount "type=bind,src=$PWD,dst=/package,readonly"
+          hooknet-tls-standalone:tf2.9.3
+          python3 -m unittest discover -s /package/tests -v
+      - name: Read both preparation routes using actual ASAP
+        run: >-
+          docker run --rm
+          --mount "type=bind,src=$PWD/tests,dst=/smoke,readonly"
+          hooknet-tls-standalone:tf2.9.3
+          python3 /smoke/container_smoke.py
