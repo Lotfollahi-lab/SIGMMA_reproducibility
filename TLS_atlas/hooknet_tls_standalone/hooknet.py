@@ -41,9 +41,14 @@ def download_weights(destination):
         return
     # Exclusive creation prevents accidentally replacing someone else's download.
     temporary = destination.with_name(destination.name + ".download")
-    with temporary.open("xb") as target:
-        with urllib.request.urlopen(WEIGHTS_URL, timeout=120) as source:
+    target = temporary.open("xb")
+    try:
+        with target, urllib.request.urlopen(WEIGHTS_URL, timeout=120) as source:
             shutil.copyfileobj(source, target, length=1024 * 1024)
+    except BaseException:
+        target.close()
+        temporary.unlink(missing_ok=True)
+        raise
     if checksum(temporary) != WEIGHTS_SHA256:
         raise ValueError(f"Weights checksum failed; retained download for inspection: {temporary}")
     temporary.rename(destination)

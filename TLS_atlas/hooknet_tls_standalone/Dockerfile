@@ -8,7 +8,7 @@ ARG ASAP_SHA256=5336119c28039c4e0d175e6a8fad02407d1ffe619ea4ad60e18f763a44507120
 ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1 TF_CPP_MIN_LOG_LEVEL=2
 
 RUN apt-get update \
-    && apt-get install --no-install-recommends --yes ca-certificates curl git libvips-dev libopenslide0 \
+    && apt-get install --no-install-recommends --yes ca-certificates curl git libvips-dev libopenslide0 python3-cairo \
     && curl --fail --location --retry 3 -o /tmp/asap.deb \
        "https://github.com/computationalpathologygroup/ASAP/releases/download/ASAP-2.1-%28Nightly%29/ASAP-2.1-Ubuntu2004.deb" \
     && echo "${ASAP_SHA256}  /tmp/asap.deb" | sha256sum --check - \

@@ -63,6 +63,15 @@ class LauncherTests(unittest.TestCase):
                 hooknet.download_weights(weights)
             self.assertEqual(weights.read_bytes(), b"incorrect")
 
+    def test_interrupted_download_can_be_retried_without_a_stale_partial(self):
+        with tempfile.TemporaryDirectory() as folder:
+            weights = Path(folder) / "weights.h5"
+            with patch("hooknet.urllib.request.urlopen", side_effect=OSError("connection interrupted")):
+                with self.assertRaises(OSError):
+                    hooknet.download_weights(weights)
+            self.assertFalse(weights.exists())
+            self.assertFalse(weights.with_name("weights.h5.download").exists())
+
 
 class FailureRecordTests(unittest.TestCase):
     def test_upstream_failure_is_recorded_as_failed(self):
