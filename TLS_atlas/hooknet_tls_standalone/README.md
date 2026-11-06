@@ -75,6 +75,10 @@ upstream conversion code extracts a level with spacing within 0.02 um/px of
 without a suitable level fail with a clear error. This workflow does not silently
 assign a scale or resample arbitrary images to 0.5 um/px.
 
+The converted WSI must also be large enough for ASAP to generate the 2 um/px
+context level (typically at least 2048 pixels along each prepared image axis).
+Small crops may fail this check; use the full tissue image.
+
 For WSI input, output coordinates refer to the **prepared image**, rather than
 necessarily the source level-0 image. `input.json` records the selected level and
 downsample for mapping coordinates back to source pixels. The two preparation

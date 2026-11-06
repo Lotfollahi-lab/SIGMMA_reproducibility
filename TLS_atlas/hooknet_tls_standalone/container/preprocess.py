@@ -58,6 +58,11 @@ def prepare_wsi(source, output):
     dimensions = list(image.getDimensions())
     downsample = image.getLevelDownsample(level)
     converter.save_level(str(source), str(output / "image.tif"), level=level)
+    prepared = mir.MultiResolutionImageReader().open(str(output / "image.tif"))
+    context_spacings = [prepared.getSpacing()[0] * prepared.getLevelDownsample(i)
+                       for i in range(prepared.getNumberOfLevels())]
+    if min(abs(value - 2.0) for value in context_spacings) > 0.10:
+        raise ValueError("Converted WSI is too small for ASAP's automatic context pyramid: no approximately 2 um/px level. Provide a larger full tissue image.")
     load_upstream("createmask").create_mask(str(output / "image.tif"), str(output / "mask.tif"))
     return dict(format="wsi", source_dimensions=dimensions, source_spacing_um=spacing,
                 selected_source_level=level, selected_source_downsample=downsample,
