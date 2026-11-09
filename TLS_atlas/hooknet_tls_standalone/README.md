@@ -184,6 +184,3 @@ For the standalone release validation and its limits, see `VALIDATION.md`.
   [WholeSlideData](https://github.com/DIAGNijmegen/pathology-whole-slide-data), and
   [HookNet](https://github.com/DIAGNijmegen/pathology-hooknet).
 
-This wrapper accompanies the Lotfollahi lab analysis; it is not an official
-HookNet-TLS release. Patient images, study outputs, credentials, private lab paths
-and the model binary are not included.
