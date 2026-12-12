@@ -1,0 +1,267 @@
+{
+  "status": "passed",
+  "backgrounds": 5,
+  "images": [
+    {
+      "section_id": "CV1-KID-0-FO-1",
+      "file": "HE_retrieval_data/slide_backgrounds/CV1-KID-0-FO-1.png",
+      "source_zarr": "source_records/hematoxylin_eosin.zarr",
+      "source_metadata_sha256": "1bc9f0ce487d91dc6432e1331492d3ad6f7042512a8c0d4c999b93ce0b62a4f7",
+      "source_shape_chw": [
+        3,
+        10213,
+        22926
+      ],
+      "source_width_pixels": 22926,
+      "source_height_pixels": 10213,
+      "source_dtype": "uint8",
+      "source_axis_order": "channel,y,x; RGB",
+      "source_origin": "upper left; y increases downwards",
+      "micrometres_per_pixel": 0.5,
+      "tile_width_pixels": 256,
+      "thumbnail_width_pixels": 2400,
+      "thumbnail_height_pixels": 1069,
+      "thumbnail_resampling": "Pillow LANCZOS; full field of view preserved",
+      "thumbnail_sha256": "2d9aa0c49d77d9ca32287646f69dbb56d489f3038f0f8f76d65d1b1650739e41",
+      "source_pixel_samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgb": [
+            227,
+            223,
+            222
+          ]
+        },
+        {
+          "x": 11463,
+          "y": 5106,
+          "rgb": [
+            195,
+            136,
+            190
+          ]
+        },
+        {
+          "x": 22925,
+          "y": 10212,
+          "rgb": [
+            221,
+            214,
+            222
+          ]
+        }
+      ],
+      "aligned_tiff_provenance": "source_records/CV1-KID-0-FO-1_aligned.ome.tif"
+    },
+    {
+      "section_id": "CV5-KID-0-FO-1",
+      "file": "HE_retrieval_data/slide_backgrounds/CV5-KID-0-FO-1.png",
+      "source_zarr": "source_records/hematoxylin_eosin.zarr",
+      "source_metadata_sha256": "5d5d26f8cf887d935083666a6d9dc85d83dbd8ac70021c8521d666b0064eed11",
+      "source_shape_chw": [
+        3,
+        8766,
+        21742
+      ],
+      "source_width_pixels": 21742,
+      "source_height_pixels": 8766,
+      "source_dtype": "uint8",
+      "source_axis_order": "channel,y,x; RGB",
+      "source_origin": "upper left; y increases downwards",
+      "micrometres_per_pixel": 0.5,
+      "tile_width_pixels": 256,
+      "thumbnail_width_pixels": 2400,
+      "thumbnail_height_pixels": 968,
+      "thumbnail_resampling": "Pillow LANCZOS; full field of view preserved",
+      "thumbnail_sha256": "ac1825ce62f8bec5c40252b2c9131f2194ff9db40ead7ade2d79843accf969f7",
+      "source_pixel_samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgb": [
+            229,
+            225,
+            224
+          ]
+        },
+        {
+          "x": 10871,
+          "y": 4383,
+          "rgb": [
+            120,
+            81,
+            150
+          ]
+        },
+        {
+          "x": 21741,
+          "y": 8765,
+          "rgb": [
+            228,
+            227,
+            225
+          ]
+        }
+      ],
+      "aligned_tiff_provenance": "source_records/CV5-KID-0-FO-1_aligned.ome.tif"
+    },
+    {
+      "section_id": "CV6-KID-0-FT-1",
+      "file": "HE_retrieval_data/slide_backgrounds/CV6-KID-0-FT-1.png",
+      "source_zarr": "source_records/hematoxylin_eosin.zarr",
+      "source_metadata_sha256": "77c76efda384dc06d27adad40b0768d1daab3cc380de97277307607d9504deea",
+      "source_shape_chw": [
+        3,
+        13046,
+        10911
+      ],
+      "source_width_pixels": 10911,
+      "source_height_pixels": 13046,
+      "source_dtype": "uint8",
+      "source_axis_order": "channel,y,x; RGB",
+      "source_origin": "upper left; y increases downwards",
+      "micrometres_per_pixel": 0.5,
+      "tile_width_pixels": 256,
+      "thumbnail_width_pixels": 2007,
+      "thumbnail_height_pixels": 2400,
+      "thumbnail_resampling": "Pillow LANCZOS; full field of view preserved",
+      "thumbnail_sha256": "cc9873d24d743ec401ab1725d19dcb73ba72bf690fce791d5eb5a79434868dff",
+      "source_pixel_samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgb": [
+            234,
+            236,
+            233
+          ]
+        },
+        {
+          "x": 5455,
+          "y": 6523,
+          "rgb": [
+            251,
+            223,
+            231
+          ]
+        },
+        {
+          "x": 10910,
+          "y": 13045,
+          "rgb": [
+            239,
+            233,
+            234
+          ]
+        }
+      ],
+      "aligned_tiff_provenance": "source_records/CV6-KID-0-FT-1_aligned.ome.tif"
+    },
+    {
+      "section_id": "CV7-KID-0-FT-2-s3",
+      "file": "HE_retrieval_data/slide_backgrounds/CV7-KID-0-FT-2-s3.png",
+      "source_zarr": "source_records/hematoxylin_eosin.zarr",
+      "source_metadata_sha256": "96dd35e9b30dd33cbd2fe67b278ab142a568fff8aef0939758d1e9dead7fe6df",
+      "source_shape_chw": [
+        3,
+        8735,
+        7283
+      ],
+      "source_width_pixels": 7283,
+      "source_height_pixels": 8735,
+      "source_dtype": "uint8",
+      "source_axis_order": "channel,y,x; RGB",
+      "source_origin": "upper left; y increases downwards",
+      "micrometres_per_pixel": 0.5,
+      "tile_width_pixels": 256,
+      "thumbnail_width_pixels": 2001,
+      "thumbnail_height_pixels": 2400,
+      "thumbnail_resampling": "Pillow LANCZOS; full field of view preserved",
+      "thumbnail_sha256": "16dec402363efeb987653c04719a6ea7eb5403850491f8e213e67d2ed8fce7cc",
+      "source_pixel_samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgb": [
+            235,
+            226,
+            227
+          ]
+        },
+        {
+          "x": 3641,
+          "y": 4367,
+          "rgb": [
+            228,
+            220,
+            228
+          ]
+        },
+        {
+          "x": 7282,
+          "y": 8734,
+          "rgb": [
+            237,
+            227,
+            228
+          ]
+        }
+      ],
+      "aligned_tiff_provenance": "source_records/CV7-KID-0-FT-2-s3_aligned.ome.tif"
+    },
+    {
+      "section_id": "CV9-KID-0-FT-2-S3",
+      "file": "HE_retrieval_data/slide_backgrounds/CV9-KID-0-FT-2-S3.png",
+      "source_zarr": "source_records/hematoxylin_eosin.zarr",
+      "source_metadata_sha256": "cb2176918049ab607ce5dc9623404b29abe988b735b5e35a551d9c10bb892fd9",
+      "source_shape_chw": [
+        3,
+        11613,
+        8488
+      ],
+      "source_width_pixels": 8488,
+      "source_height_pixels": 11613,
+      "source_dtype": "uint8",
+      "source_axis_order": "channel,y,x; RGB",
+      "source_origin": "upper left; y increases downwards",
+      "micrometres_per_pixel": 0.5,
+      "tile_width_pixels": 256,
+      "thumbnail_width_pixels": 1754,
+      "thumbnail_height_pixels": 2400,
+      "thumbnail_resampling": "Pillow LANCZOS; full field of view preserved",
+      "thumbnail_sha256": "984e9d279c5914e61dd2b4fcb8bf45e387781e9d1d8879d548f56cb07ce3e42b",
+      "source_pixel_samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgb": [
+            229,
+            222,
+            229
+          ]
+        },
+        {
+          "x": 4244,
+          "y": 5806,
+          "rgb": [
+            197,
+            170,
+            185
+          ]
+        },
+        {
+          "x": 8487,
+          "y": 11612,
+          "rgb": [
+            236,
+            230,
+            232
+          ]
+        }
+      ],
+      "aligned_tiff_provenance": "source_records/CV9-KID-0-FT-2-S3_aligned.ome.tif"
+    }
+  ],
+  "note": "Overview RGB pixels are downsampled. Tile rectangles remain in the original 0.5 um/px source frame; no image flipping, rotating or additional registration is applied."
+}

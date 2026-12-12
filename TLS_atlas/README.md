@@ -1,3 +1,17 @@
+## TLS retrieval figures
+
+`TLS_analysis.ipynb` reproduces the TLS retrieval and plasma-cell source panels
+(main panels b–f and Supplementary Fig. 7). Run it from `TLS_atlas/` using Python
+3.12.14 and `requirements.txt`. Set the external input paths in its setup cell;
+`README.txt` lists the RNA, embedding banks, crops and original retrieved-cell
+inputs. H&E rendering keeps its separate environment, also described there.
+
+The notebook rebuilds the original cell annotations before using them with the
+449-reference retrieval results. It writes a new `reproduced/` folder for each
+run. `data/` contains the required image/ROI assets and numerical checks.
+
+The workflow below covers the separate atlas detection and subtyping analysis.
+
 ## Environments
 
 Two venvs, both Python 3.11.6, living on shared NFS:

@@ -1,0 +1,114 @@
+{
+  "images": [
+    {
+      "section_id": "CV1-KID-0-FO-1",
+      "crop_file": "data/crops/CV1-KID-0-FO-1_recovered_from_full_adata.h5ad",
+      "metadata_key": "uns/zoom_info",
+      "bounds_um": {
+        "xmin": 310.36669921875,
+        "xmax": 4099.96630859375,
+        "ymin": 2000.0023193359373,
+        "ymax": 3799.9853515625
+      },
+      "raw_crop_cells": 37038,
+      "raw_spatial_min_um": [
+        310.36669921875,
+        2000.0023193359373
+      ],
+      "raw_spatial_max_um": [
+        4099.96630859375,
+        3799.9853515625
+      ],
+      "pixel_size_um": 0.5,
+      "bounds_source": "Recorded crop extent in recovered crop zoom_info; not a histological segmentation"
+    },
+    {
+      "section_id": "CV5-KID-0-FO-1",
+      "crop_file": "data/crops/CV5-KID-0-FO-1_recovered_from_full_adata.h5ad",
+      "metadata_key": "uns/zoom_info",
+      "bounds_um": {
+        "xmin": 3900.14794921875,
+        "xmax": 5499.94091796875,
+        "ymin": 700.2191162109375,
+        "ymax": 3394.809326171875
+      },
+      "raw_crop_cells": 16649,
+      "raw_spatial_min_um": [
+        3900.14794921875,
+        700.2191162109375
+      ],
+      "raw_spatial_max_um": [
+        5499.94091796875,
+        3394.809326171875
+      ],
+      "pixel_size_um": 0.5,
+      "bounds_source": "Recorded crop extent in recovered crop zoom_info; not a histological segmentation"
+    },
+    {
+      "section_id": "CV6-KID-0-FT-1",
+      "crop_file": "data/crops/CV6-KID-0-FT-1_recovered_from_full_adata.h5ad",
+      "metadata_key": "uns/zoom_info",
+      "bounds_um": {
+        "xmin": 2500.111083984375,
+        "xmax": 3999.650634765625,
+        "ymin": 500.4629211425781,
+        "ymax": 1999.6898193359373
+      },
+      "raw_crop_cells": 9900,
+      "raw_spatial_min_um": [
+        2500.111083984375,
+        500.4629211425781
+      ],
+      "raw_spatial_max_um": [
+        3999.650634765625,
+        1999.6898193359373
+      ],
+      "pixel_size_um": 0.5,
+      "bounds_source": "Recorded crop extent in recovered crop zoom_info; not a histological segmentation"
+    },
+    {
+      "section_id": "CV7-KID-0-FT-2-s3",
+      "crop_file": "data/crops/CV7-KID-0-FT-2-s3_recovered_from_full_adata.h5ad",
+      "metadata_key": "uns/zoom_info",
+      "bounds_um": {
+        "xmin": 101.3450698852539,
+        "xmax": 1199.970458984375,
+        "ymin": 235.95428466796875,
+        "ymax": 1699.6204833984375
+      },
+      "raw_crop_cells": 5791,
+      "raw_spatial_min_um": [
+        101.3450698852539,
+        235.95428466796875
+      ],
+      "raw_spatial_max_um": [
+        1199.970458984375,
+        1699.6204833984375
+      ],
+      "pixel_size_um": 0.5,
+      "bounds_source": "Recorded crop extent in recovered crop zoom_info; not a histological segmentation"
+    },
+    {
+      "section_id": "CV9-KID-0-FT-2-S3",
+      "crop_file": "data/crops/CV9-KID-0-FT-2_recovered_from_full_adata.h5ad",
+      "metadata_key": "uns/zoom_info",
+      "bounds_um": {
+        "xmin": 2400.2109375,
+        "xmax": 3499.48486328125,
+        "ymin": 3500.47265625,
+        "ymax": 5146.2509765625
+      },
+      "raw_crop_cells": 9158,
+      "raw_spatial_min_um": [
+        2400.2109375,
+        3500.47265625
+      ],
+      "raw_spatial_max_um": [
+        3499.48486328125,
+        5146.2509765625
+      ],
+      "pixel_size_um": 0.5,
+      "bounds_source": "Recorded crop extent in recovered crop zoom_info; not a histological segmentation"
+    }
+  ]
+}
