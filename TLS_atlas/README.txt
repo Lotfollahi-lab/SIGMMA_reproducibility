@@ -39,8 +39,8 @@ updated selection contains 1,849 of the original 1,850 plasma cells.
 Parameters and versions
 
 The original normalisation, gating, clustering, spatial and DE parameters are
-unchanged. The previously approved top-three display cap remains removed; there
-are no additional curated genes. The original DERL3/C4B plotting rule and
+unchanged. The gene plots have no top-three display cap; no additional curated genes
+are added. The original DERL3/C4B plotting rule and
 MZB1/XBP1 controls are retained. Figure styles are unchanged.
 
 Use Python 3.12.14 and requirements.txt. The four single-thread settings are set
