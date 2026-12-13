@@ -1,0 +1,27 @@
+{
+  "reference_cells": 376528,
+  "retrieved_union": 303100,
+  "non_retrieved_reference": 73428,
+  "B_plasma_candidates": 18497,
+  "plasma_cells": 1850,
+  "original_B_NAMES": {
+    "0": "B cell",
+    "1": "B cell (stromal-adjacent)",
+    "2": "B cell (T-zone border)",
+    "8": "B cell (perivascular)",
+    "5": "proliferating B (GC proxy)",
+    "9": "plasma cell",
+    "12": "pDC",
+    "3": "B\u2013macrophage mixed",
+    "4": "low quality",
+    "6": "contam: distal tubule",
+    "7": "contam: CD8 T",
+    "10": "contam: ccRCC tumour",
+    "11": "contam: mural/fibroblast"
+  },
+  "retrieval_counts": {
+    "macro": 282258,
+    "meso": 278142,
+    "micro": 290705
+  }
+}

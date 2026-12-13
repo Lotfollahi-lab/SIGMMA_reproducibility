@@ -1,0 +1,13 @@
+{
+  "section_id": "CV1-KID-0-FO-1",
+  "roi_pixels": [
+    108,
+    8712,
+    3488,
+    8112
+  ],
+  "source_zarr": "source_records/hematoxylin_eosin.zarr",
+  "source_metadata_file": "zarr.json",
+  "source_metadata_sha256": "1bc9f0ce487d91dc6432e1331492d3ad6f7042512a8c0d4c999b93ce0b62a4f7",
+  "image_sha256": "bb43a569cffe499609487837708ff566c52956320f9879fa8d6da4cdc96d0d6b"
+}

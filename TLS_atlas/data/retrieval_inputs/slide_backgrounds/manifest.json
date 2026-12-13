@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "backgrounds": 1,
+  "images": [
+    {
+      "section_id": "CV1-KID-0-FO-1",
+      "file": "HE_retrieval_data/slide_backgrounds/CV1-KID-0-FO-1.png",
+      "source_zarr": "source_records/hematoxylin_eosin.zarr",
+      "source_metadata_sha256": "1bc9f0ce487d91dc6432e1331492d3ad6f7042512a8c0d4c999b93ce0b62a4f7",
+      "source_shape_chw": [
+        3,
+        10213,
+        22926
+      ],
+      "source_width_pixels": 22926,
+      "source_height_pixels": 10213,
+      "source_dtype": "uint8",
+      "source_axis_order": "channel,y,x; RGB",
+      "source_origin": "upper left; y increases downwards",
+      "micrometres_per_pixel": 0.5,
+      "tile_width_pixels": 256,
+      "thumbnail_width_pixels": 2400,
+      "thumbnail_height_pixels": 1069,
+      "thumbnail_resampling": "Pillow LANCZOS; full field of view preserved",
+      "thumbnail_sha256": "2d9aa0c49d77d9ca32287646f69dbb56d489f3038f0f8f76d65d1b1650739e41",
+      "source_pixel_samples": [
+        {
+          "x": 0,
+          "y": 0,
+          "rgb": [
+            227,
+            223,
+            222
+          ]
+        },
+        {
+          "x": 11463,
+          "y": 5106,
+          "rgb": [
+            195,
+            136,
+            190
+          ]
+        },
+        {
+          "x": 22925,
+          "y": 10212,
+          "rgb": [
+            221,
+            214,
+            222
+          ]
+        }
+      ],
+      "aligned_tiff_provenance": "source_records/CV1-KID-0-FO-1_aligned.ome.tif"
+    }
+  ],
+  "note": "Overview RGB pixels are downsampled. Tile rectangles remain in the original 0.5 um/px source frame; no image flipping, rotating or additional registration is applied."
+}

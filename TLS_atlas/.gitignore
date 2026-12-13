@@ -1,0 +1,9 @@
+reproduced/
+.ipynb_checkpoints/
+__pycache__/
+.venv*/
+data/expression/
+data/banks/
+data/crops/
+data/original_retrieval/
+data/acquisitions/
